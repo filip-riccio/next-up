@@ -1,8 +1,9 @@
-export default function Panel({ title, children }) {
+export default function Panel({ title, header, children }) {
   return (
-    <section>
+    <section className="panel">
       <div className="panel-title">{title}</div>
-      {children}
+      {header}
+      <div className="panel-body">{children}</div>
     </section>
   );
 }
