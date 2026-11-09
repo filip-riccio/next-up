@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./SideBar.module.css";
-import UserCard from "./UserCard";
+import UserCard from "../ui/UserCard";
 
 const links = [
   { label: "Dashboard", link: "/dashboard" },

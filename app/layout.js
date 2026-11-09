@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
-import SideBar from "@/components/SideBar";
+import SideBar from "@/components/navigation/SideBar";
 
 const dmSans = localFont({
   src: [
