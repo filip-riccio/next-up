@@ -11,7 +11,6 @@
 .navigation {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
 }
 
 .navigationLink {
@@ -19,6 +18,10 @@
   padding: 0.75rem 1rem;
   font-size: 1.3rem;
   background-color: var(--color-bg-light);
+}
+
+.navigationLink[aria-current="page"] {
+  font-weight: bold;
 }
 
 .navigationLink:hover {

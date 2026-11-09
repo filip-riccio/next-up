@@ -1,5 +1,5 @@
 export default function TestPanel({ name, color }) {
-  const bgColor = { "background-color": color };
+  const bgColor = { backgroundColor: color };
 
   return (
     <div style={bgColor}>

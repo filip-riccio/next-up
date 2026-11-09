@@ -1,10 +1,20 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./SideBar.module.css";
 import UserCard from "./UserCard";
 
-const links = [{ label: "Dashboard", link: "/dashboard" }];
+const links = [
+  { label: "Dashboard", link: "/dashboard" },
+  { label: "Projects", link: "/projects" },
+  { label: "Tasks", link: "/tasks" },
+  { label: "Team", link: "/team" },
+];
 
 export default function SideBar() {
+  const pathname = usePathname();
+
   return (
     <div className={styles.sidebar}>
       <div>logo</div>
@@ -14,6 +24,11 @@ export default function SideBar() {
             key={item.link}
             href={item.link}
             className={styles.navigationLink}
+            aria-current={
+              pathname === item.link || pathname.startsWith(`${item.link}/`)
+                ? "page"
+                : undefined
+            }
           >
             {item.label}
           </Link>
