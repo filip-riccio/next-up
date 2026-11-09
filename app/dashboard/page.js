@@ -1,7 +1,10 @@
+import TestPanel from "@/components/TestPanel";
+
 export default function DashboardPage() {
   return (
-    <main>
-      <h1>Dashboard</h1>
-    </main>
+    <>
+      <TestPanel name="Test 1" color="#624376" />
+      <TestPanel name="Test 2" color="#FFE435" />
+    </>
   );
 }

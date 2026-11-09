@@ -1,10 +1,15 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import SideBar from "@/components/SideBar";
 
 const dmSans = localFont({
   src: [
     { path: "./fonts/dm-sans.woff2", weight: "100 1000", style: "normal" },
-    { path: "./fonts/dm-sans-italic.woff2", weight: "100 1000", style: "italic" },
+    {
+      path: "./fonts/dm-sans-italic.woff2",
+      weight: "100 1000",
+      style: "italic",
+    },
   ],
   variable: "--font-dm-sans",
   display: "swap",

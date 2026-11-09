@@ -16,4 +16,7 @@
 
 body {
   font-family: var(--font-dm-sans), sans-serif;
+  display: grid;
+  grid-template-columns: 1fr 4fr 4fr;
+  min-height: 100dvh;
 }

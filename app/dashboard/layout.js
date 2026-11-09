@@ -1,3 +1,10 @@
+import SideBar from "@/components/SideBar";
+
 export default function DashboardLayout({ children }) {
-  return children;
+  return (
+    <>
+      <SideBar />
+      {children}
+    </>
+  );
 }
