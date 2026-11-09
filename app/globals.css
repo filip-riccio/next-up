@@ -56,3 +56,9 @@ body > * {
   padding: 0.5rem 1rem;
   color: var(--color-text-muted);
 }
+
+/* Show only the last two panels. Older ones stay mounted (and keep their
+   scroll position) but are hidden. */
+.panel:has(~ .panel ~ .panel) {
+  display: none;
+}
