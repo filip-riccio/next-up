@@ -21,8 +21,15 @@ body {
   font-family: var(--font-dm-sans), sans-serif;
   display: grid;
   grid-template-columns: 1fr 4fr 4fr;
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   background-color: var(--color-bg-dark);
+}
+
+/* Everything sits in the main row unless it says otherwise
+   (the sidebar spans both rows, the breadcrumb sits in the top one). */
+body > * {
+  grid-row: 2;
 }
 
 .panel-title {
@@ -43,4 +50,9 @@ body {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
+}
+
+.panel-message {
+  padding: 0.5rem 1rem;
+  color: var(--color-text-muted);
 }
