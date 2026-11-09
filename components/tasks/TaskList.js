@@ -1,12 +1,12 @@
 import ResourceList from "@/components/ui/ResourceList";
-import TaskCard from "./TaskCard";
+import TaskRow from "./TaskRow";
 
 export default function TaskList({ tasks }) {
   return (
     <ResourceList>
       {tasks.map((task) => (
         <li key={task.id}>
-          <TaskCard task={task} />
+          <TaskRow task={task} />
         </li>
       ))}
     </ResourceList>
