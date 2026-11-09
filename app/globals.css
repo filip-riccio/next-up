@@ -57,6 +57,10 @@ body > * {
   color: var(--color-text-muted);
 }
 
+.panel-form {
+  background-color: var(--color-bg-medium);
+}
+
 /* Show only the last two panels. Older ones stay mounted (and keep their
    scroll position) but are hidden. */
 .panel:has(~ .panel ~ .panel) {

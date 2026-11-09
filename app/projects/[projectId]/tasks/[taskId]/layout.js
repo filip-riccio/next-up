@@ -24,7 +24,10 @@ export default async function TaskLayout({ params, children }) {
   return (
     <>
       <Panel title="Task Details" header={<TaskDetails task={task} />}>
-        <ChecklistItemList checklistItems={taskChecklistItems} />
+        <ChecklistItemList
+          checklistItems={taskChecklistItems}
+          baseHref={`/projects/${projectId}/tasks/${taskId}`}
+        />
       </Panel>
       {children}
     </>

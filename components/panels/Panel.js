@@ -1,6 +1,6 @@
-export default function Panel({ title, header, children }) {
+export default function Panel({ title, header, className, children }) {
   return (
-    <section className="panel">
+    <section className={className ? `panel ${className}` : "panel"}>
       <div className="panel-title">{title}</div>
       {header}
       <div className="panel-body">{children}</div>
