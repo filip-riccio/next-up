@@ -12,6 +12,9 @@
   --color-info: #027ba1;
   --color-info-bg: #b9d8dd;
   --color-success: #01a47b;
+
+  --radius: 0.5rem;
+  --text-sm: 0.9rem;
 }
 
 body {

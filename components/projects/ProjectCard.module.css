@@ -1,0 +1,9 @@
+.name {
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
