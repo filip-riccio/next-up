@@ -1,4 +1,4 @@
-/* Panels: how they look and how they sit next to each other. */
+/* Panels: how they look and how they sit in a row. */
 
 .panel {
   display: flex;
@@ -20,17 +20,40 @@
   scrollbar-color: var(--color-border) transparent;
 }
 
-.panel-message {
-  padding: 0.5rem 1rem;
-  color: var(--color-text-muted);
-}
-
 .panel-form {
   background-color: var(--color-bg-medium);
 }
 
-/* Show only the last two panels. Older ones stay mounted (and keep their
-   scroll position) but are hidden. */
-.panel:has(~ .panel ~ .panel) {
-  display: none;
+/* All panels sit side by side in one row, each half the area wide.
+   Anything outside the area is cut off. */
+.panel-area {
+  grid-column: 2 / -1;
+  display: flex;
+  min-height: 0;
+  overflow: clip;
+}
+
+.panel-area > .panel {
+  flex: 0 0 50%;
+  transform: translateX(var(--panel-shift, 0%));
+}
+
+/* A panel on its own (the projects list at /projects) takes the full width. */
+.panel-area > .panel:only-child {
+  flex-basis: 100%;
+}
+
+/* Shift every panel left one panel width for each panel past two, so the
+   last two are the ones you see. */
+.panel-area:has(> .panel:nth-child(3)) {
+  --panel-shift: -100%;
+}
+
+.panel-area:has(> .panel:nth-child(4)) {
+  --panel-shift: -200%;
+}
+
+/* Panels pushed off the left can't be reached with Tab or screen readers. */
+.panel-area > .panel:has(~ .panel ~ .panel) {
+  visibility: hidden;
 }
