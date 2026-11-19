@@ -1,4 +1,7 @@
-/* Panels: how they look and how they sit in a row. */
+/* Panels: how they look, how they sit in a row, and how they move.
+   Part 1 works on its own. Delete part 2 to turn every panel animation off. */
+
+/* ===== 1. Layout ===== */
 
 .panel {
   display: flex;
@@ -56,4 +59,23 @@
 /* Panels pushed off the left can't be reached with Tab or screen readers. */
 .panel-area > .panel:has(~ .panel ~ .panel) {
   visibility: hidden;
+}
+
+/* ===== 2. Motion =====
+   Panels that stay on the page move with plain CSS transitions: when the
+   number of panels changes, --panel-shift and flex-basis change, and the
+   row slides. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-area > .panel {
+    transition:
+      transform 300ms ease,
+      flex-basis 300ms ease,
+      visibility 0s;
+  }
+
+  /* A panel being pushed off the left stays visible until it's slid away. */
+  .panel-area > .panel:has(~ .panel ~ .panel) {
+    transition-delay: 0s, 0s, 300ms;
+  }
 }
