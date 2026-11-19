@@ -14,14 +14,19 @@ const dmSans = localFont({
   display: "swap",
 });
 
-export const metadata = {
-  title: "Next Up",
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={dmSans.variable}>
-      <body>{children}</body>
+      {/* A plain <title> here instead of `metadata.title`: Next removes and
+          re-adds metadata titles on every navigation, so the tab flashed
+          the URL mid-animation. The root layout never unmounts, so this
+          one stays put. */}
+      <head>
+        <title>Next Up</title>
+      </head>
+      <body>
+        {children}
+      </body>
     </html>
   );
 }
