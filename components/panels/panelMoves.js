@@ -1,5 +1,10 @@
 import { getCrumbs } from "@/components/navigation/crumbs";
 
+// View transition types for navigations that remove panels. Links that go
+// back pass these to Next (transitionTypes), and Panel.js turns them into
+// exit animations.
+export const PANEL_BACK = "panel-back";
+
 // Works out how going from one URL to another changes the row of panels.
 // There's one panel per crumb, so the panels that stay are the crumbs both
 // URLs start with.
@@ -31,4 +36,12 @@ export function getPanelMove(fromPathname, toPathname) {
   if (removed === 0) return { kind: "deeper", levels: added };
   if (added === 0) return { kind: removed === 1 ? "back" : "jump" };
   return { kind: "swap" };
+}
+
+// The transitionTypes to give a navigation, so leaving panels animate out.
+// Undefined for anything that doesn't remove panels.
+export function panelTransitionTypes(fromPathname, toPathname) {
+  const kind = getPanelMove(fromPathname, toPathname)?.kind;
+  if (kind === "back") return [PANEL_BACK];
+  return undefined;
 }

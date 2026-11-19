@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { panelTransitionTypes } from "@/components/panels/panelMoves";
 import { getCrumbs } from "./crumbs";
 import styles from "./Breadcrumb.module.css";
 
 export default function Breadcrumb() {
-  const crumbs = getCrumbs(usePathname());
+  const pathname = usePathname();
+  const crumbs = getCrumbs(pathname);
 
   return (
     <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
@@ -16,7 +18,11 @@ export default function Breadcrumb() {
             {index === crumbs.length - 1 ? (
               <span aria-current="page">{crumb.label}</span>
             ) : (
-              <Link href={crumb.href} className={styles.link}>
+              <Link
+                href={crumb.href}
+                className={styles.link}
+                transitionTypes={panelTransitionTypes(pathname, crumb.href)}
+              >
                 {crumb.label}
               </Link>
             )}

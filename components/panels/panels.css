@@ -64,7 +64,25 @@
 /* ===== 2. Motion =====
    Panels that stay on the page move with plain CSS transitions: when the
    number of panels changes, --panel-shift and flex-basis change, and the
-   row slides. */
+   row slides.
+
+   Panels that leave are gone from the page before they could animate, so
+   back navigations use a view transition: the browser keeps a picture of
+   the leaving panel and slides that out (Panel.js names it panel-back).
+   Everything else on the page stays live. */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-old(.panel-back) {
+  animation: none;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .panel-area > .panel {
@@ -88,5 +106,17 @@
         calc(var(--panel-shift, 0%) + var(--enter-offset, 100%))
       );
     }
+  }
+
+  /* Back one level: the leaving panel slides out to the right. */
+  ::view-transition-old(.panel-back) {
+    animation: panel-back-out 300ms ease both;
+  }
+}
+
+@keyframes panel-back-out {
+  to {
+    transform: translateX(100%);
+    opacity: 0;
   }
 }
