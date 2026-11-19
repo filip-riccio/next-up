@@ -78,4 +78,15 @@
   .panel-area > .panel:has(~ .panel ~ .panel) {
     transition-delay: 0s, 0s, 300ms;
   }
+
+  /* Going deeper: new panels start --enter-offset further right (set by
+     PanelArea.js) and slide in with the row. Only panels 3+ need it; the
+     second panel already slides in as the first one shrinks. */
+  @starting-style {
+    .panel-area[data-panel-move="deeper"] > .panel:nth-child(n + 3) {
+      transform: translateX(
+        calc(var(--panel-shift, 0%) + var(--enter-offset, 100%))
+      );
+    }
+  }
 }
