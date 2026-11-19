@@ -1,3 +1,5 @@
+import "./panels.css";
+
 export default function Panel({ title, header, className, children }) {
   return (
     <section className={className ? `panel ${className}` : "panel"}>

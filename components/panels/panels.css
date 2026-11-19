@@ -1,0 +1,36 @@
+/* Panels: how they look and how they sit next to each other. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-title {
+  font-size: 2.2rem;
+  padding-left: 1rem;
+  padding-top: 0.2rem;
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.panel-message {
+  padding: 0.5rem 1rem;
+  color: var(--color-text-muted);
+}
+
+.panel-form {
+  background-color: var(--color-bg-medium);
+}
+
+/* Show only the last two panels. Older ones stay mounted (and keep their
+   scroll position) but are hidden. */
+.panel:has(~ .panel ~ .panel) {
+  display: none;
+}
