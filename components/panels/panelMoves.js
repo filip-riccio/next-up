@@ -4,6 +4,7 @@ import { getCrumbs } from "@/components/navigation/crumbs";
 // back pass these to Next (transitionTypes), and Panel.js turns them into
 // exit animations.
 export const PANEL_BACK = "panel-back";
+export const PANEL_JUMP = "panel-jump";
 
 // Works out how going from one URL to another changes the row of panels.
 // There's one panel per crumb, so the panels that stay are the crumbs both
@@ -43,5 +44,6 @@ export function getPanelMove(fromPathname, toPathname) {
 export function panelTransitionTypes(fromPathname, toPathname) {
   const kind = getPanelMove(fromPathname, toPathname)?.kind;
   if (kind === "back") return [PANEL_BACK];
+  if (kind === "jump") return [PANEL_JUMP];
   return undefined;
 }

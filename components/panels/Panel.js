@@ -1,14 +1,15 @@
 import { ViewTransition } from "react";
-import { PANEL_BACK } from "./panelMoves";
+import { PANEL_BACK, PANEL_JUMP } from "./panelMoves";
 import "./panels.css";
 
 export default function Panel({ title, header, className, children }) {
   return (
-    // Only animates when the panel is removed by a back navigation.
-    // The class name matches the ::view-transition-old() rule in the CSS.
+    // Only animates when the panel is removed by a back or jump navigation.
+    // The class names match the ::view-transition-old() rules in the CSS.
     <ViewTransition
       exit={{
         [PANEL_BACK]: "panel-back",
+        [PANEL_JUMP]: "panel-jump",
         default: "none",
       }}
       default="none"

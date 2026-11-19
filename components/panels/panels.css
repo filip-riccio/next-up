@@ -67,9 +67,9 @@
    row slides.
 
    Panels that leave are gone from the page before they could animate, so
-   back navigations use a view transition: the browser keeps a picture of
-   the leaving panel and slides that out (Panel.js names it panel-back).
-   Everything else on the page stays live. */
+   back and jump navigations use a view transition: the browser keeps a
+   picture of each leaving panel and slides that out (Panel.js names them
+   panel-back or panel-jump). Everything else on the page stays live. */
 
 ::view-transition {
   pointer-events: none;
@@ -80,7 +80,8 @@
 }
 
 ::view-transition-new(root),
-::view-transition-old(.panel-back) {
+::view-transition-old(.panel-back),
+::view-transition-old(.panel-jump) {
   animation: none;
 }
 
@@ -112,11 +113,45 @@
   ::view-transition-old(.panel-back) {
     animation: panel-back-out 300ms ease both;
   }
+
+  /* Jumping back further: the whole row moves right by one area width.
+     Leaving panels (half width, so 200%) slide out... */
+  ::view-transition-old(.panel-jump) {
+    animation: panel-jump-out 300ms ease both;
+  }
+
+  /* ...and the panels you land on follow in from the left. A jump always
+     lands on one or two panels, so the :not() stops this matching the
+     page as it was just before the jump. */
+  html:active-view-transition-type(panel-jump)
+    .panel-area:not(:has(> .panel:nth-child(3)))
+    > .panel {
+    transition: none;
+    animation: panel-jump-in 300ms ease both;
+  }
+
+  /* They start one area width to the left: two half-width panels (the
+     default -200%), or one full-width panel. */
+  .panel-area > .panel:only-child {
+    --jump-from: -100%;
+  }
 }
 
 @keyframes panel-back-out {
   to {
     transform: translateX(100%);
     opacity: 0;
+  }
+}
+
+@keyframes panel-jump-out {
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes panel-jump-in {
+  from {
+    translate: var(--jump-from, -200%);
   }
 }
