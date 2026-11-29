@@ -18,6 +18,16 @@
   padding-top: 0.2rem;
 }
 
+/* Buttons on the right of the title row. Normal text size, not the
+   title's. */
+.panel-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding-right: 0.5rem;
+  font-size: 1rem;
+}
+
 /* Back arrow (PanelBack.js). Only the last panel shows it: that's the
    panel going back closes. */
 .panel-back {

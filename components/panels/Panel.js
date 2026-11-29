@@ -3,7 +3,8 @@ import { PANEL_BACK, PANEL_JUMP } from "./panelMoves";
 import PanelBack from "./PanelBack";
 import "./panels.css";
 
-export default function Panel({ title, header, className, children }) {
+// `actions`: buttons on the right of the title row, e.g. New or Edit.
+export default function Panel({ title, actions, header, className, children }) {
   return (
     // Only animates when the panel is removed by a back or jump navigation.
     // The class names match the ::view-transition-old() rules in the CSS.
@@ -19,6 +20,7 @@ export default function Panel({ title, header, className, children }) {
         <div className="panel-title">
           <PanelBack />
           {title}
+          {actions && <div className="panel-actions">{actions}</div>}
         </div>
         {header}
         <div className="panel-body">{children}</div>
