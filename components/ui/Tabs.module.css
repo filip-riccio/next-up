@@ -4,25 +4,36 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/* flex: 1 on every tab splits the row evenly. Unselected tabs use the full
-   text colour (muted grey was too faint on the grey background); the
-   selected one is told apart by bold text and the underline. */
+/* Unselected tabs use the full text colour (muted grey was too faint on the
+   grey background); the selected one is told apart by bold text and the
+   underline. */
+/* Every tab starts the same width (flex: 1 1 0). The selected one can't
+   shrink below its own content (min-width: max-content), so it never wraps;
+   when space is tight it grows and the others shrink and end in "…". */
 .tab {
   display: flex;
-  flex: 1;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  min-width: 0;
+  /* A little room either side, so a + never touches the next tab. */
+  padding: 0 0.3rem;
   border-bottom: 3px solid transparent;
 }
 
 .selected {
+  min-width: max-content;
   border-bottom-color: var(--color-primary);
 }
 
 .label {
+  min-width: 0;
+  overflow: hidden;
   padding: 0.3rem 0.25rem 0.6rem;
   color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
 }
 
