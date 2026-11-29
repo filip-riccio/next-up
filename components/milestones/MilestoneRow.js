@@ -7,21 +7,20 @@ export default function MilestoneRow({ milestone, href }) {
   const done = Boolean(milestone.completed_at);
 
   return (
-    <ResourceRow href={href} pending={milestone.pending}>
-      <div className={styles.row}>
-        <p className={done ? `${styles.title} ${styles.done}` : styles.title}>
-          {milestone.title}
-        </p>
-        {done ? (
+    <ResourceRow
+      href={href}
+      pending={milestone.pending}
+      aside={
+        done ? (
           <span className={styles.complete}>✓ Done</span>
         ) : (
           milestone.due_date && (
-            <span className={styles.due}>
-              Due {formatDate(milestone.due_date)}
-            </span>
+            <span>Due {formatDate(milestone.due_date)}</span>
           )
-        )}
-      </div>
+        )
+      }
+    >
+      <p className={done ? styles.done : undefined}>{milestone.title}</p>
     </ResourceRow>
   );
 }

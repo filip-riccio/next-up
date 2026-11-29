@@ -3,9 +3,12 @@ import styles from "./ProjectRow.module.css";
 
 export default function ProjectRow({ project }) {
   return (
-    <ResourceRow href={`/projects/${project.id}`} pending={project.pending}>
+    <ResourceRow
+      href={`/projects/${project.id}`}
+      pending={project.pending}
+      detail={project.description}
+    >
       <h3 className={styles.name}>{project.name}</h3>
-      <p className={styles.description}>{project.description}</p>
     </ResourceRow>
   );
 }
