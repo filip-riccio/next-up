@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { auth, users, ApiError } from "@/lib/api";
 import { saveToken, saveUser, clearSession } from "@/lib/session";
+import useSession from "@/lib/useSession";
 import FormField from "@/components/ui/FormField";
 import Button from "@/components/ui/Button";
 import styles from "./LoginForm.module.css";
@@ -28,6 +29,7 @@ function validate(email, password) {
 
 export default function LoginForm() {
   const router = useRouter();
+  const { user: loggedInUser, loaded } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   // Problems with one field, shown under that field.
@@ -35,6 +37,13 @@ export default function LoginForm() {
   // A problem with the whole form, shown above it (e.g. wrong password).
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  // Already logged in in this tab? Skip the form.
+  useEffect(() => {
+    if (loaded && loggedInUser) {
+      router.replace("/dashboard");
+    }
+  }, [loaded, loggedInUser, router]);
 
   async function handleSubmit(event) {
     event.preventDefault();
