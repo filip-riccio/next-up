@@ -5,6 +5,7 @@ import PanelMessage from "@/components/ui/PanelMessage";
 import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
 import { users, tasks, describeError } from "@/lib/api";
+import withoutOrphans from "@/lib/withoutOrphans";
 import styles from "./MemberTasksPanel.module.css";
 
 // One team member and the tasks assigned to them, across every project.
@@ -17,7 +18,9 @@ export default function MemberTasksPanel({ userId }) {
     ]);
     return {
       member: userPage.data.find((user) => user.id === userId),
-      tasks: taskPage.data.filter((task) => task.assigned_to?.id === userId),
+      tasks: withoutOrphans(taskPage.data).filter(
+        (task) => task.assigned_to?.id === userId,
+      ),
     };
   });
 

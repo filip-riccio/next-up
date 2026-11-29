@@ -6,6 +6,7 @@ import PanelMessage from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import useApiData from "@/lib/useApiData";
 import { tasks, describeError } from "@/lib/api";
+import withoutOrphans from "@/lib/withoutOrphans";
 import TaskList from "./TaskList";
 import styles from "./AllTasksPanel.module.css";
 
@@ -37,7 +38,7 @@ export default function AllTasksPanel() {
   }
 
   const pages = [firstPage, ...laterPages];
-  const allTasks = pages.flatMap((page) => page.data);
+  const allTasks = withoutOrphans(pages.flatMap((page) => page.data));
   const lastMeta = pages.at(-1).meta;
 
   async function loadMore() {

@@ -6,6 +6,7 @@ import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
 import useSession from "@/lib/useSession";
 import { tasks, milestones, describeError } from "@/lib/api";
+import withoutOrphans from "@/lib/withoutOrphans";
 import StatCard from "./StatCard";
 import MilestoneProgress from "./MilestoneProgress";
 import styles from "./Dashboard.module.css";
@@ -42,7 +43,10 @@ export default function Dashboard() {
       tasks.list({ perPage: 100 }),
       milestones.list({ perPage: 100 }),
     ]);
-    return { tasks: taskPage.data, milestones: milestonePage.data };
+    return {
+      tasks: withoutOrphans(taskPage.data),
+      milestones: withoutOrphans(milestonePage.data),
+    };
   });
 
   let content;

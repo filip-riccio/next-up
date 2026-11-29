@@ -5,6 +5,7 @@ import PanelMessage from "@/components/ui/PanelMessage";
 import ResourceList from "@/components/ui/ResourceList";
 import useApiData from "@/lib/useApiData";
 import { users, tasks, describeError } from "@/lib/api";
+import withoutOrphans from "@/lib/withoutOrphans";
 import MemberRow from "./MemberRow";
 
 // Everyone on the team with their task counts. The users list has no
@@ -16,7 +17,7 @@ export default function TeamListPanel() {
       users.list({ perPage: 100 }),
       tasks.list({ perPage: 100 }),
     ]);
-    return { members: userPage.data, tasks: taskPage.data };
+    return { members: userPage.data, tasks: withoutOrphans(taskPage.data) };
   });
 
   let content;
