@@ -22,7 +22,8 @@ body {
   font-family: var(--font-dm-sans), sans-serif;
   color: var(--color-text);
   display: grid;
-  grid-template-columns: 1fr 4fr 4fr;
+  /* Columns differ on phones and desktop, so they're Tailwind classes on
+     <body> in app/layout.js. */
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
   background-color: var(--color-bg-dark);

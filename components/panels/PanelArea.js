@@ -14,7 +14,8 @@ export default function PanelArea({ children }) {
 
   return (
     <div
-      className="panel-area"
+      // Full width on phones (no sidebar column), beside the sidebar from md up.
+      className="panel-area col-span-full md:col-[2/-1]"
       data-panel-move={move?.kind}
       // How far right new panels start: one panel width per level gained,
       // so going two levels deeper slides both in as one row.
