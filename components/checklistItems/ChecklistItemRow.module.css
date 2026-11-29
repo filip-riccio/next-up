@@ -1,9 +1,3 @@
-.item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
 .check {
   display: flex;
   align-items: center;
@@ -16,14 +10,10 @@
 }
 
 .failed {
-  margin-left: auto;
-  font-size: var(--text-sm);
   color: var(--color-error);
 }
 
 .edit {
-  margin-left: auto;
-  font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
 

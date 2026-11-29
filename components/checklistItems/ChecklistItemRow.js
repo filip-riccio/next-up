@@ -39,28 +39,32 @@ export default function ChecklistItemRow({ checklistItem, editHref }) {
   }
 
   return (
-    <ResourceRow pending={checklistItem.pending}>
-      <div className={styles.item}>
-        <label className={styles.check}>
-          <input
-            type="checkbox"
-            checked={completed}
-            onChange={handleToggle}
-            // Not while a save is on its way, or for a new item with no id yet.
-            disabled={saving || checklistItem.pending}
-          />
-          <span className={completed ? styles.completed : undefined}>
-            {checklistItem.label}
-          </span>
-        </label>
-        {failed && <span className={styles.failed}>Couldn&apos;t save</span>}
-        {/* A new item has no real id yet, so nothing to edit. */}
-        {!checklistItem.pending && (
-          <Link href={editHref} className={styles.edit}>
-            Edit
-          </Link>
-        )}
-      </div>
+    <ResourceRow
+      pending={checklistItem.pending}
+      aside={
+        <>
+          {failed && <span className={styles.failed}>Couldn&apos;t save</span>}
+          {/* A new item has no real id yet, so nothing to edit. */}
+          {!checklistItem.pending && (
+            <Link href={editHref} className={styles.edit}>
+              Edit
+            </Link>
+          )}
+        </>
+      }
+    >
+      <label className={styles.check}>
+        <input
+          type="checkbox"
+          checked={completed}
+          onChange={handleToggle}
+          // Not while a save is on its way, or for a new item with no id yet.
+          disabled={saving || checklistItem.pending}
+        />
+        <span className={completed ? styles.completed : undefined}>
+          {checklistItem.label}
+        </span>
+      </label>
     </ResourceRow>
   );
 }
