@@ -6,16 +6,19 @@
 }
 
 .pending {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  position: relative;
   cursor: progress;
 }
 
 .pendingContent {
-  flex: 1;
-  min-width: 0;
-  opacity: 0.6;
+  opacity: 0.4;
+}
+
+/* The spinner, centred over the row without taking up any room. */
+.pending > [role="status"] {
+  position: absolute;
+  inset: 0;
+  margin: auto;
 }
 
 /* Hover only with a real mouse or trackpad. On touch screens :hover
