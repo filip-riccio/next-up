@@ -16,10 +16,14 @@ export default function TaskRow({ task, projectId, showProject }) {
             <p className={styles.project}>{task.project.name}</p>
           )}
         </div>
-        {task.due_date && (
-          <span className={styles.due}>{formatDate(task.due_date)}</span>
-        )}
-        <StatusBadge status={task.status} />
+        {/* Status and due date stacked and right-aligned, so their edges
+            line up from row to row. */}
+        <div className={styles.side}>
+          {task.due_date && (
+            <span className={styles.due}>{formatDate(task.due_date)}</span>
+          )}
+          <StatusBadge status={task.status} />
+        </div>
       </div>
     </ResourceRow>
   );
