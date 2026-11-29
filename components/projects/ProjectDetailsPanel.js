@@ -5,13 +5,13 @@ import Panel from "@/components/panels/Panel";
 import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
+import DetailsCard from "@/components/ui/DetailsCard";
 import TaskList from "@/components/tasks/TaskList";
 import MilestoneList from "@/components/milestones/MilestoneList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
 import { projects } from "@/lib/api";
-import ProjectDetails from "./ProjectDetails";
 
 // The project panel: its details, then tabs for its tasks, milestones and
 // comments. One request gets all of it
@@ -112,7 +112,11 @@ export default function ProjectDetailsPanel({ projectId }) {
       // while a long list scrolls under them.
       header={
         <>
-          <ProjectDetails project={project} />
+          <DetailsCard
+            title={project.name}
+            description={project.description}
+            pending={project.pending}
+          />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
         </>
       }
