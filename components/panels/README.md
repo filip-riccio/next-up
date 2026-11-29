@@ -1,7 +1,8 @@
 # Panels
 
 Panels sit side by side in one row (`PanelArea`). There's one panel per
-breadcrumb, and you see the last two. Each nested layout under
+breadcrumb. You see the last two on desktop, and only the last one on
+phones (below Tailwind's `md`, 768px). Each nested layout under
 `app/projects` adds one `Panel`.
 
 ## Files
@@ -17,11 +18,26 @@ Nothing outside this folder knows about animation, except two places that
 pass `panelTransitionTypes(...)` to a Link: `Breadcrumb.js` and
 `ResourceForm.js` (Cancel/Save).
 
+## Phones vs desktop
+
+The only difference is how many panels fit: `--visible-panels`, set on
+`<html>` in `app/layout.js` with Tailwind (`[--visible-panels:1]
+md:[--visible-panels:2]`). `PanelArea.js` sets `--panel-count` from the
+URL. `panels.css` works out panel width, how far the row shifts and how far
+jumps slide from those two numbers, the same way on every screen.
+
+Hiding the panels pushed off the left (so Tab skips them) needs a different
+selector per screen size, so that one is Tailwind classes in `PanelArea.js`
+(`max-md:` and `md:`, written so they never overlap).
+
+The Back button next to the breadcrumbs goes up one level (the previous
+crumb), so it always closes the last panel with the same animation.
+
 ## How each move animates
 
 | Move                          | How                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------- |
-| Deeper (click a row)          | CSS only. The row shifts left, new panel starts off to the right (`@starting-style`). |
+| Deeper (click a row)          | CSS only. The row shifts left, new panel starts off to the right (`@starting-style`). On desktop the second panel needs no offset, it appears as the first shrinks to half. |
 | Swap (task 1 -> task 2)       | Snaps. `data-panel-move="swap"` means no starting offset.                             |
 | Back one level                | View transition. A picture of the leaving panel slides right; the rest is live CSS.  |
 | Jump back (earlier crumb)     | View transition. Leaving panels slide right, the panels you land on follow from the left. |
