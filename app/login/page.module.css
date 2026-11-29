@@ -1,0 +1,25 @@
+/* The body is the app's sidebar + panels grid, so take up all of it. */
+.page {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.card {
+  width: min(100%, 24rem);
+  background-color: var(--color-bg-light);
+  border-radius: var(--radius);
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.subtitle {
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+}
