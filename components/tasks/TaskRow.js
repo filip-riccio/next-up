@@ -8,7 +8,10 @@ import styles from "./TaskRow.module.css";
 // include its project, and `showProject` puts its name under the task's.
 export default function TaskRow({ task, projectId, showProject }) {
   return (
-    <ResourceRow href={`/projects/${projectId}/tasks/${task.id}`}>
+    <ResourceRow
+      href={`/projects/${projectId}/tasks/${task.id}`}
+      pending={task.pending}
+    >
       <div className={styles.row}>
         <div className={styles.name}>
           <p>{task.name}</p>

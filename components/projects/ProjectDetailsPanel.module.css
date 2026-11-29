@@ -1,0 +1,6 @@
+/* Buttons at the top of a tab, e.g. "New task". */
+.tabActions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.5rem 0.5rem 0;
+}

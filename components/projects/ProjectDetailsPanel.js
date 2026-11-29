@@ -9,9 +9,10 @@ import TaskList from "@/components/tasks/TaskList";
 import MilestoneList from "@/components/milestones/MilestoneList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
-import { usePending, applyPendingTo } from "@/lib/pending";
+import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
 import { projects, describeError } from "@/lib/api";
 import ProjectDetails from "./ProjectDetails";
+import styles from "./ProjectDetailsPanel.module.css";
 
 // The project panel: its details, then tabs for its tasks, milestones and
 // comments. One request gets all of it
@@ -21,6 +22,7 @@ export default function ProjectDetailsPanel({ projectId }) {
     projects.get(projectId, { include: ["tasks", "milestones", "comments"] }),
   );
   const pending = usePending("projects");
+  const pendingTasks = usePending("tasks");
   // The layout keeps this panel mounted while you're in one of its tasks,
   // so the chosen tab is still chosen when you come back.
   const [tab, setTab] = useState("tasks");
@@ -47,21 +49,38 @@ export default function ProjectDetailsPanel({ projectId }) {
 
   // An edit still waiting on the queue worker shows on the card straight away.
   const project = applyPendingTo(data, pending);
+  // Task saves still waiting on the queue worker. New tasks only count here
+  // if they're for this project.
+  const projectTasks = applyPending(
+    project.tasks,
+    pendingTasks.filter(
+      (change) =>
+        change.action !== "create" || change.fields.project_id === projectId,
+    ),
+  );
 
   const tabs = [
-    { id: "tasks", label: "Tasks", count: project.tasks.length },
+    { id: "tasks", label: "Tasks", count: projectTasks.length },
     { id: "milestones", label: "Milestones", count: project.milestones.length },
     { id: "comments", label: "Comments", count: project.comments.length },
   ];
 
   let content;
   if (tab === "tasks") {
-    content =
-      project.tasks.length === 0 ? (
-        <PanelMessage>No tasks yet.</PanelMessage>
-      ) : (
-        <TaskList tasks={project.tasks} projectId={projectId} />
-      );
+    content = (
+      <>
+        <div className={styles.tabActions}>
+          <Button href={`/projects/${projectId}/tasks/new`} variant="primary">
+            New task
+          </Button>
+        </div>
+        {projectTasks.length === 0 ? (
+          <PanelMessage>No tasks yet.</PanelMessage>
+        ) : (
+          <TaskList tasks={projectTasks} projectId={projectId} />
+        )}
+      </>
+    );
   } else if (tab === "milestones") {
     content =
       project.milestones.length === 0 ? (
