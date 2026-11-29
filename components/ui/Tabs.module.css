@@ -2,39 +2,62 @@
   display: flex;
   margin: 0 0.5rem;
   border-bottom: 1px solid var(--color-border);
+  /* The tab row measures its own width, for the narrow-panel rule below. */
+  container-type: inline-size;
 }
 
 /* Unselected tabs use the full text colour (muted grey was too faint on the
    grey background); the selected one is told apart by bold text and the
    underline. */
-/* Every tab starts the same width (flex: 1 1 0). The selected one can't
-   shrink below its own content (min-width: max-content), so it never wraps;
-   when space is tight it grows and the others shrink and end in "…". */
+
+/* Every tab starts as an even third (flex-basis), but none can get narrower
+   than its own text (min-width: max-content). When the active tab and its
+   + need more room, the others shrink, but only down to their text, so a
+   short tab like "Tasks (6)" gives up its spare space before a long one. */
 .tab {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 33.33%;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-width: 0;
+  min-width: max-content;
   /* A little room either side, so a + never touches the next tab. */
   padding: 0 0.3rem;
   border-bottom: 3px solid transparent;
 }
 
+/* Last resort, on a very narrow panel: the other tabs may cut their name
+   off ("Comm… (0)"). The active tab never does. Sized from their text
+   (flex-basis: auto), so longer names give up more than short ones. */
+@container (width < 340px) {
+  .tab:not(.selected) {
+    flex-basis: auto;
+    min-width: 0;
+  }
+}
+
 .selected {
-  min-width: max-content;
   border-bottom-color: var(--color-primary);
 }
 
 .label {
+  display: flex;
+  gap: 0.25em;
   min-width: 0;
-  overflow: hidden;
   padding: 0.3rem 0.25rem 0.6rem;
   color: var(--color-text);
-  text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  flex-shrink: 0;
 }
 
 .selected .label {

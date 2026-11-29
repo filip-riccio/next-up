@@ -29,7 +29,10 @@ export default function Tabs({ tabs, active, onChange }) {
               className={styles.label}
               onClick={() => onChange(tab.id)}
             >
-              {tab.label} ({tab.count})
+              {/* Separate spans so only the name can be cut off ("Comm…"),
+                  never the count. */}
+              <span className={styles.name}>{tab.label}</span>
+              <span className={styles.count}>({tab.count})</span>
             </button>
             {selected && tab.addHref && (
               <Link
