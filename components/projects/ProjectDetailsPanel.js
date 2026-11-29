@@ -23,6 +23,7 @@ export default function ProjectDetailsPanel({ projectId }) {
   const pending = usePending("projects");
   const pendingTasks = usePending("tasks");
   const pendingMilestones = usePending("milestones");
+  const pendingComments = usePending("comments");
   // The layout keeps this panel mounted while you're in one of its tasks,
   // so the chosen tab is still chosen when you come back.
   const [tab, setTab] = useState("tasks");
@@ -67,6 +68,16 @@ export default function ProjectDetailsPanel({ projectId }) {
     ),
   );
 
+  const projectComments = applyPending(
+    project.comments,
+    pendingComments.filter(
+      (change) =>
+        change.action !== "create" ||
+        (change.fields.commentable_type === "project" &&
+          change.fields.commentable_id === projectId),
+    ),
+  );
+
   const tabs = [
     {
       id: "tasks",
@@ -82,7 +93,13 @@ export default function ProjectDetailsPanel({ projectId }) {
       addHref: `/projects/${projectId}/milestones/new`,
       addLabel: "New milestone",
     },
-    { id: "comments", label: "Comments", count: project.comments.length },
+    {
+      id: "comments",
+      label: "Comments",
+      count: projectComments.length,
+      addHref: `/projects/${projectId}/comments/new`,
+      addLabel: "New comment",
+    },
   ];
 
   let content;
@@ -102,10 +119,10 @@ export default function ProjectDetailsPanel({ projectId }) {
       );
   } else {
     content =
-      project.comments.length === 0 ? (
+      projectComments.length === 0 ? (
         <PanelMessage>No comments yet.</PanelMessage>
       ) : (
-        <CommentList comments={project.comments} />
+        <CommentList comments={projectComments} />
       );
   }
 

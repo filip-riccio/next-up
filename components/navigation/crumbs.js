@@ -4,11 +4,12 @@ const typeNames = {
   tasks: "Task",
   milestones: "Milestone",
   "checklist-items": "Checklist item",
+  comments: "Comment",
   team: "Member",
 };
 
 // Types that only have an edit panel, so their ID on its own isn't a page.
-const noDetailsPage = ["checklist-items", "milestones"];
+const noDetailsPage = ["checklist-items", "milestones", "comments"];
 
 function capitalise(text) {
   return text[0].toUpperCase() + text.slice(1);

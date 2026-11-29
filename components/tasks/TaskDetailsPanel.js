@@ -20,6 +20,7 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   );
   const pending = usePending("tasks");
   const pendingItems = usePending("checklist-items");
+  const pendingComments = usePending("comments");
   // Stays chosen while a checklist item is open (the layout keeps this
   // panel mounted).
   const [tab, setTab] = useState("checklist");
@@ -57,6 +58,16 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
     ),
   );
 
+  const taskComments = applyPending(
+    task.comments,
+    pendingComments.filter(
+      (change) =>
+        change.action !== "create" ||
+        (change.fields.commentable_type === "task" &&
+          change.fields.commentable_id === taskId),
+    ),
+  );
+
   const tabs = [
     {
       id: "checklist",
@@ -65,7 +76,13 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
       addHref: `/projects/${projectId}/tasks/${taskId}/checklist-items/new`,
       addLabel: "New checklist item",
     },
-    { id: "comments", label: "Comments", count: task.comments.length },
+    {
+      id: "comments",
+      label: "Comments",
+      count: taskComments.length,
+      addHref: `/projects/${projectId}/tasks/${taskId}/comments/new`,
+      addLabel: "New comment",
+    },
   ];
 
   let content;
@@ -81,10 +98,10 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
       );
   } else {
     content =
-      task.comments.length === 0 ? (
+      taskComments.length === 0 ? (
         <PanelMessage>No comments yet.</PanelMessage>
       ) : (
-        <CommentList comments={task.comments} />
+        <CommentList comments={taskComments} />
       );
   }
 

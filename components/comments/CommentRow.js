@@ -5,7 +5,7 @@ import styles from "./CommentRow.module.css";
 // ("1 day ago").
 export default function CommentRow({ comment }) {
   return (
-    <ResourceRow>
+    <ResourceRow pending={comment.pending}>
       <p>{comment.content}</p>
       <p className={styles.meta}>
         {comment.user?.name ?? "Someone"} · {comment.created.human}
