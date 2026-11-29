@@ -3,11 +3,13 @@
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
+import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import TaskList from "@/components/tasks/TaskList";
 import MilestoneList from "@/components/milestones/MilestoneList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
+import { usePending, applyPendingTo } from "@/lib/pending";
 import { projects, describeError } from "@/lib/api";
 import ProjectDetails from "./ProjectDetails";
 
@@ -15,9 +17,10 @@ import ProjectDetails from "./ProjectDetails";
 // comments. One request gets all of it
 // (?include=tasks,milestones,comments).
 export default function ProjectDetailsPanel({ projectId }) {
-  const { data: project, error, loading } = useApiData(projectId, () =>
+  const { data, error, loading } = useApiData(projectId, () =>
     projects.get(projectId, { include: ["tasks", "milestones", "comments"] }),
   );
+  const pending = usePending("projects");
   // The layout keeps this panel mounted while you're in one of its tasks,
   // so the chosen tab is still chosen when you come back.
   const [tab, setTab] = useState("tasks");
@@ -41,6 +44,9 @@ export default function ProjectDetailsPanel({ projectId }) {
       </Panel>
     );
   }
+
+  // An edit still waiting on the queue worker shows on the card straight away.
+  const project = applyPendingTo(data, pending);
 
   const tabs = [
     { id: "tasks", label: "Tasks", count: project.tasks.length },
@@ -75,6 +81,7 @@ export default function ProjectDetailsPanel({ projectId }) {
   return (
     <Panel
       title="Project Details"
+      actions={<Button href={`/projects/${projectId}/edit`}>Edit</Button>}
       // In the header (outside the scrolling area) so the tabs stay put
       // while a long list scrolls under them.
       header={
