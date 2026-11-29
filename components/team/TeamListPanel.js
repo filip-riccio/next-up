@@ -4,21 +4,13 @@ import Panel from "@/components/panels/Panel";
 import { loadingStatus } from "@/components/ui/PanelMessage";
 import ResourceList from "@/components/ui/ResourceList";
 import useApiData from "@/lib/useApiData";
-import { users, tasks } from "@/lib/api";
-import withoutOrphans from "@/lib/withoutOrphans";
+import loadTeam from "./loadTeam";
 import MemberRow from "./MemberRow";
 
-// Everyone on the team with their task counts. The users list has no
-// counts, so this loads all tasks too (two requests, side by side) and
-// counts them here.
+// Everyone on the team with their task counts, counted here from all the
+// tasks (see loadTeam).
 export default function TeamListPanel() {
-  const { data, error, loading } = useApiData("team", async () => {
-    const [userPage, taskPage] = await Promise.all([
-      users.list({ perPage: 100 }),
-      tasks.list({ perPage: 100 }),
-    ]);
-    return { members: userPage.data, tasks: withoutOrphans(taskPage.data) };
-  });
+  const { data, error, loading } = useApiData("team", loadTeam);
 
   let content = loadingStatus({ loading, error, what: "team" });
   if (!content) {
