@@ -32,6 +32,21 @@
   }
 }
 
+.danger {
+  color: var(--color-bg-light);
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .danger:hover {
+    background-color: var(--color-error);
+    filter: brightness(0.95);
+  }
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: default;
