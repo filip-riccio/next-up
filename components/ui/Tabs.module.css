@@ -8,22 +8,55 @@
    text colour (muted grey was too faint on the grey background); the
    selected one is told apart by bold text and the underline. */
 .tab {
+  display: flex;
   flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-bottom: 3px solid transparent;
+}
+
+.selected {
+  border-bottom-color: var(--color-primary);
+}
+
+.label {
   padding: 0.3rem 0.25rem 0.6rem;
   color: var(--color-text);
-  border-bottom: 3px solid transparent;
   cursor: pointer;
 }
 
-.tab[aria-selected="true"] {
+.selected .label {
   font-weight: 600;
-  border-bottom-color: var(--color-primary);
+}
+
+/* The small blue + on the active tab, a rounded square. Nudged up by the same amount as the
+   label's extra bottom padding, so the two line up. */
+.add {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-bottom: 0.3rem;
+  color: var(--color-bg-light);
+  background-color: var(--color-info);
+  border-radius: 0.3rem;
+}
+
+.add svg {
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 /* Hover only with a real mouse or trackpad. On touch screens :hover
    sticks after a tap. */
 @media (hover: hover) {
-  .tab:not([aria-selected="true"]):hover {
+  .tab:not(.selected):hover {
     border-bottom-color: var(--color-border);
+  }
+
+  .add:hover {
+    filter: brightness(0.95);
   }
 }

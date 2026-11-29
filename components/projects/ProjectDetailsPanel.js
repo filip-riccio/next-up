@@ -12,7 +12,6 @@ import useApiData from "@/lib/useApiData";
 import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
 import { projects, describeError } from "@/lib/api";
 import ProjectDetails from "./ProjectDetails";
-import styles from "./ProjectDetailsPanel.module.css";
 
 // The project panel: its details, then tabs for its tasks, milestones and
 // comments. One request gets all of it
@@ -60,27 +59,25 @@ export default function ProjectDetailsPanel({ projectId }) {
   );
 
   const tabs = [
-    { id: "tasks", label: "Tasks", count: projectTasks.length },
+    {
+      id: "tasks",
+      label: "Tasks",
+      count: projectTasks.length,
+      addHref: `/projects/${projectId}/tasks/new`,
+      addLabel: "New task",
+    },
     { id: "milestones", label: "Milestones", count: project.milestones.length },
     { id: "comments", label: "Comments", count: project.comments.length },
   ];
 
   let content;
   if (tab === "tasks") {
-    content = (
-      <>
-        <div className={styles.tabActions}>
-          <Button href={`/projects/${projectId}/tasks/new`} variant="primary">
-            New task
-          </Button>
-        </div>
-        {projectTasks.length === 0 ? (
-          <PanelMessage>No tasks yet.</PanelMessage>
-        ) : (
-          <TaskList tasks={projectTasks} projectId={projectId} />
-        )}
-      </>
-    );
+    content =
+      projectTasks.length === 0 ? (
+        <PanelMessage>No tasks yet.</PanelMessage>
+      ) : (
+        <TaskList tasks={projectTasks} projectId={projectId} />
+      );
   } else if (tab === "milestones") {
     content =
       project.milestones.length === 0 ? (
