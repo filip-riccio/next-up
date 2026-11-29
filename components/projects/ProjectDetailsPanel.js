@@ -50,32 +50,24 @@ export default function ProjectDetailsPanel({ projectId }) {
 
   // An edit still waiting on the queue worker shows on the card straight away.
   const project = applyPendingTo(data, pending);
-  // Task saves still waiting on the queue worker. New tasks only count here
-  // if they're for this project.
+  // Saves still waiting on the queue worker show straight away, and count
+  // in the tabs. New ones only count here if they're for this project.
   const projectTasks = applyPending(
     project.tasks,
-    pendingTasks.filter(
-      (change) =>
-        change.action !== "create" || change.fields.project_id === projectId,
-    ),
+    pendingTasks,
+    (task) => task.project_id === projectId,
   );
-
   const projectMilestones = applyPending(
     project.milestones,
-    pendingMilestones.filter(
-      (change) =>
-        change.action !== "create" || change.fields.project_id === projectId,
-    ),
+    pendingMilestones,
+    (milestone) => milestone.project_id === projectId,
   );
-
   const projectComments = applyPending(
     project.comments,
-    pendingComments.filter(
-      (change) =>
-        change.action !== "create" ||
-        (change.fields.commentable_type === "project" &&
-          change.fields.commentable_id === projectId),
-    ),
+    pendingComments,
+    (comment) =>
+      comment.commentable_type === "project" &&
+      comment.commentable_id === projectId,
   );
 
   const tabs = [

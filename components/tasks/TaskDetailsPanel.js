@@ -49,23 +49,19 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   // An edit still waiting on the queue worker shows on the card straight away.
   const task = applyPendingTo(data, pending);
 
-  // Checklist saves still waiting on the queue worker (ticks, new items for
-  // this task, edits, deletes) show straight away, and count in the tab.
+  // Saves still waiting on the queue worker (ticks, new items, edits,
+  // deletes) show straight away, and count in the tabs. New ones only count
+  // here if they're for this task.
   const items = applyPending(
     task.checklist_items,
-    pendingItems.filter(
-      (change) => change.action !== "create" || change.fields.task_id === taskId,
-    ),
+    pendingItems,
+    (item) => item.task_id === taskId,
   );
-
   const taskComments = applyPending(
     task.comments,
-    pendingComments.filter(
-      (change) =>
-        change.action !== "create" ||
-        (change.fields.commentable_type === "task" &&
-          change.fields.commentable_id === taskId),
-    ),
+    pendingComments,
+    (comment) =>
+      comment.commentable_type === "task" && comment.commentable_id === taskId,
   );
 
   const tabs = [
