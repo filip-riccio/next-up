@@ -70,10 +70,7 @@ export default function SideBar() {
           "md:static md:w-auto md:translate-x-0 md:visible",
         ].join(" ")}
       >
-        {/* "Next" in the brand coral, "Up" in the secondary blue. */}
-        <div className={styles.logo}>
-          Next <span className={styles.logoUp}>Up</span>
-        </div>
+        <div className={styles.logo}>Next Up</div>
         <nav className={styles.navigation}>
           {links.map((item) => (
             <Link

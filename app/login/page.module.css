@@ -19,10 +19,6 @@
   color: var(--color-primary);
 }
 
-.titleUp {
-  color: var(--color-info);
-}
-
 .subtitle {
   margin-bottom: 1.5rem;
   color: var(--color-text-muted);
