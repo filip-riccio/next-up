@@ -1,7 +1,20 @@
 import Link from "next/link";
+import Spinner from "./Spinner";
 import styles from "./ResourceRow.module.css";
 
-export default function ResourceRow({ href, children }) {
+// One row in a list. With href it's a link. With `pending` (a save the
+// queue worker hasn't finished) it's dimmed, has a spinner, and isn't a
+// link yet: a new record has no id until the real one comes back.
+export default function ResourceRow({ href, pending, children }) {
+  if (pending) {
+    return (
+      <div className={`${styles.row} ${styles.pending}`} aria-busy="true">
+        <div className={styles.pendingContent}>{children}</div>
+        <Spinner />
+      </div>
+    );
+  }
+
   if (!href) {
     return <div className={styles.row}>{children}</div>;
   }

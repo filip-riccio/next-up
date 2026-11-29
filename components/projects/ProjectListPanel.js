@@ -3,6 +3,7 @@
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
 import useApiData from "@/lib/useApiData";
+import { usePending, applyPending } from "@/lib/pending";
 import { projects, describeError } from "@/lib/api";
 import ProjectList from "./ProjectList";
 
@@ -12,16 +13,22 @@ export default function ProjectListPanel() {
   const { data, error, loading } = useApiData("projects", () =>
     projects.list(),
   );
+  // Saves still waiting on the queue worker, shown in the list straight away.
+  const pending = usePending("projects");
 
   let content;
   if (loading) {
     content = <PanelMessage>Loading projects…</PanelMessage>;
   } else if (error) {
     content = <PanelMessage error>{describeError(error)}</PanelMessage>;
-  } else if (data.data.length === 0) {
-    content = <PanelMessage>No projects yet.</PanelMessage>;
   } else {
-    content = <ProjectList projects={data.data} />;
+    const shown = applyPending(data.data, pending);
+    content =
+      shown.length === 0 ? (
+        <PanelMessage>No projects yet.</PanelMessage>
+      ) : (
+        <ProjectList projects={shown} />
+      );
   }
 
   return <Panel title="Projects List">{content}</Panel>;

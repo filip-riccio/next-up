@@ -5,6 +5,19 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.pending {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: progress;
+}
+
+.pendingContent {
+  flex: 1;
+  min-width: 0;
+  opacity: 0.6;
+}
+
 /* Hover only with a real mouse or trackpad. On touch screens :hover
    sticks after a tap. */
 @media (hover: hover) {
