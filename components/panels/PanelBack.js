@@ -22,7 +22,18 @@ export default function PanelBack() {
       aria-label={`Back to ${parent.label}`}
       transitionTypes={panelTransitionTypes(pathname, parent.href)}
     >
-      ‹
+      {/* A plain chevron. The "‹" character is tiny in DM Sans. */}
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
     </Link>
   );
 }
