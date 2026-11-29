@@ -1,11 +1,7 @@
 import Panel from "./Panel";
 
-// A Panel with the form background, so create/edit panels feel different
-// from details panels.
+// The panel every create/edit form sits in. Looks like any other panel;
+// it's its own component so all form panels change together if needed.
 export default function ResourceFormPanel({ title, children }) {
-  return (
-    <Panel title={title} className="panel-form">
-      {children}
-    </Panel>
-  );
+  return <Panel title={title}>{children}</Panel>;
 }

@@ -63,10 +63,6 @@
   scrollbar-color: var(--color-border) transparent;
 }
 
-.panel-form {
-  background-color: var(--color-bg-medium);
-}
-
 /* All panels sit side by side in one row. Anything outside the area is
    cut off. Its grid column differs on phones, so that's a Tailwind class
    in PanelArea.js. */
