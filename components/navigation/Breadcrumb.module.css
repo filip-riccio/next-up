@@ -1,7 +1,15 @@
 .breadcrumb {
   grid-row: 1;
   grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   padding: 0.75rem 1rem 0;
+}
+
+.back {
+  flex-shrink: 0;
+  padding: 0.25rem 0.75rem;
 }
 
 .list {
