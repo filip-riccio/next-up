@@ -6,10 +6,6 @@
   container-type: inline-size;
 }
 
-/* Unselected tabs use the full text colour (muted grey was too faint on the
-   grey background); the selected one is told apart by bold text and the
-   underline. */
-
 /* Every tab starts as an even third (flex-basis), but none can get narrower
    than its own text (min-width: max-content). When the active tab and its
    + need more room, the others shrink, but only down to their text, so a
@@ -40,6 +36,9 @@
   border-bottom-color: var(--color-primary);
 }
 
+/* Unselected tabs use the full text colour (muted grey was too faint on the
+   grey background); the selected one is told apart by bold text and the
+   underline. */
 .label {
   display: flex;
   gap: 0.25em;

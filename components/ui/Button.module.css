@@ -9,14 +9,6 @@
   cursor: pointer;
 }
 
-/* Hover only with a real mouse or trackpad. On touch screens :hover
-   sticks after a tap. */
-@media (hover: hover) {
-  .button:hover {
-    background-color: var(--color-bg-medium);
-  }
-}
-
 /* Main actions are blue, not the brand coral: coral sits too close to the
    delete red, so a main button looked like delete. Coral stays for accents
    (logo, tab underline, spinner) and red only ever means delete. */
@@ -26,31 +18,34 @@
   border-color: var(--color-info);
 }
 
-/* Hover only with a real mouse or trackpad. On touch screens :hover
-   sticks after a tap. */
-@media (hover: hover) {
-  .primary:hover {
-    background-color: var(--color-info);
-    filter: brightness(0.95);
-  }
-}
-
 .danger {
   color: var(--color-bg-light);
   background-color: var(--color-error);
   border-color: var(--color-error);
 }
 
-/* Hover only with a real mouse or trackpad. On touch screens :hover
-   sticks after a tap. */
-@media (hover: hover) {
-  .danger:hover {
-    background-color: var(--color-error);
-    filter: brightness(0.95);
-  }
-}
-
 .button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+/* Hover only with a real mouse or trackpad (on touch screens :hover sticks
+   after a tap), and never on a disabled button. */
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    background-color: var(--color-bg-medium);
+  }
+
+  .primary:not(:disabled):hover,
+  .danger:not(:disabled):hover {
+    filter: brightness(0.95);
+  }
+
+  .primary:not(:disabled):hover {
+    background-color: var(--color-info);
+  }
+
+  .danger:not(:disabled):hover {
+    background-color: var(--color-error);
+  }
 }
