@@ -2,6 +2,7 @@
 
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
+import Button from "@/components/ui/Button";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
 import { projects, describeError } from "@/lib/api";
@@ -31,5 +32,16 @@ export default function ProjectListPanel() {
       );
   }
 
-  return <Panel title="Projects List">{content}</Panel>;
+  return (
+    <Panel
+      title="Projects List"
+      actions={
+        <Button href="/projects/new" variant="primary">
+          New
+        </Button>
+      }
+    >
+      {content}
+    </Panel>
+  );
 }
