@@ -21,7 +21,7 @@ export default function TaskEditPanel({ projectId, taskId }) {
     tasks.get(taskId),
   );
 
-  async function handleSave(body, assignee) {
+  async function handleSave(body, { assignee }) {
     await tasks.update(taskId, body);
     afterSave({
       resource: "tasks",

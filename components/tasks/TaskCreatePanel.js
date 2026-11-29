@@ -8,31 +8,36 @@ import { projects, tasks } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
 import TaskForm from "./TaskForm";
 
-// /projects/[id]/tasks/new. Once the API accepts the task (202) it shows in
-// the project's Tasks tab straight away as pending, and the form slides away.
+// Two places use this:
+//   /projects/[id]/tasks/new  projectId given, goes back to the project
+//   /tasks/new                no projectId, the form asks for one, goes
+//                             back to /tasks
+// Once the API accepts the task (202) it shows in the list straight away as
+// pending, and the form slides away.
 export default function TaskCreatePanel({ projectId }) {
   const router = useRouter();
   const pathname = usePathname();
-  const projectHref = `/projects/${projectId}`;
-  // Only for the project's name, so the pending task can show it on lists
-  // that mix projects (like /tasks) before the real task comes back.
-  const { data: project } = useApiData(projectId, () =>
-    projects.get(projectId),
+  const backHref = projectId ? `/projects/${projectId}` : "/tasks";
+  // Inside a project, only for its name, so the pending task can show it on
+  // lists that mix projects (like /tasks) before the real task comes back.
+  const { data: project } = useApiData(projectId ?? "no-project", () =>
+    projectId ? projects.get(projectId) : Promise.resolve(null),
   );
 
-  async function handleSave(body, assignee) {
+  async function handleSave(body, chosen) {
     await tasks.create(body);
+    const taskProject = chosen.project ?? project;
     afterSave({
       resource: "tasks",
       action: "create",
       fields: {
         ...body,
-        assigned_to: assignee,
-        project: { id: projectId, name: project?.name ?? "" },
+        assigned_to: chosen.assignee,
+        project: { id: body.project_id, name: taskProject?.name ?? "" },
       },
     });
-    router.push(projectHref, {
-      transitionTypes: panelTransitionTypes(pathname, projectHref),
+    router.push(backHref, {
+      transitionTypes: panelTransitionTypes(pathname, backHref),
     });
   }
 
@@ -41,7 +46,7 @@ export default function TaskCreatePanel({ projectId }) {
       <TaskForm
         projectId={projectId}
         submitLabel="Create Task"
-        cancelHref={projectHref}
+        cancelHref={backHref}
         onSave={handleSave}
       />
     </ResourceFormPanel>

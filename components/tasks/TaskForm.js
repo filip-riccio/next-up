@@ -4,7 +4,7 @@ import { useState } from "react";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 import useApiData from "@/lib/useApiData";
-import { users, ApiError, describeError } from "@/lib/api";
+import { users, projects, ApiError, describeError } from "@/lib/api";
 
 const statuses = [
   { value: "todo", label: "To do" },
@@ -15,15 +15,19 @@ const statuses = [
 // Same rules as the API's StoreTaskRequest / UpdateTaskRequest.
 function validate(values) {
   const errors = {};
+  if (!values.project_id) errors.project_id = "Choose a project.";
   if (!values.name.trim()) errors.name = "Give the task a name.";
   if (!values.description.trim()) errors.description = "Add a short description.";
   return errors;
 }
 
-// The fields for creating or editing a task. `onSave(body, assignee)` does
-// the request; `assignee` is the chosen user (or null), so the page can show
-// their name straight away while the save is pending. If onSave throws, the
-// errors show here and the form stays open.
+// The fields for creating or editing a task. `onSave(body, { assignee,
+// project })` does the request; the chosen user and project come along so
+// the page can show their names straight away while the save is pending.
+// If onSave throws, the errors show here and the form stays open.
+//
+// Inside a project, `projectId` is given. On /tasks/new it isn't, so the
+// form shows a Project select instead.
 export default function TaskForm({
   projectId,
   initialValues,
@@ -35,8 +39,15 @@ export default function TaskForm({
     users.list({ perPage: 100 }),
   );
   const members = userPage?.data ?? [];
+  // Only needed when the project isn't already known.
+  const { data: projectPage } = useApiData(
+    projectId ? "no-projects" : "projects-for-form",
+    () => (projectId ? Promise.resolve(null) : projects.list({ perPage: 100 })),
+  );
+  const projectOptions = projectPage?.data ?? [];
 
   const [values, setValues] = useState({
+    project_id: projectId ?? "",
     name: initialValues?.name ?? "",
     description: initialValues?.description ?? "",
     status: initialValues?.status ?? "todo",
@@ -63,7 +74,7 @@ export default function TaskForm({
     try {
       await onSave(
         {
-          project_id: projectId,
+          project_id: values.project_id,
           name: values.name.trim(),
           description: values.description.trim(),
           status: values.status,
@@ -71,7 +82,13 @@ export default function TaskForm({
           due_date: values.due_date || null,
           assigned_to: values.assigned_to || null,
         },
-        members.find((member) => member.id === values.assigned_to) ?? null,
+        {
+          assignee:
+            members.find((member) => member.id === values.assigned_to) ?? null,
+          project:
+            projectOptions.find((project) => project.id === values.project_id) ??
+            null,
+        },
       );
     } catch (error) {
       setSubmitting(false);
@@ -113,6 +130,24 @@ export default function TaskForm({
           aria-invalid={Boolean(errors.description)}
         />
       </FormField>
+
+      {!projectId && (
+        <FormField label="Project" error={errors.project_id}>
+          <select
+            name="project_id"
+            value={values.project_id}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.project_id)}
+          >
+            <option value="">Choose a project…</option>
+            {projectOptions.map((project) => (
+              <option key={project.id} value={project.id}>
+                {project.name}
+              </option>
+            ))}
+          </select>
+        </FormField>
+      )}
 
       <FormField label="Status" error={errors.status}>
         <select name="status" value={values.status} onChange={handleChange}>
