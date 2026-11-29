@@ -43,8 +43,8 @@ export default function TaskForm({
   const members = userPage?.data ?? [];
   // Only needed when the project isn't already known.
   const { data: projectPage } = useApiData(
-    projectId ? "no-projects" : "projects-for-form",
-    () => (projectId ? Promise.resolve(null) : projects.list({ perPage: 100 })),
+    projectId ? null : "projects-for-form",
+    () => projects.list({ perPage: 100 }),
   );
   const projectOptions = projectPage?.data ?? [];
 
