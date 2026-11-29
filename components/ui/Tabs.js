@@ -34,7 +34,11 @@ export default function Tabs({ tabs, active, onChange }) {
               {/* Separate spans so only the name can be cut off ("Comm…"),
                   never the count. */}
               <span className={styles.name}>{tab.label}</span>
-              <span className={styles.count}>({tab.count})</span>
+              {/* A non-breaking space, so the text reads "Tasks (6)" for
+                  screen readers and copy-paste, and never splits. */}
+              <span className={styles.count}>
+                {"\u00a0"}({tab.count})
+              </span>
             </button>
             {selected && tab.addHref && (
               <Link

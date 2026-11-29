@@ -41,7 +41,6 @@
    underline. */
 .label {
   display: flex;
-  gap: 0.25em;
   min-width: 0;
   padding: 0.3rem 0.25rem 0.6rem;
   color: var(--color-text);
