@@ -40,6 +40,7 @@ function progressByProject(allMilestones) {
 export default function Dashboard() {
   const { user } = useSession();
   const pending = usePending("tasks");
+  const pendingMilestones = usePending("milestones");
   const { data, error, loading } = useApiData("dashboard", async () => {
     const [taskPage, milestonePage] = await Promise.all([
       tasks.list({ perPage: 100 }),
@@ -71,7 +72,9 @@ export default function Dashboard() {
       .filter((task) => task.assigned_to?.id === user?.id && task.status !== "done")
       .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"));
 
-    const progress = progressByProject(data.milestones);
+    const progress = progressByProject(
+      applyPending(data.milestones, pendingMilestones),
+    );
 
     content = (
       <>
