@@ -1,5 +1,6 @@
 .details {
-  margin: 0.5rem;
+  /* A small bottom margin so the tabs sit just under the card. */
+  margin: 0.5rem 0.5rem 0.25rem;
   padding: 1rem;
   background-color: var(--color-bg-light);
   border: 1px solid var(--color-border);

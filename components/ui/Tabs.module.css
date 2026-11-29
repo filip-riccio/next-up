@@ -1,13 +1,13 @@
 .tabs {
   display: flex;
-  margin: 0.5rem 0.5rem 0;
+  margin: 0 0.5rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 /* flex: 1 on every tab splits the row evenly. */
 .tab {
   flex: 1;
-  padding: 0.6rem 0.25rem;
+  padding: 0.3rem 0.25rem 0.6rem;
   color: var(--color-text-muted);
   border-bottom: 3px solid transparent;
   cursor: pointer;
