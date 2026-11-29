@@ -34,8 +34,12 @@
   border-radius: var(--radius);
 }
 
-.navigationLink:hover {
-  background-color: var(--color-bg-dark);
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .navigationLink:hover {
+    background-color: var(--color-bg-dark);
+  }
 }
 
 .navigationLink[aria-current="page"] {

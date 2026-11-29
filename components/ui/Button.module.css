@@ -9,8 +9,12 @@
   cursor: pointer;
 }
 
-.button:hover {
-  background-color: var(--color-bg-medium);
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .button:hover {
+    background-color: var(--color-bg-medium);
+  }
 }
 
 .primary {
@@ -19,9 +23,13 @@
   border-color: var(--color-primary);
 }
 
-.primary:hover {
-  background-color: var(--color-primary);
-  filter: brightness(0.95);
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .primary:hover {
+    background-color: var(--color-primary);
+    filter: brightness(0.95);
+  }
 }
 
 .button:disabled {

@@ -33,6 +33,10 @@
   color: var(--color-text-muted);
 }
 
-.link:hover {
-  text-decoration: underline;
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+  }
 }

@@ -32,9 +32,13 @@
   height: 0.8em;
 }
 
-.panel-back:hover {
-  color: var(--color-text);
-  background-color: var(--color-bg-medium);
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .panel-back:hover {
+    color: var(--color-text);
+    background-color: var(--color-bg-medium);
+  }
 }
 
 .panel:not(:last-child) .panel-back {

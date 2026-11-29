@@ -21,6 +21,10 @@
   color: var(--color-text-muted);
 }
 
-.edit:hover {
-  text-decoration: underline;
+/* Hover only with a real mouse or trackpad. On touch screens :hover
+   sticks after a tap. */
+@media (hover: hover) {
+  .edit:hover {
+    text-decoration: underline;
+  }
 }
