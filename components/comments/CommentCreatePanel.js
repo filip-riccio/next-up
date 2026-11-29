@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import useSession from "@/lib/useSession";
 import { comments } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
@@ -14,8 +13,7 @@ import CommentForm from "./CommentForm";
 // is sent as authored_by. Once accepted (202) it shows in the Comments tab
 // straight away as pending, under your name.
 export default function CommentCreatePanel({ projectId, taskId }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const { user } = useSession();
   const onTask = Boolean(taskId);
   const backHref = onTask
@@ -36,9 +34,7 @@ export default function CommentCreatePanel({ projectId, taskId }) {
       // Shaped like a comment from the API, so CommentRow can show it.
       fields: { ...body, user, created: { human: "just now" } },
     });
-    router.push(backHref, {
-      transitionTypes: panelTransitionTypes(pathname, backHref),
-    });
+    goTo(backHref);
   }
 
   return (

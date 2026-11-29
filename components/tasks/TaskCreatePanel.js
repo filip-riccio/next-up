@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import useApiData from "@/lib/useApiData";
 import { projects, tasks } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
@@ -15,8 +14,7 @@ import TaskForm from "./TaskForm";
 // Once the API accepts the task (202) it shows in the list straight away as
 // pending, and the form slides away.
 export default function TaskCreatePanel({ projectId }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const backHref = projectId ? `/projects/${projectId}` : "/tasks";
   // Inside a project, only for its name, so the pending task can show it on
   // lists that mix projects (like /tasks) before the real task comes back.
@@ -36,9 +34,7 @@ export default function TaskCreatePanel({ projectId }) {
         project: { id: body.project_id, name: taskProject?.name ?? "" },
       },
     });
-    router.push(backHref, {
-      transitionTypes: panelTransitionTypes(pathname, backHref),
-    });
+    goTo(backHref);
   }
 
   return (

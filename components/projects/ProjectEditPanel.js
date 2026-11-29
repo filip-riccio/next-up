@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import PanelMessage from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
@@ -14,12 +13,13 @@ import ProjectForm from "./ProjectForm";
 // card and row show the new values straight away, with a spinner.
 // Delete lives here too, at the bottom, behind a confirm dialog.
 export default function ProjectEditPanel({ projectId }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const projectHref = `/projects/${projectId}`;
-  const { data: project, error, loading } = useApiData(projectId, () =>
-    projects.get(projectId),
-  );
+  const {
+    data: project,
+    error,
+    loading,
+  } = useApiData(projectId, () => projects.get(projectId));
 
   async function handleSave(values) {
     await projects.update(projectId, values);
@@ -29,18 +29,14 @@ export default function ProjectEditPanel({ projectId }) {
       targetId: projectId,
       fields: values,
     });
-    router.push(projectHref, {
-      transitionTypes: panelTransitionTypes(pathname, projectHref),
-    });
+    goTo(projectHref);
   }
 
   async function handleDelete() {
     await projects.remove(projectId);
     // The row stays in the list, dimmed, until the queue worker deletes it.
     afterSave({ resource: "projects", action: "delete", targetId: projectId });
-    router.push("/projects", {
-      transitionTypes: panelTransitionTypes(pathname, "/projects"),
-    });
+    goTo("/projects");
   }
 
   let content;

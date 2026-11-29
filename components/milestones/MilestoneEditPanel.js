@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import PanelMessage from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
@@ -14,18 +13,13 @@ import MilestoneForm from "./MilestoneForm";
 // milestone's row (milestones have no details panel). Saving and deleting
 // both go back to the project, where the row shows pending until it's done.
 export default function MilestoneEditPanel({ projectId, milestoneId }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const projectHref = `/projects/${projectId}`;
-  const { data: milestone, error, loading } = useApiData(milestoneId, () =>
-    milestones.get(milestoneId),
-  );
-
-  function goBack() {
-    router.push(projectHref, {
-      transitionTypes: panelTransitionTypes(pathname, projectHref),
-    });
-  }
+  const {
+    data: milestone,
+    error,
+    loading,
+  } = useApiData(milestoneId, () => milestones.get(milestoneId));
 
   async function handleSave(body) {
     await milestones.update(milestoneId, body);
@@ -40,13 +34,17 @@ export default function MilestoneEditPanel({ projectId, milestoneId }) {
         completed_at: body.completed_at,
       },
     });
-    goBack();
+    goTo(projectHref);
   }
 
   async function handleDelete() {
     await milestones.remove(milestoneId);
-    afterSave({ resource: "milestones", action: "delete", targetId: milestoneId });
-    goBack();
+    afterSave({
+      resource: "milestones",
+      action: "delete",
+      targetId: milestoneId,
+    });
+    goTo(projectHref);
   }
 
   let content;

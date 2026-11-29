@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import PanelMessage from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
@@ -14,23 +13,18 @@ import CommentForm from "./CommentForm";
 // Editing (or deleting) one of your own comments, on a project or a task
 // (with a taskId it's on the task). Opened by clicking your comment.
 export default function CommentEditPanel({ projectId, taskId, commentId }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const { user } = useSession();
   const onTask = Boolean(taskId);
   const parentId = onTask ? taskId : projectId;
   const backHref = onTask
     ? `/projects/${projectId}/tasks/${taskId}`
     : `/projects/${projectId}`;
-  const { data: comment, error, loading } = useApiData(commentId, () =>
-    comments.get(commentId),
-  );
-
-  function goBack() {
-    router.push(backHref, {
-      transitionTypes: panelTransitionTypes(pathname, backHref),
-    });
-  }
+  const {
+    data: comment,
+    error,
+    loading,
+  } = useApiData(commentId, () => comments.get(commentId));
 
   async function handleSave({ content }) {
     // The API wants what it's on and who wrote it sent with every update.
@@ -46,13 +40,13 @@ export default function CommentEditPanel({ projectId, taskId, commentId }) {
       targetId: commentId,
       fields: { content },
     });
-    goBack();
+    goTo(backHref);
   }
 
   async function handleDelete() {
     await comments.remove(commentId);
     afterSave({ resource: "comments", action: "delete", targetId: commentId });
-    goBack();
+    goTo(backHref);
   }
 
   let content;

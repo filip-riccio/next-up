@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import PanelMessage from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
@@ -14,12 +13,13 @@ import TaskForm from "./TaskForm";
 // the task's card and rows show the new values straight away, with a spinner.
 // Delete lives here too, at the bottom, behind a confirm dialog.
 export default function TaskEditPanel({ projectId, taskId }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const taskHref = `/projects/${projectId}/tasks/${taskId}`;
-  const { data: task, error, loading } = useApiData(taskId, () =>
-    tasks.get(taskId),
-  );
+  const {
+    data: task,
+    error,
+    loading,
+  } = useApiData(taskId, () => tasks.get(taskId));
 
   async function handleSave(body, { assignee }) {
     await tasks.update(taskId, body);
@@ -35,9 +35,7 @@ export default function TaskEditPanel({ projectId, taskId }) {
         assigned_to: assignee,
       },
     });
-    router.push(taskHref, {
-      transitionTypes: panelTransitionTypes(pathname, taskHref),
-    });
+    goTo(taskHref);
   }
 
   async function handleDelete() {
@@ -45,9 +43,7 @@ export default function TaskEditPanel({ projectId, taskId }) {
     await tasks.remove(taskId);
     // The row stays in the project, dimmed, until the queue worker deletes it.
     afterSave({ resource: "tasks", action: "delete", targetId: taskId });
-    router.push(projectHref, {
-      transitionTypes: panelTransitionTypes(pathname, projectHref),
-    });
+    goTo(projectHref);
   }
 
   let content;

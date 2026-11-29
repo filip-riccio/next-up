@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
-import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import PanelMessage from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
@@ -18,19 +17,13 @@ export default function ChecklistItemEditPanel({
   taskId,
   checklistItemId,
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const goTo = usePanelNavigate();
   const taskHref = `/projects/${projectId}/tasks/${taskId}`;
-  const { data: checklistItem, error, loading } = useApiData(
-    checklistItemId,
-    () => checklistItems.get(checklistItemId),
-  );
-
-  function goBack() {
-    router.push(taskHref, {
-      transitionTypes: panelTransitionTypes(pathname, taskHref),
-    });
-  }
+  const {
+    data: checklistItem,
+    error,
+    loading,
+  } = useApiData(checklistItemId, () => checklistItems.get(checklistItemId));
 
   async function handleSave(body) {
     await checklistItems.update(checklistItemId, body);
@@ -40,7 +33,7 @@ export default function ChecklistItemEditPanel({
       targetId: checklistItemId,
       fields: { label: body.label },
     });
-    goBack();
+    goTo(taskHref);
   }
 
   async function handleDelete() {
@@ -50,7 +43,7 @@ export default function ChecklistItemEditPanel({
       action: "delete",
       targetId: checklistItemId,
     });
-    goBack();
+    goTo(taskHref);
   }
 
   let content;
