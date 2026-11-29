@@ -38,7 +38,9 @@ export function getCrumbs(pathname) {
     } else if (segment === "new") {
       label = "Create";
     } else if (typeName) {
-      label = `${typeName} ${segment}`;
+      // Just the type. IDs are long ULIDs, and the panel title and header
+      // already say which project or task it is.
+      label = typeName;
     } else {
       label = capitalise(segment);
     }
