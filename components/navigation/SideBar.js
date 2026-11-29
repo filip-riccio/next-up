@@ -20,7 +20,8 @@ export default function SideBar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // Escape closes the menu. Only listens while it's open.
+  // While the menu is open: Escape closes it, and the page underneath can't
+  // scroll. Both are undone when it closes.
   useEffect(() => {
     if (!open) return;
 
@@ -29,7 +30,12 @@ export default function SideBar() {
     }
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.documentElement.style.overflow = "";
+    };
   }, [open]);
 
   return (

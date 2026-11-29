@@ -2,6 +2,10 @@
   grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
+  /* If the menu itself scrolls (short screens), reaching its end doesn't
+     start scrolling the page behind it. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: var(--color-bg-medium);
   border-right: 1px solid var(--color-border);
 }
@@ -55,4 +59,7 @@
   inset: 0;
   z-index: 10;
   background-color: rgb(0 0 0 / 40%);
+  /* Swiping on it does nothing, so the page behind can't be scrolled. */
+  touch-action: none;
+  overscroll-behavior: contain;
 }
