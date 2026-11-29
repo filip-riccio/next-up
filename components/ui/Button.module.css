@@ -17,17 +17,20 @@
   }
 }
 
+/* Main actions are blue, not the brand coral: coral sits too close to the
+   delete red, so a main button looked like delete. Coral stays for accents
+   (logo, tab underline, spinner) and red only ever means delete. */
 .primary {
   color: var(--color-bg-light);
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-info);
+  border-color: var(--color-info);
 }
 
 /* Hover only with a real mouse or trackpad. On touch screens :hover
    sticks after a tap. */
 @media (hover: hover) {
   .primary:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-info);
     filter: brightness(0.95);
   }
 }
