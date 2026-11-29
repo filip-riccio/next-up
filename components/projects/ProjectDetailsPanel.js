@@ -122,7 +122,10 @@ export default function ProjectDetailsPanel({ projectId }) {
       projectComments.length === 0 ? (
         <PanelMessage>No comments yet.</PanelMessage>
       ) : (
-        <CommentList comments={projectComments} />
+        <CommentList
+          comments={projectComments}
+          baseHref={`/projects/${projectId}`}
+        />
       );
   }
 

@@ -101,7 +101,10 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
       taskComments.length === 0 ? (
         <PanelMessage>No comments yet.</PanelMessage>
       ) : (
-        <CommentList comments={taskComments} />
+        <CommentList
+          comments={taskComments}
+          baseHref={`/projects/${projectId}/tasks/${taskId}`}
+        />
       );
   }
 
