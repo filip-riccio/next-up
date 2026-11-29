@@ -1,5 +1,6 @@
 import { ViewTransition } from "react";
 import { PANEL_BACK, PANEL_JUMP } from "./panelMoves";
+import PanelBack from "./PanelBack";
 import "./panels.css";
 
 export default function Panel({ title, header, className, children }) {
@@ -15,7 +16,10 @@ export default function Panel({ title, header, className, children }) {
       default="none"
     >
       <section className={className ? `panel ${className}` : "panel"}>
-        <div className="panel-title">{title}</div>
+        <div className="panel-title">
+          <PanelBack />
+          {title}
+        </div>
         {header}
         <div className="panel-body">{children}</div>
       </section>
