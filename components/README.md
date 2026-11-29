@@ -1,0 +1,72 @@
+# Components
+
+How the pieces fit together. Every resource (projects, tasks, milestones,
+checklist items, comments) is built the same way, from the same shared
+parts, so once you know one you know them all.
+
+## Folders
+
+| Folder                                                               | What's in it                                                        |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `projects/`, `tasks/`, `milestones/`, `checklistItems/`, `comments/` | One folder per resource: its panels, form, list and row             |
+| `team/`                                                              | The team list and a member's tasks (users are read-only in the API) |
+| `dashboard/`                                                         | The dashboard page and its stat cards and progress bars             |
+| `auth/`                                                              | The login form and `RequireLogin`, which guards every app page      |
+| `navigation/`                                                        | Sidebar (with the user card and phone menu) and breadcrumbs         |
+| `panels/`                                                            | The sliding panel row. See `panels/README.md`                       |
+| `ui/`                                                                | Shared building blocks with no resource of their own                |
+
+## Inside a resource folder
+
+Named resource first, so they sort together: `Task…`.
+
+| File                  | What it is                                                           |
+| --------------------- | -------------------------------------------------------------------- |
+| `TaskDetailsPanel`    | One task: its card, then tabs (with a + to add) for its children     |
+| `TaskCreatePanel`     | `/…/tasks/new`. Saves, then shows the new task pending and goes back |
+| `TaskEditPanel`       | `/…/tasks/[id]/edit`. Saves or deletes, then goes back               |
+| `TaskForm`            | The fields and their rules. Shared by create and edit                |
+| `TaskList`, `TaskRow` | A list of tasks, and one task in it                                  |
+
+Not every resource has every file. Milestones, checklist items and
+comments have no details panel: they're edited straight from their row
+(the whole row, or its Edit link for checklist items).
+
+## Shared parts (`ui/`)
+
+| Part                | Used for                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `ResourceList`      | A list of rows, or its `empty` message ("No tasks yet.")                                                            |
+| `ResourceRow`       | One row: main text, a grey `detail` line, a right-hand `aside`. Shows a spinner and isn't clickable while `pending` |
+| `DetailsCard`       | The card at the top of a details panel, with a spinner while saving                                                 |
+| `Tabs`              | Evenly split tabs with counts, and a + on the active one                                                            |
+| `ResourceForm`      | A form's shell: error message, Cancel and Save                                                                      |
+| `FormField`         | A label, its input and its error                                                                                    |
+| `DeleteWithConfirm` | The red delete button at the bottom of an edit panel, and its dialog                                                |
+| `ConfirmDialog`     | "Are you sure?", on the browser's own `<dialog>`                                                                    |
+| `PanelMessage`      | A line instead of content. `loadingStatus()` picks Loading / not found / error                                      |
+| `Button`            | Plain, `primary` (blue) or `danger` (red). With `href` it's a link                                                  |
+| `Spinner`           | The small spinning circle                                                                                           |
+
+## Data (`lib/`)
+
+| File                    | What it does                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `api/`                  | `ApiClient` sends requests; `ResourceApi` adds list/get/create/update/remove. One object per resource: `projects.get(id)` |
+| `useApiData`            | Loads data when a panel shows, and reloads it quietly after a save                                                        |
+| `useFormSubmit`         | A form's submit: checks, "Saving…", 422s under each field                                                                 |
+| `afterSave`             | After a save is accepted (202): show it pending, wait for the queue worker, reload, clear                                 |
+| `pending`               | The saves still waiting, mixed into lists by `applyPending`                                                               |
+| `session`, `useSession` | The login in sessionStorage, and who's logged in                                                                          |
+| `withoutOrphans`        | Skips tasks and milestones whose project was deleted                                                                      |
+| `formatDate`            | "2026-12-07" → "7 Dec"                                                                                                    |
+
+## A save, start to finish
+
+1. The form checks its fields (`useFormSubmit`). Problems show under the fields.
+2. The panel sends the request. A 422 comes straight back and shows under
+   the fields; the form stays open.
+3. On a 202, `afterSave` adds the change to `pending` and the panel goes
+   back (`usePanelNavigate`). Lists show it at once, dimmed with a spinner.
+4. About 0.75s later every panel on screen reloads, and the pending change
+   is cleared as the real record takes its place.

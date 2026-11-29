@@ -3,20 +3,22 @@
 Panels sit side by side in one row (`PanelArea`). There's one panel per
 breadcrumb. You see the last two on desktop, and only the last one on
 phones (below Tailwind's `md`, 768px). Each nested layout under
-`app/projects` adds one `Panel`.
+`app/(app)/projects` (and `tasks`, `team`) adds one `Panel`.
 
 ## Files
 
-| File            | What it does                                                  |
-| --------------- | ------------------------------------------------------------- |
-| `Panel.js`      | One panel. Tags itself to slide out on back/jump navigations. |
-| `PanelArea.js`  | The row. Tells the CSS if the last navigation went deeper.    |
-| `panelMoves.js` | Compares two URLs: `deeper`, `back`, `jump` or `swap`.        |
-| `panels.css`    | Layout (part 1) and all the motion (part 2).                  |
+| File                   | What it does                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `Panel.js`             | One panel: title (with buttons on the right), header, scrolling body. Tags itself to slide out on back/jump navigations |
+| `PanelArea.js`         | The row. Tells the CSS how many panels there are and if the last navigation went deeper                                 |
+| `PanelBack.js`         | The back arrow before the last panel's title (up one level)                                                             |
+| `ResourceFormPanel.js` | The panel every create/edit form sits in                                                                                |
+| `usePanelNavigate.js`  | Going to a panel from code (after a save), with the right slide                                                         |
+| `panelMoves.js`        | Compares two URLs: `deeper`, `back`, `jump` or `swap`                                                                   |
+| `panels.css`           | Layout (part 1) and all the motion (part 2)                                                                             |
 
-Nothing outside this folder knows about animation, except two places that
-pass `panelTransitionTypes(...)` to a Link: `Breadcrumb.js` and
-`ResourceForm.js` (Cancel/Save).
+Outside this folder, only `Breadcrumb.js` and `ResourceForm.js` (Cancel)
+know about animation: they pass `panelTransitionTypes(...)` to a Link.
 
 ## Phones vs desktop
 
