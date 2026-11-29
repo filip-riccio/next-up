@@ -1,18 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
+import Tabs from "@/components/ui/Tabs";
 import ChecklistItemList from "@/components/checklistItems/ChecklistItemList";
+import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
 import { tasks, describeError } from "@/lib/api";
 import TaskDetails from "./TaskDetails";
 
-// The task panel: its details, then its checklist. One request gets the
-// task with its checklist items and comments.
+// The task panel: its details, then tabs for its checklist and comments.
+// One request gets the task with both.
 export default function TaskDetailsPanel({ projectId, taskId }) {
   const { data: task, error, loading } = useApiData(taskId, () =>
     tasks.get(taskId, { include: ["checklist_items", "comments"] }),
   );
+  // Stays chosen while a checklist item is open (the layout keeps this
+  // panel mounted).
+  const [tab, setTab] = useState("checklist");
 
   if (loading) {
     return (
@@ -35,16 +41,43 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
     );
   }
 
-  return (
-    <Panel title="Task Details" header={<TaskDetails task={task} />}>
-      {task.checklist_items.length === 0 ? (
+  const tabs = [
+    { id: "checklist", label: "Checklist", count: task.checklist_items.length },
+    { id: "comments", label: "Comments", count: task.comments.length },
+  ];
+
+  let content;
+  if (tab === "checklist") {
+    content =
+      task.checklist_items.length === 0 ? (
         <PanelMessage>No checklist items yet.</PanelMessage>
       ) : (
         <ChecklistItemList
           checklistItems={task.checklist_items}
           baseHref={`/projects/${projectId}/tasks/${taskId}`}
         />
-      )}
+      );
+  } else {
+    content =
+      task.comments.length === 0 ? (
+        <PanelMessage>No comments yet.</PanelMessage>
+      ) : (
+        <CommentList comments={task.comments} />
+      );
+  }
+
+  return (
+    <Panel
+      title="Task Details"
+      // In the header so the tabs stay put while the list scrolls.
+      header={
+        <>
+          <TaskDetails task={task} />
+          <Tabs tabs={tabs} active={tab} onChange={setTab} />
+        </>
+      }
+    >
+      <div role="tabpanel">{content}</div>
     </Panel>
   );
 }
