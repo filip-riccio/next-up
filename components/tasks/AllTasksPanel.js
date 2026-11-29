@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import PanelMessage from "@/components/ui/PanelMessage";
+import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
@@ -14,9 +14,11 @@ import styles from "./AllTasksPanel.module.css";
 // Every task across all projects. The API sends 50 at a time, so later
 // pages are added on with "Load more".
 export default function AllTasksPanel() {
-  const { data: firstPage, error, loading } = useApiData("tasks", () =>
-    tasks.list(),
-  );
+  const {
+    data: firstPage,
+    error,
+    loading,
+  } = useApiData("tasks", () => tasks.list());
   // Pages 2, 3... added by "Load more", each { data, meta } like page 1.
   const [laterPages, setLaterPages] = useState([]);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -30,18 +32,11 @@ export default function AllTasksPanel() {
     </Button>
   );
 
-  if (loading) {
+  const status = loadingStatus({ loading, error, what: "tasks" });
+  if (status) {
     return (
       <Panel title="All Tasks" actions={newButton}>
-        <PanelMessage>Loading tasks…</PanelMessage>
-      </Panel>
-    );
-  }
-
-  if (error) {
-    return (
-      <Panel title="All Tasks" actions={newButton}>
-        <PanelMessage error>{describeError(error)}</PanelMessage>
+        {status}
       </Panel>
     );
   }
@@ -73,7 +68,9 @@ export default function AllTasksPanel() {
         <TaskList tasks={allTasks} />
       )}
 
-      {moreError && <PanelMessage error>{describeError(moreError)}</PanelMessage>}
+      {moreError && (
+        <PanelMessage error>{describeError(moreError)}</PanelMessage>
+      )}
 
       {lastMeta.has_more_pages && (
         <div className={styles.more}>

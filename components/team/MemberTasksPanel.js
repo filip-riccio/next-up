@@ -1,11 +1,11 @@
 "use client";
 
 import Panel from "@/components/panels/Panel";
-import PanelMessage from "@/components/ui/PanelMessage";
+import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
-import { users, tasks, describeError } from "@/lib/api";
+import { users, tasks } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
 import styles from "./MemberTasksPanel.module.css";
 
@@ -24,23 +24,13 @@ export default function MemberTasksPanel({ userId }) {
   });
   const pending = usePending("tasks");
 
-  if (loading) {
-    return (
-      <Panel title="Team Member">
-        <PanelMessage>Loading…</PanelMessage>
-      </Panel>
-    );
-  }
-
-  if (error || !data.member) {
-    return (
-      <Panel title="Team Member">
-        <PanelMessage error>
-          {error ? describeError(error) : "Team member not found."}
-        </PanelMessage>
-      </Panel>
-    );
-  }
+  const status = loadingStatus({
+    loading,
+    error,
+    what: "team member",
+    missing: !data?.member,
+  });
+  if (status) return <Panel title="Team Member">{status}</Panel>;
 
   // Pending saves first, then theirs: an edit can change who it's assigned to.
   const theirTasks = applyPending(data.tasks, pending).filter(

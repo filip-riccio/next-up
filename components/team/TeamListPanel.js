@@ -1,10 +1,10 @@
 "use client";
 
 import Panel from "@/components/panels/Panel";
-import PanelMessage from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import ResourceList from "@/components/ui/ResourceList";
 import useApiData from "@/lib/useApiData";
-import { users, tasks, describeError } from "@/lib/api";
+import { users, tasks } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
 import MemberRow from "./MemberRow";
 
@@ -20,12 +20,8 @@ export default function TeamListPanel() {
     return { members: userPage.data, tasks: withoutOrphans(taskPage.data) };
   });
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading team…</PanelMessage>;
-  } else if (error) {
-    content = <PanelMessage error>{describeError(error)}</PanelMessage>;
-  } else {
+  let content = loadingStatus({ loading, error, what: "team" });
+  if (!content) {
     content = (
       <ResourceList>
         {data.members.map((member) => {
@@ -37,7 +33,9 @@ export default function TeamListPanel() {
               <MemberRow
                 member={member}
                 taskCount={theirs.length}
-                doneCount={theirs.filter((task) => task.status === "done").length}
+                doneCount={
+                  theirs.filter((task) => task.status === "done").length
+                }
               />
             </li>
           );

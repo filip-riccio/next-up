@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import PanelMessage from "@/components/ui/PanelMessage";
+import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import ChecklistItemList from "@/components/checklistItems/ChecklistItemList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
-import { tasks, describeError } from "@/lib/api";
+import { tasks } from "@/lib/api";
 import TaskDetails from "./TaskDetails";
 
 // The task panel: its details, then tabs for its checklist and comments.
@@ -25,26 +25,15 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   // panel mounted).
   const [tab, setTab] = useState("checklist");
 
-  if (loading) {
-    return (
-      <Panel title="Task Details">
-        <PanelMessage>Loading task…</PanelMessage>
-      </Panel>
-    );
-  }
-
   // Also not found if the task belongs to a different project, so
   // /projects/A/tasks/<a task from B> doesn't show B's task under A.
-  if (error || data.project.id !== projectId) {
-    const notFound = !error || error.status === 404;
-    return (
-      <Panel title="Task Details">
-        <PanelMessage error>
-          {notFound ? "Task not found." : describeError(error)}
-        </PanelMessage>
-      </Panel>
-    );
-  }
+  const status = loadingStatus({
+    loading,
+    error,
+    what: "task",
+    missing: data?.project.id !== projectId,
+  });
+  if (status) return <Panel title="Task Details">{status}</Panel>;
 
   // An edit still waiting on the queue worker shows on the card straight away.
   const task = applyPendingTo(data, pending);

@@ -2,10 +2,10 @@
 
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
 import usePanelNavigate from "@/components/panels/usePanelNavigate";
-import PanelMessage from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
-import { milestones, describeError } from "@/lib/api";
+import { milestones } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
 import MilestoneForm from "./MilestoneForm";
 
@@ -47,38 +47,32 @@ export default function MilestoneEditPanel({ projectId, milestoneId }) {
     goTo(projectHref);
   }
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading milestone…</PanelMessage>;
-  } else if (error || milestone.project?.id !== projectId) {
-    // Also not found if it belongs to a different project.
-    const notFound = !error || error.status === 404;
-    content = (
-      <PanelMessage error>
-        {notFound ? "Milestone not found." : describeError(error)}
-      </PanelMessage>
-    );
-  } else {
-    content = (
-      <>
-        <MilestoneForm
-          projectId={projectId}
-          initialValues={milestone}
-          submitLabel="Save Changes"
-          cancelHref={projectHref}
-          onSave={handleSave}
-        />
-        <DeleteWithConfirm
-          label="Delete milestone"
-          title="Delete milestone?"
-          message={`Delete "${milestone.title}"? This can't be undone.`}
-          onDelete={handleDelete}
-        />
-      </>
-    );
-  }
+  const status = loadingStatus({
+    loading,
+    error,
+    what: "milestone",
+    missing: milestone?.project?.id !== projectId,
+  });
 
   return (
-    <ResourceFormPanel title="Edit Milestone">{content}</ResourceFormPanel>
+    <ResourceFormPanel title="Edit Milestone">
+      {status ?? (
+        <>
+          <MilestoneForm
+            projectId={projectId}
+            initialValues={milestone}
+            submitLabel="Save Changes"
+            cancelHref={projectHref}
+            onSave={handleSave}
+          />
+          <DeleteWithConfirm
+            label="Delete milestone"
+            title="Delete milestone?"
+            message={`Delete "${milestone.title}"? This can't be undone.`}
+            onDelete={handleDelete}
+          />
+        </>
+      )}
+    </ResourceFormPanel>
   );
 }

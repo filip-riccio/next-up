@@ -2,10 +2,10 @@
 
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
 import usePanelNavigate from "@/components/panels/usePanelNavigate";
-import PanelMessage from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
-import { projects, describeError } from "@/lib/api";
+import { projects } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
 import ProjectForm from "./ProjectForm";
 
@@ -39,33 +39,30 @@ export default function ProjectEditPanel({ projectId }) {
     goTo("/projects");
   }
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading project…</PanelMessage>;
-  } else if (error) {
-    content = (
-      <PanelMessage error>
-        {error.status === 404 ? "Project not found." : describeError(error)}
-      </PanelMessage>
-    );
-  } else {
-    content = (
-      <>
-        <ProjectForm
-          initialValues={project}
-          submitLabel="Save Changes"
-          cancelHref={projectHref}
-          onSave={handleSave}
-        />
-        <DeleteWithConfirm
-          label="Delete project"
-          title="Delete project?"
-          message={`Delete "${project.name}"? This can't be undone.`}
-          onDelete={handleDelete}
-        />
-      </>
-    );
-  }
+  const status = loadingStatus({
+    loading,
+    error,
+    what: "project",
+  });
 
-  return <ResourceFormPanel title="Edit Project">{content}</ResourceFormPanel>;
+  return (
+    <ResourceFormPanel title="Edit Project">
+      {status ?? (
+        <>
+          <ProjectForm
+            initialValues={project}
+            submitLabel="Save Changes"
+            cancelHref={projectHref}
+            onSave={handleSave}
+          />
+          <DeleteWithConfirm
+            label="Delete project"
+            title="Delete project?"
+            message={`Delete "${project.name}"? This can't be undone.`}
+            onDelete={handleDelete}
+          />
+        </>
+      )}
+    </ResourceFormPanel>
+  );
 }

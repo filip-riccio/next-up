@@ -1,11 +1,11 @@
 "use client";
 
 import Panel from "@/components/panels/Panel";
-import PanelMessage from "@/components/ui/PanelMessage";
+import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
-import { projects, describeError } from "@/lib/api";
+import { projects } from "@/lib/api";
 import ProjectList from "./ProjectList";
 
 // The first panel on /projects. Loads in the browser because the API token
@@ -17,12 +17,8 @@ export default function ProjectListPanel() {
   // Saves still waiting on the queue worker, shown in the list straight away.
   const pending = usePending("projects");
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading projects…</PanelMessage>;
-  } else if (error) {
-    content = <PanelMessage error>{describeError(error)}</PanelMessage>;
-  } else {
+  let content = loadingStatus({ loading, error, what: "projects" });
+  if (!content) {
     const shown = applyPending(data.data, pending);
     content =
       shown.length === 0 ? (

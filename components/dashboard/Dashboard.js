@@ -1,12 +1,12 @@
 "use client";
 
-import PanelMessage from "@/components/ui/PanelMessage";
+import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import ResourceList from "@/components/ui/ResourceList";
 import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
 import useSession from "@/lib/useSession";
 import { usePending, applyPending } from "@/lib/pending";
-import { tasks, milestones, describeError } from "@/lib/api";
+import { tasks, milestones } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
 import StatCard from "./StatCard";
 import MilestoneProgress from "./MilestoneProgress";
@@ -52,25 +52,26 @@ export default function Dashboard() {
     };
   });
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading dashboard…</PanelMessage>;
-  } else if (error) {
-    content = <PanelMessage error>{describeError(error)}</PanelMessage>;
-  } else {
+  let content = loadingStatus({ loading, error, what: "dashboard" });
+  if (!content) {
     const today = todayString();
     // Task saves still waiting on the queue worker count straight away.
     const allTasks = applyPending(data.tasks, pending);
     const count = (status) =>
       allTasks.filter((task) => task.status === status).length;
     const overdue = allTasks.filter(
-      (task) => task.status !== "done" && task.due_date && task.due_date < today,
+      (task) =>
+        task.status !== "done" && task.due_date && task.due_date < today,
     ).length;
 
     // Mine and not done, soonest due first (no due date goes last).
     const myTasks = allTasks
-      .filter((task) => task.assigned_to?.id === user?.id && task.status !== "done")
-      .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"));
+      .filter(
+        (task) => task.assigned_to?.id === user?.id && task.status !== "done",
+      )
+      .sort((a, b) =>
+        (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"),
+      );
 
     const progress = progressByProject(
       applyPending(data.milestones, pendingMilestones),

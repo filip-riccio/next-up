@@ -2,11 +2,11 @@
 
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
 import usePanelNavigate from "@/components/panels/usePanelNavigate";
-import PanelMessage from "@/components/ui/PanelMessage";
+import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
 import useSession from "@/lib/useSession";
-import { comments, describeError } from "@/lib/api";
+import { comments } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
 import CommentForm from "./CommentForm";
 
@@ -49,39 +49,35 @@ export default function CommentEditPanel({ projectId, taskId, commentId }) {
     goTo(backHref);
   }
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading comment…</PanelMessage>;
-  } else if (error || comment.commentable?.id !== parentId) {
-    // Also not found if it's on something else.
-    const notFound = !error || error.status === 404;
-    content = (
-      <PanelMessage error>
-        {notFound ? "Comment not found." : describeError(error)}
-      </PanelMessage>
-    );
-  } else if (comment.user?.id !== user?.id) {
-    content = (
+  const status =
+    loadingStatus({
+      loading,
+      error,
+      what: "comment",
+      missing: comment && comment.commentable?.id !== parentId,
+    }) ??
+    (comment.user?.id !== user?.id ? (
       <PanelMessage error>You can only edit your own comments.</PanelMessage>
-    );
-  } else {
-    content = (
-      <>
-        <CommentForm
-          initialValues={comment}
-          submitLabel="Save Changes"
-          cancelHref={backHref}
-          onSave={handleSave}
-        />
-        <DeleteWithConfirm
-          label="Delete comment"
-          title="Delete comment?"
-          message="Delete this comment? This can't be undone."
-          onDelete={handleDelete}
-        />
-      </>
-    );
-  }
+    ) : null);
 
-  return <ResourceFormPanel title="Edit Comment">{content}</ResourceFormPanel>;
+  return (
+    <ResourceFormPanel title="Edit Comment">
+      {status ?? (
+        <>
+          <CommentForm
+            initialValues={comment}
+            submitLabel="Save Changes"
+            cancelHref={backHref}
+            onSave={handleSave}
+          />
+          <DeleteWithConfirm
+            label="Delete comment"
+            title="Delete comment?"
+            message="Delete this comment? This can't be undone."
+            onDelete={handleDelete}
+          />
+        </>
+      )}
+    </ResourceFormPanel>
+  );
 }

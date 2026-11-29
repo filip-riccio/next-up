@@ -2,10 +2,10 @@
 
 import ResourceFormPanel from "@/components/panels/ResourceFormPanel";
 import usePanelNavigate from "@/components/panels/usePanelNavigate";
-import PanelMessage from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
-import { tasks, describeError } from "@/lib/api";
+import { tasks } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
 import TaskForm from "./TaskForm";
 
@@ -46,35 +46,32 @@ export default function TaskEditPanel({ projectId, taskId }) {
     goTo(projectHref);
   }
 
-  let content;
-  if (loading) {
-    content = <PanelMessage>Loading task…</PanelMessage>;
-  } else if (error || task.project.id !== projectId) {
-    const notFound = !error || error.status === 404;
-    content = (
-      <PanelMessage error>
-        {notFound ? "Task not found." : describeError(error)}
-      </PanelMessage>
-    );
-  } else {
-    content = (
-      <>
-        <TaskForm
-          projectId={projectId}
-          initialValues={task}
-          submitLabel="Save Changes"
-          cancelHref={taskHref}
-          onSave={handleSave}
-        />
-        <DeleteWithConfirm
-          label="Delete task"
-          title="Delete task?"
-          message={`Delete "${task.name}"? This can't be undone.`}
-          onDelete={handleDelete}
-        />
-      </>
-    );
-  }
+  const status = loadingStatus({
+    loading,
+    error,
+    what: "task",
+    missing: task?.project.id !== projectId,
+  });
 
-  return <ResourceFormPanel title="Edit Task">{content}</ResourceFormPanel>;
+  return (
+    <ResourceFormPanel title="Edit Task">
+      {status ?? (
+        <>
+          <TaskForm
+            projectId={projectId}
+            initialValues={task}
+            submitLabel="Save Changes"
+            cancelHref={taskHref}
+            onSave={handleSave}
+          />
+          <DeleteWithConfirm
+            label="Delete task"
+            title="Delete task?"
+            message={`Delete "${task.name}"? This can't be undone.`}
+            onDelete={handleDelete}
+          />
+        </>
+      )}
+    </ResourceFormPanel>
+  );
 }
