@@ -8,7 +8,7 @@ import Tabs from "@/components/ui/Tabs";
 import ChecklistItemList from "@/components/checklistItems/ChecklistItemList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
-import { usePending, applyPendingTo } from "@/lib/pending";
+import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
 import { tasks, describeError } from "@/lib/api";
 import TaskDetails from "./TaskDetails";
 
@@ -19,6 +19,7 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
     tasks.get(taskId, { include: ["checklist_items", "comments"] }),
   );
   const pending = usePending("tasks");
+  const pendingItems = usePending("checklist-items");
   // Stays chosen while a checklist item is open (the layout keeps this
   // panel mounted).
   const [tab, setTab] = useState("checklist");
@@ -47,19 +48,28 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   // An edit still waiting on the queue worker shows on the card straight away.
   const task = applyPendingTo(data, pending);
 
+  // Checklist saves still waiting on the queue worker (ticks, new items for
+  // this task, edits, deletes) show straight away, and count in the tab.
+  const items = applyPending(
+    task.checklist_items,
+    pendingItems.filter(
+      (change) => change.action !== "create" || change.fields.task_id === taskId,
+    ),
+  );
+
   const tabs = [
-    { id: "checklist", label: "Checklist", count: task.checklist_items.length },
+    { id: "checklist", label: "Checklist", count: items.length },
     { id: "comments", label: "Comments", count: task.comments.length },
   ];
 
   let content;
   if (tab === "checklist") {
     content =
-      task.checklist_items.length === 0 ? (
+      items.length === 0 ? (
         <PanelMessage>No checklist items yet.</PanelMessage>
       ) : (
         <ChecklistItemList
-          checklistItems={task.checklist_items}
+          checklistItems={items}
           baseHref={`/projects/${projectId}/tasks/${taskId}`}
         />
       );
