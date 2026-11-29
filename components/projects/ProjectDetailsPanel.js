@@ -3,11 +3,13 @@
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
 import TaskList from "@/components/tasks/TaskList";
+import MilestoneList from "@/components/milestones/MilestoneList";
 import useApiData from "@/lib/useApiData";
 import { projects, describeError } from "@/lib/api";
 import ProjectDetails from "./ProjectDetails";
+import styles from "./ProjectDetailsPanel.module.css";
 
-// The project panel: its details, then its tasks. One request gets the
+// The project panel: its details, then its tasks and milestones. One request gets the
 // project with its tasks and milestones (?include=tasks,milestones).
 export default function ProjectDetailsPanel({ projectId }) {
   const { data: project, error, loading } = useApiData(projectId, () =>
@@ -29,12 +31,23 @@ export default function ProjectDetailsPanel({ projectId }) {
     );
   } else {
     header = <ProjectDetails project={project} />;
-    content =
-      project.tasks.length === 0 ? (
-        <PanelMessage>No tasks yet.</PanelMessage>
-      ) : (
-        <TaskList tasks={project.tasks} projectId={projectId} />
-      );
+    content = (
+      <>
+        <h3 className={styles.sectionTitle}>Tasks</h3>
+        {project.tasks.length === 0 ? (
+          <PanelMessage>No tasks yet.</PanelMessage>
+        ) : (
+          <TaskList tasks={project.tasks} projectId={projectId} />
+        )}
+
+        <h3 className={styles.sectionTitle}>Milestones</h3>
+        {project.milestones.length === 0 ? (
+          <PanelMessage>No milestones yet.</PanelMessage>
+        ) : (
+          <MilestoneList milestones={project.milestones} />
+        )}
+      </>
+    );
   }
 
   return (

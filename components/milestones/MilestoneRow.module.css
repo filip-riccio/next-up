@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+.done {
+  color: var(--color-text-muted);
+}
+
+.due {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.complete {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-success);
+}
