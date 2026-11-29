@@ -23,9 +23,16 @@ export default function AllTasksPanel() {
   const [moreError, setMoreError] = useState(null);
   const pending = usePending("tasks");
 
+  // Tasks need a project; the form on /tasks/new asks for one.
+  const newButton = (
+    <Button href="/tasks/new" variant="primary">
+      New
+    </Button>
+  );
+
   if (loading) {
     return (
-      <Panel title="All Tasks">
+      <Panel title="All Tasks" actions={newButton}>
         <PanelMessage>Loading tasks…</PanelMessage>
       </Panel>
     );
@@ -33,7 +40,7 @@ export default function AllTasksPanel() {
 
   if (error) {
     return (
-      <Panel title="All Tasks">
+      <Panel title="All Tasks" actions={newButton}>
         <PanelMessage error>{describeError(error)}</PanelMessage>
       </Panel>
     );
@@ -59,7 +66,7 @@ export default function AllTasksPanel() {
   }
 
   return (
-    <Panel title="All Tasks">
+    <Panel title="All Tasks" actions={newButton}>
       {allTasks.length === 0 ? (
         <PanelMessage>No tasks yet.</PanelMessage>
       ) : (

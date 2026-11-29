@@ -1,15 +1,5 @@
-import Breadcrumb from "@/components/navigation/Breadcrumb";
-import PanelArea from "@/components/panels/PanelArea";
-import AllTasksPanel from "@/components/tasks/AllTasksPanel";
-
-// Each task links into its project's task panel under /projects.
+// The all-tasks list (in layout.js) fills the whole area on its own here.
+// This page only exists so /tasks is a real URL.
 export default function TasksPage() {
-  return (
-    <>
-      <Breadcrumb />
-      <PanelArea>
-        <AllTasksPanel />
-      </PanelArea>
-    </>
-  );
+  return null;
 }
