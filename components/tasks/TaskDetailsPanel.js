@@ -58,7 +58,13 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   );
 
   const tabs = [
-    { id: "checklist", label: "Checklist", count: items.length },
+    {
+      id: "checklist",
+      label: "Checklist",
+      count: items.length,
+      addHref: `/projects/${projectId}/tasks/${taskId}/checklist-items/new`,
+      addLabel: "New checklist item",
+    },
     { id: "comments", label: "Comments", count: task.comments.length },
   ];
 

@@ -32,6 +32,7 @@ export default function ChecklistItemEditPanel({
   } else {
     content = (
       <ChecklistItemForm
+        taskId={taskId}
         initialValues={checklistItem}
         submitLabel="Save"
         cancelHref={taskHref}
