@@ -1,58 +1,90 @@
 "use client";
 
+import { useState } from "react";
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
+import Tabs from "@/components/ui/Tabs";
 import TaskList from "@/components/tasks/TaskList";
 import MilestoneList from "@/components/milestones/MilestoneList";
+import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
 import { projects, describeError } from "@/lib/api";
 import ProjectDetails from "./ProjectDetails";
-import styles from "./ProjectDetailsPanel.module.css";
 
-// The project panel: its details, then its tasks and milestones. One request gets the
-// project with its tasks and milestones (?include=tasks,milestones).
+// The project panel: its details, then tabs for its tasks, milestones and
+// comments. One request gets all of it
+// (?include=tasks,milestones,comments).
 export default function ProjectDetailsPanel({ projectId }) {
   const { data: project, error, loading } = useApiData(projectId, () =>
-    projects.get(projectId, { include: ["tasks", "milestones"] }),
+    projects.get(projectId, { include: ["tasks", "milestones", "comments"] }),
   );
-
-  let header = null;
-  let content;
+  // The layout keeps this panel mounted while you're in one of its tasks,
+  // so the chosen tab is still chosen when you come back.
+  const [tab, setTab] = useState("tasks");
 
   if (loading) {
-    content = <PanelMessage>Loading project…</PanelMessage>;
-  } else if (error) {
-    // notFound() only works in Server Components, and this has to load in
-    // the browser, so an unknown id gets a message in the panel instead.
-    content = (
-      <PanelMessage error>
-        {error.status === 404 ? "Project not found." : describeError(error)}
-      </PanelMessage>
-    );
-  } else {
-    header = <ProjectDetails project={project} />;
-    content = (
-      <>
-        <h3 className={styles.sectionTitle}>Tasks</h3>
-        {project.tasks.length === 0 ? (
-          <PanelMessage>No tasks yet.</PanelMessage>
-        ) : (
-          <TaskList tasks={project.tasks} projectId={projectId} />
-        )}
-
-        <h3 className={styles.sectionTitle}>Milestones</h3>
-        {project.milestones.length === 0 ? (
-          <PanelMessage>No milestones yet.</PanelMessage>
-        ) : (
-          <MilestoneList milestones={project.milestones} />
-        )}
-      </>
+    return (
+      <Panel title="Project Details">
+        <PanelMessage>Loading project…</PanelMessage>
+      </Panel>
     );
   }
 
+  if (error) {
+    // notFound() only works in Server Components, and this has to load in
+    // the browser, so an unknown id gets a message in the panel instead.
+    return (
+      <Panel title="Project Details">
+        <PanelMessage error>
+          {error.status === 404 ? "Project not found." : describeError(error)}
+        </PanelMessage>
+      </Panel>
+    );
+  }
+
+  const tabs = [
+    { id: "tasks", label: "Tasks", count: project.tasks.length },
+    { id: "milestones", label: "Milestones", count: project.milestones.length },
+    { id: "comments", label: "Comments", count: project.comments.length },
+  ];
+
+  let content;
+  if (tab === "tasks") {
+    content =
+      project.tasks.length === 0 ? (
+        <PanelMessage>No tasks yet.</PanelMessage>
+      ) : (
+        <TaskList tasks={project.tasks} projectId={projectId} />
+      );
+  } else if (tab === "milestones") {
+    content =
+      project.milestones.length === 0 ? (
+        <PanelMessage>No milestones yet.</PanelMessage>
+      ) : (
+        <MilestoneList milestones={project.milestones} />
+      );
+  } else {
+    content =
+      project.comments.length === 0 ? (
+        <PanelMessage>No comments yet.</PanelMessage>
+      ) : (
+        <CommentList comments={project.comments} />
+      );
+  }
+
   return (
-    <Panel title="Project Details" header={header}>
-      {content}
+    <Panel
+      title="Project Details"
+      // In the header (outside the scrolling area) so the tabs stay put
+      // while a long list scrolls under them.
+      header={
+        <>
+          <ProjectDetails project={project} />
+          <Tabs tabs={tabs} active={tab} onChange={setTab} />
+        </>
+      }
+    >
+      <div role="tabpanel">{content}</div>
     </Panel>
   );
 }
