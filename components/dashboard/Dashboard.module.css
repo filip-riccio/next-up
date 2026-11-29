@@ -18,3 +18,15 @@
   /* Same inset as the lists below, so their edges line up. */
   margin: 0 0.5rem;
 }
+
+.sections {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.sectionTitle {
+  margin: 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
