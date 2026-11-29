@@ -2,7 +2,7 @@
 
 import useSession from "@/lib/useSession";
 import { clearSession } from "@/lib/session";
-import Button from "./Button";
+import Button from "@/components/ui/Button";
 import styles from "./UserCard.module.css";
 
 // Bottom of the sidebar: who's logged in and a way out, or a way in.

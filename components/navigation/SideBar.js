@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./SideBar.module.css";
-import UserCard from "../ui/UserCard";
+import UserCard from "./UserCard";
 
 const links = [
   { label: "Dashboard", link: "/dashboard" },
