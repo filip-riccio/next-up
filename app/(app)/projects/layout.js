@@ -1,4 +1,3 @@
-import SideBar from "@/components/navigation/SideBar";
 import Breadcrumb from "@/components/navigation/Breadcrumb";
 import Panel from "@/components/panels/Panel";
 import PanelArea from "@/components/panels/PanelArea";
@@ -8,7 +7,6 @@ import { projects } from "@/data/projects";
 export default function ProjectsLayout({ children }) {
   return (
     <>
-      <SideBar />
       <Breadcrumb />
       <PanelArea>
         <Panel title="Projects List">
