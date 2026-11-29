@@ -62,11 +62,7 @@ export default function AllTasksPanel() {
 
   return (
     <Panel title="All Tasks" actions={newButton}>
-      {allTasks.length === 0 ? (
-        <PanelMessage>No tasks yet.</PanelMessage>
-      ) : (
-        <TaskList tasks={allTasks} />
-      )}
+      <TaskList tasks={allTasks} />
 
       {moreError && (
         <PanelMessage error>{describeError(moreError)}</PanelMessage>

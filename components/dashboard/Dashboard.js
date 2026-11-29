@@ -1,6 +1,6 @@
 "use client";
 
-import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import ResourceList from "@/components/ui/ResourceList";
 import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
@@ -91,30 +91,22 @@ export default function Dashboard() {
         <div className={`${styles.sections} grid-cols-1 md:grid-cols-2`}>
           <section>
             <h2 className={styles.sectionTitle}>My tasks</h2>
-            {myTasks.length === 0 ? (
-              <PanelMessage>Nothing open. Nice.</PanelMessage>
-            ) : (
-              <TaskList tasks={myTasks} />
-            )}
+            <TaskList tasks={myTasks} empty="Nothing open. Nice." />
           </section>
 
           <section>
             <h2 className={styles.sectionTitle}>Milestones</h2>
-            {progress.length === 0 ? (
-              <PanelMessage>No milestones yet.</PanelMessage>
-            ) : (
-              <ResourceList>
-                {progress.map((project) => (
-                  <li key={project.id}>
-                    <MilestoneProgress
-                      projectName={project.name}
-                      done={project.done}
-                      total={project.total}
-                    />
-                  </li>
-                ))}
-              </ResourceList>
-            )}
+            <ResourceList empty="No milestones yet.">
+              {progress.map((project) => (
+                <li key={project.id}>
+                  <MilestoneProgress
+                    projectName={project.name}
+                    done={project.done}
+                    total={project.total}
+                  />
+                </li>
+              ))}
+            </ResourceList>
           </section>
         </div>
       </>

@@ -3,9 +3,13 @@ import TaskRow from "./TaskRow";
 
 // Pass projectId for one project's tasks. Leave it out on the all-tasks
 // page: each task then links using its own project and shows its name.
-export default function TaskList({ tasks, projectId }) {
+export default function TaskList({
+  tasks,
+  projectId,
+  empty = "No tasks yet.",
+}) {
   return (
-    <ResourceList>
+    <ResourceList empty={empty}>
       {tasks.map((task) => (
         <li key={task.id}>
           <TaskRow

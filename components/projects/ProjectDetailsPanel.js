@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import DetailsCard from "@/components/ui/DetailsCard";
@@ -79,29 +79,18 @@ export default function ProjectDetailsPanel({ projectId }) {
 
   let content;
   if (tab === "tasks") {
-    content =
-      projectTasks.length === 0 ? (
-        <PanelMessage>No tasks yet.</PanelMessage>
-      ) : (
-        <TaskList tasks={projectTasks} projectId={projectId} />
-      );
+    content = <TaskList tasks={projectTasks} projectId={projectId} />;
   } else if (tab === "milestones") {
-    content =
-      projectMilestones.length === 0 ? (
-        <PanelMessage>No milestones yet.</PanelMessage>
-      ) : (
-        <MilestoneList milestones={projectMilestones} projectId={projectId} />
-      );
+    content = (
+      <MilestoneList milestones={projectMilestones} projectId={projectId} />
+    );
   } else {
-    content =
-      projectComments.length === 0 ? (
-        <PanelMessage>No comments yet.</PanelMessage>
-      ) : (
-        <CommentList
-          comments={projectComments}
-          baseHref={`/projects/${projectId}`}
-        />
-      );
+    content = (
+      <CommentList
+        comments={projectComments}
+        baseHref={`/projects/${projectId}`}
+      />
+    );
   }
 
   return (

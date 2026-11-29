@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import ChecklistItemList from "@/components/checklistItems/ChecklistItemList";
@@ -72,25 +72,19 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
 
   let content;
   if (tab === "checklist") {
-    content =
-      items.length === 0 ? (
-        <PanelMessage>No checklist items yet.</PanelMessage>
-      ) : (
-        <ChecklistItemList
-          checklistItems={items}
-          baseHref={`/projects/${projectId}/tasks/${taskId}`}
-        />
-      );
+    content = (
+      <ChecklistItemList
+        checklistItems={items}
+        baseHref={`/projects/${projectId}/tasks/${taskId}`}
+      />
+    );
   } else {
-    content =
-      taskComments.length === 0 ? (
-        <PanelMessage>No comments yet.</PanelMessage>
-      ) : (
-        <CommentList
-          comments={taskComments}
-          baseHref={`/projects/${projectId}/tasks/${taskId}`}
-        />
-      );
+    content = (
+      <CommentList
+        comments={taskComments}
+        baseHref={`/projects/${projectId}/tasks/${taskId}`}
+      />
+    );
   }
 
   return (

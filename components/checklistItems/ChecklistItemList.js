@@ -2,9 +2,13 @@ import ResourceList from "@/components/ui/ResourceList";
 import ChecklistItemRow from "./ChecklistItemRow";
 
 // baseHref is the task's URL; each item's edit link is built from it.
-export default function ChecklistItemList({ checklistItems, baseHref }) {
+export default function ChecklistItemList({
+  checklistItems,
+  baseHref,
+  empty = "No checklist items yet.",
+}) {
   return (
-    <ResourceList>
+    <ResourceList empty={empty}>
       {checklistItems.map((checklistItem) => (
         <li key={checklistItem.id}>
           <ChecklistItemRow

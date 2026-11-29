@@ -1,7 +1,7 @@
 "use client";
 
 import Panel from "@/components/panels/Panel";
-import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
@@ -20,12 +20,7 @@ export default function ProjectListPanel() {
   let content = loadingStatus({ loading, error, what: "projects" });
   if (!content) {
     const shown = applyPending(data.data, pending);
-    content =
-      shown.length === 0 ? (
-        <PanelMessage>No projects yet.</PanelMessage>
-      ) : (
-        <ProjectList projects={shown} />
-      );
+    content = <ProjectList projects={shown} />;
   }
 
   return (

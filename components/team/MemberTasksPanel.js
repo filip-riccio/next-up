@@ -1,7 +1,7 @@
 "use client";
 
 import Panel from "@/components/panels/Panel";
-import PanelMessage, { loadingStatus } from "@/components/ui/PanelMessage";
+import { loadingStatus } from "@/components/ui/PanelMessage";
 import TaskList from "@/components/tasks/TaskList";
 import DetailsCard from "@/components/ui/DetailsCard";
 import loadTeam from "./loadTeam";
@@ -36,11 +36,7 @@ export default function MemberTasksPanel({ userId }) {
         <DetailsCard title={member.name} description={member.email.address} />
       }
     >
-      {theirTasks.length === 0 ? (
-        <PanelMessage>No tasks assigned.</PanelMessage>
-      ) : (
-        <TaskList tasks={theirTasks} />
-      )}
+      <TaskList tasks={theirTasks} empty="No tasks assigned." />
     </Panel>
   );
 }

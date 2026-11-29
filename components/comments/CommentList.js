@@ -6,11 +6,15 @@ import CommentRow from "./CommentRow";
 
 // `baseHref` is the project's or task's URL. Your own comments open their
 // edit panel from there; other people's are plain rows.
-export default function CommentList({ comments, baseHref }) {
+export default function CommentList({
+  comments,
+  baseHref,
+  empty = "No comments yet.",
+}) {
   const { user } = useSession();
 
   return (
-    <ResourceList>
+    <ResourceList empty={empty}>
       {comments.map((comment) => (
         <li key={comment.id}>
           <CommentRow
