@@ -1,17 +1,13 @@
 import Breadcrumb from "@/components/navigation/Breadcrumb";
-import Panel from "@/components/panels/Panel";
 import PanelArea from "@/components/panels/PanelArea";
-import ProjectList from "@/components/projects/ProjectList";
-import { projects } from "@/data/projects";
+import ProjectListPanel from "@/components/projects/ProjectListPanel";
 
 export default function ProjectsLayout({ children }) {
   return (
     <>
       <Breadcrumb />
       <PanelArea>
-        <Panel title="Projects List">
-          <ProjectList projects={projects} />
-        </Panel>
+        <ProjectListPanel />
         {children}
       </PanelArea>
     </>
