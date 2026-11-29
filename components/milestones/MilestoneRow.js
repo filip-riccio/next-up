@@ -2,12 +2,12 @@ import ResourceRow from "@/components/ui/ResourceRow";
 import formatDate from "@/lib/formatDate";
 import styles from "./MilestoneRow.module.css";
 
-// Not a link yet: milestones get their own panel when they get forms (C3).
-export default function MilestoneRow({ milestone }) {
+// `href` opens the milestone's edit form (milestones have no details panel).
+export default function MilestoneRow({ milestone, href }) {
   const done = Boolean(milestone.completed_at);
 
   return (
-    <ResourceRow>
+    <ResourceRow href={href} pending={milestone.pending}>
       <div className={styles.row}>
         <p className={done ? `${styles.title} ${styles.done}` : styles.title}>
           {milestone.title}

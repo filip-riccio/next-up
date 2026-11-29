@@ -22,6 +22,7 @@ export default function ProjectDetailsPanel({ projectId }) {
   );
   const pending = usePending("projects");
   const pendingTasks = usePending("tasks");
+  const pendingMilestones = usePending("milestones");
   // The layout keeps this panel mounted while you're in one of its tasks,
   // so the chosen tab is still chosen when you come back.
   const [tab, setTab] = useState("tasks");
@@ -58,6 +59,14 @@ export default function ProjectDetailsPanel({ projectId }) {
     ),
   );
 
+  const projectMilestones = applyPending(
+    project.milestones,
+    pendingMilestones.filter(
+      (change) =>
+        change.action !== "create" || change.fields.project_id === projectId,
+    ),
+  );
+
   const tabs = [
     {
       id: "tasks",
@@ -66,7 +75,13 @@ export default function ProjectDetailsPanel({ projectId }) {
       addHref: `/projects/${projectId}/tasks/new`,
       addLabel: "New task",
     },
-    { id: "milestones", label: "Milestones", count: project.milestones.length },
+    {
+      id: "milestones",
+      label: "Milestones",
+      count: projectMilestones.length,
+      addHref: `/projects/${projectId}/milestones/new`,
+      addLabel: "New milestone",
+    },
     { id: "comments", label: "Comments", count: project.comments.length },
   ];
 
@@ -80,10 +95,10 @@ export default function ProjectDetailsPanel({ projectId }) {
       );
   } else if (tab === "milestones") {
     content =
-      project.milestones.length === 0 ? (
+      projectMilestones.length === 0 ? (
         <PanelMessage>No milestones yet.</PanelMessage>
       ) : (
-        <MilestoneList milestones={project.milestones} />
+        <MilestoneList milestones={projectMilestones} projectId={projectId} />
       );
   } else {
     content =
