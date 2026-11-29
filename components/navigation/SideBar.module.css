@@ -2,7 +2,15 @@
   grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
-  background-color: #334256;
+  background-color: var(--color-bg-medium);
+  border-right: 1px solid var(--color-border);
+}
+
+.logo {
+  padding: 1rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--color-primary);
 }
 
 .userStuff {
@@ -12,19 +20,21 @@
 .navigation {
   display: flex;
   flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
 }
 
 .navigationLink {
-  margin: 0.75rem 0rem;
-  padding: 0.75rem 1rem;
-  font-size: 1.3rem;
-  background-color: var(--color-bg-light);
+  padding: 0.6rem 0.75rem;
+  font-size: 1.1rem;
+  border-radius: var(--radius);
+}
+
+.navigationLink:hover {
+  background-color: var(--color-bg-dark);
 }
 
 .navigationLink[aria-current="page"] {
   font-weight: bold;
-}
-
-.navigationLink:hover {
-  background-color: rgb(255 255 255 / 10%);
+  background-color: var(--color-bg-light);
 }

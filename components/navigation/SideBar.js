@@ -17,7 +17,7 @@ export default function SideBar() {
 
   return (
     <div className={styles.sidebar}>
-      <div>logo</div>
+      <div className={styles.logo}>Next Up</div>
       <nav className={styles.navigation}>
         {links.map((item) => (
           <Link
