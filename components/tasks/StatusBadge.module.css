@@ -1,0 +1,22 @@
+.badge {
+  flex-shrink: 0;
+  padding: 0.1rem 0.5rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.todo {
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-medium);
+}
+
+.in_progress {
+  color: var(--color-info);
+  background-color: var(--color-info-bg);
+}
+
+.done {
+  color: var(--color-bg-light);
+  background-color: var(--color-success);
+}
