@@ -29,7 +29,8 @@ export function getCrumbs(pathname) {
     // Skip the ID crumb for types with no details page, e.g. the 9 in
     // .../checklist-items/9/edit, so it doesn't link to a 404.
     // ("new" sits in the same spot but is a real page, so it stays.)
-    if (noDetailsPage.includes(segments[index - 1]) && segment !== "new") return;
+    if (noDetailsPage.includes(segments[index - 1]) && segment !== "new")
+      return;
 
     const typeName = typeNames[segments[index - 1]];
     let label;

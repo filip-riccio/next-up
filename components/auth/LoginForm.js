@@ -79,10 +79,14 @@ export default function LoginForm() {
         // goes above the form rather than under the email.
         setMessage(error.message);
       } else if (error instanceof ApiError) {
-        setMessage(`Something went wrong on the server (${error.status}). Try again.`);
+        setMessage(
+          `Something went wrong on the server (${error.status}). Try again.`,
+        );
       } else {
         // fetch itself failed: offline, or the API is down.
-        setMessage("Can't reach the server. Check your connection and try again.");
+        setMessage(
+          "Can't reach the server. Check your connection and try again.",
+        );
       }
     }
   }

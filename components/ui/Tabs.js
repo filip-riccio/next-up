@@ -20,7 +20,9 @@ export default function Tabs({ tabs, active, onChange }) {
         return (
           <div
             key={tab.id}
-            className={selected ? `${styles.tab} ${styles.selected}` : styles.tab}
+            className={
+              selected ? `${styles.tab} ${styles.selected}` : styles.tab
+            }
           >
             <button
               type="button"
