@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import useFormSubmit from "@/lib/useFormSubmit";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 import useApiData from "@/lib/useApiData";
-import { users, projects, ApiError, describeError } from "@/lib/api";
+import { users, projects } from "@/lib/api";
 
 const statuses = [
   { value: "todo", label: "To do" },
@@ -17,7 +18,8 @@ function validate(values) {
   const errors = {};
   if (!values.project_id) errors.project_id = "Choose a project.";
   if (!values.name.trim()) errors.name = "Give the task a name.";
-  if (!values.description.trim()) errors.description = "Add a short description.";
+  if (!values.description.trim())
+    errors.description = "Add a short description.";
   return errors;
 }
 
@@ -56,23 +58,10 @@ export default function TaskForm({
     // The select works with ids; "" means nobody.
     assigned_to: initialValues?.assigned_to?.id ?? "",
   });
-  const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-
-  function handleChange(event) {
-    setValues({ ...values, [event.target.name]: event.target.value });
-  }
-
-  async function handleSubmit() {
-    setMessage("");
-    const found = validate(values);
-    setErrors(found);
-    if (Object.keys(found).length > 0) return;
-
-    setSubmitting(true);
-    try {
-      await onSave(
+  const form = useFormSubmit({
+    validate: () => validate(values),
+    save: () =>
+      onSave(
         {
           project_id: values.project_id,
           name: values.name.trim(),
@@ -86,58 +75,51 @@ export default function TaskForm({
           assignee:
             members.find((member) => member.id === values.assigned_to) ?? null,
           project:
-            projectOptions.find((project) => project.id === values.project_id) ??
-            null,
+            projectOptions.find(
+              (project) => project.id === values.project_id,
+            ) ?? null,
         },
-      );
-    } catch (error) {
-      setSubmitting(false);
-      if (error instanceof ApiError && error.status === 422) {
-        const apiErrors = {};
-        for (const [field, messages] of Object.entries(error.fieldErrors)) {
-          apiErrors[field] = messages[0];
-        }
-        setErrors(apiErrors);
-      } else {
-        setMessage(describeError(error));
-      }
-    }
+      ),
+  });
+
+  function handleChange(event) {
+    setValues({ ...values, [event.target.name]: event.target.value });
   }
 
   return (
     <ResourceForm
       submitLabel={submitLabel}
       cancelHref={cancelHref}
-      onSubmit={handleSubmit}
-      submitting={submitting}
-      message={message}
+      onSubmit={form.submit}
+      submitting={form.submitting}
+      message={form.message}
     >
-      <FormField label="Task name" error={errors.name}>
+      <FormField label="Task name" error={form.errors.name}>
         <input
           name="name"
           value={values.name}
           onChange={handleChange}
-          aria-invalid={Boolean(errors.name)}
+          aria-invalid={Boolean(form.errors.name)}
         />
       </FormField>
 
-      <FormField label="Description" error={errors.description}>
+      <FormField label="Description" error={form.errors.description}>
         <textarea
           name="description"
           rows={5}
           value={values.description}
           onChange={handleChange}
-          aria-invalid={Boolean(errors.description)}
+          aria-invalid={Boolean(form.errors.description)}
         />
       </FormField>
 
       {!projectId && (
-        <FormField label="Project" error={errors.project_id}>
+        <FormField label="Project" error={form.errors.project_id}>
           <select
             name="project_id"
             value={values.project_id}
             onChange={handleChange}
-            aria-invalid={Boolean(errors.project_id)}
+            aria-invalid={Boolean(form.errors.project_id)}
           >
             <option value="">Choose a project…</option>
             {projectOptions.map((project) => (
@@ -149,7 +131,7 @@ export default function TaskForm({
         </FormField>
       )}
 
-      <FormField label="Status" error={errors.status}>
+      <FormField label="Status" error={form.errors.status}>
         <select name="status" value={values.status} onChange={handleChange}>
           {statuses.map((status) => (
             <option key={status.value} value={status.value}>
@@ -159,17 +141,17 @@ export default function TaskForm({
         </select>
       </FormField>
 
-      <FormField label="Due date" error={errors.due_date}>
+      <FormField label="Due date" error={form.errors.due_date}>
         <input
           type="date"
           name="due_date"
           value={values.due_date}
           onChange={handleChange}
-          aria-invalid={Boolean(errors.due_date)}
+          aria-invalid={Boolean(form.errors.due_date)}
         />
       </FormField>
 
-      <FormField label="Assigned to" error={errors.assigned_to}>
+      <FormField label="Assigned to" error={form.errors.assigned_to}>
         <select
           name="assigned_to"
           value={values.assigned_to}

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import useFormSubmit from "@/lib/useFormSubmit";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
-import { ApiError, describeError } from "@/lib/api";
 
 // The one field for adding or editing a checklist item. Ticking it done
 // happens on the row itself, so `completed` is passed through unchanged.
@@ -15,50 +15,31 @@ export default function ChecklistItemForm({
   onSave,
 }) {
   const [label, setLabel] = useState(initialValues?.label ?? "");
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-
-  async function handleSubmit() {
-    setMessage("");
+  const form = useFormSubmit({
     // Same rule as the API: the label is required.
-    if (!label.trim()) {
-      setError("Write what needs doing.");
-      return;
-    }
-    setError("");
-
-    setSubmitting(true);
-    try {
-      await onSave({
+    validate: () => (label.trim() ? {} : { label: "Write what needs doing." }),
+    save: () =>
+      onSave({
         task_id: taskId,
         label: label.trim(),
         completed: Boolean(initialValues?.completed),
-      });
-    } catch (error) {
-      setSubmitting(false);
-      if (error instanceof ApiError && error.status === 422) {
-        setError(error.fieldErrors.label?.[0] ?? error.message);
-      } else {
-        setMessage(describeError(error));
-      }
-    }
-  }
+      }),
+  });
 
   return (
     <ResourceForm
       submitLabel={submitLabel}
       cancelHref={cancelHref}
-      onSubmit={handleSubmit}
-      submitting={submitting}
-      message={message}
+      onSubmit={form.submit}
+      submitting={form.submitting}
+      message={form.message}
     >
-      <FormField label="Item" error={error}>
+      <FormField label="Item" error={form.errors.label}>
         <input
           name="label"
           value={label}
           onChange={(event) => setLabel(event.target.value)}
-          aria-invalid={Boolean(error)}
+          aria-invalid={Boolean(form.errors.label)}
         />
       </FormField>
     </ResourceForm>

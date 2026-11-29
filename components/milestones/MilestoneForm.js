@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import useFormSubmit from "@/lib/useFormSubmit";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
-import { ApiError, describeError } from "@/lib/api";
 import styles from "./MilestoneForm.module.css";
 
 // Same rule as the API's StoreMilestoneRequest: only the title is required.
@@ -30,9 +30,17 @@ export default function MilestoneForm({
     due_date: initialValues?.due_date ?? "",
     completed: Boolean(initialValues?.completed_at),
   });
-  const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const form = useFormSubmit({
+    validate: () => validate(values),
+    save: () =>
+      onSave({
+        project_id: projectId,
+        title: values.title.trim(),
+        description: values.description.trim() || null,
+        due_date: values.due_date || null,
+        completed_at: completedAt(),
+      }),
+  });
 
   function handleChange(event) {
     const { name, type, checked, value } = event.target;
@@ -44,53 +52,24 @@ export default function MilestoneForm({
     return initialValues?.completed_at ?? new Date().toISOString();
   }
 
-  async function handleSubmit() {
-    setMessage("");
-    const found = validate(values);
-    setErrors(found);
-    if (Object.keys(found).length > 0) return;
-
-    setSubmitting(true);
-    try {
-      await onSave({
-        project_id: projectId,
-        title: values.title.trim(),
-        description: values.description.trim() || null,
-        due_date: values.due_date || null,
-        completed_at: completedAt(),
-      });
-    } catch (error) {
-      setSubmitting(false);
-      if (error instanceof ApiError && error.status === 422) {
-        const apiErrors = {};
-        for (const [field, messages] of Object.entries(error.fieldErrors)) {
-          apiErrors[field] = messages[0];
-        }
-        setErrors(apiErrors);
-      } else {
-        setMessage(describeError(error));
-      }
-    }
-  }
-
   return (
     <ResourceForm
       submitLabel={submitLabel}
       cancelHref={cancelHref}
-      onSubmit={handleSubmit}
-      submitting={submitting}
-      message={message}
+      onSubmit={form.submit}
+      submitting={form.submitting}
+      message={form.message}
     >
-      <FormField label="Title" error={errors.title}>
+      <FormField label="Title" error={form.errors.title}>
         <input
           name="title"
           value={values.title}
           onChange={handleChange}
-          aria-invalid={Boolean(errors.title)}
+          aria-invalid={Boolean(form.errors.title)}
         />
       </FormField>
 
-      <FormField label="Description (optional)" error={errors.description}>
+      <FormField label="Description (optional)" error={form.errors.description}>
         <textarea
           name="description"
           rows={4}
@@ -99,13 +78,13 @@ export default function MilestoneForm({
         />
       </FormField>
 
-      <FormField label="Due date" error={errors.due_date}>
+      <FormField label="Due date" error={form.errors.due_date}>
         <input
           type="date"
           name="due_date"
           value={values.due_date}
           onChange={handleChange}
-          aria-invalid={Boolean(errors.due_date)}
+          aria-invalid={Boolean(form.errors.due_date)}
         />
       </FormField>
 
