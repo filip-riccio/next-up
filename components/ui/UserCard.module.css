@@ -1,0 +1,13 @@
+/* Stacked, because the sidebar is narrow. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
