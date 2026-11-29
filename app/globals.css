@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --color-text: #1f1d1c;
   --color-bg-light: #fcfbfb;
   --color-bg-medium: #eeecec;
   --color-bg-dark: #d7d6d7;
@@ -19,6 +20,7 @@
 
 body {
   font-family: var(--font-dm-sans), sans-serif;
+  color: var(--color-text);
   display: grid;
   grid-template-columns: 1fr 4fr 4fr;
   grid-template-rows: auto minmax(0, 1fr);
