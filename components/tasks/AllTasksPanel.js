@@ -5,6 +5,7 @@ import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import useApiData from "@/lib/useApiData";
+import { usePending, applyPending } from "@/lib/pending";
 import { tasks, describeError } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
 import TaskList from "./TaskList";
@@ -20,6 +21,7 @@ export default function AllTasksPanel() {
   const [laterPages, setLaterPages] = useState([]);
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreError, setMoreError] = useState(null);
+  const pending = usePending("tasks");
 
   if (loading) {
     return (
@@ -38,7 +40,10 @@ export default function AllTasksPanel() {
   }
 
   const pages = [firstPage, ...laterPages];
-  const allTasks = withoutOrphans(pages.flatMap((page) => page.data));
+  const allTasks = applyPending(
+    withoutOrphans(pages.flatMap((page) => page.data)),
+    pending,
+  );
   const lastMeta = pages.at(-1).meta;
 
   async function loadMore() {

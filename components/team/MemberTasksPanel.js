@@ -4,6 +4,7 @@ import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
 import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
+import { usePending, applyPending } from "@/lib/pending";
 import { users, tasks, describeError } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
 import styles from "./MemberTasksPanel.module.css";
@@ -18,11 +19,10 @@ export default function MemberTasksPanel({ userId }) {
     ]);
     return {
       member: userPage.data.find((user) => user.id === userId),
-      tasks: withoutOrphans(taskPage.data).filter(
-        (task) => task.assigned_to?.id === userId,
-      ),
+      tasks: withoutOrphans(taskPage.data),
     };
   });
+  const pending = usePending("tasks");
 
   if (loading) {
     return (
@@ -42,6 +42,11 @@ export default function MemberTasksPanel({ userId }) {
     );
   }
 
+  // Pending saves first, then theirs: an edit can change who it's assigned to.
+  const theirTasks = applyPending(data.tasks, pending).filter(
+    (task) => task.assigned_to?.id === userId,
+  );
+
   return (
     <Panel
       title="Team Member"
@@ -52,10 +57,10 @@ export default function MemberTasksPanel({ userId }) {
         </div>
       }
     >
-      {data.tasks.length === 0 ? (
+      {theirTasks.length === 0 ? (
         <PanelMessage>No tasks assigned.</PanelMessage>
       ) : (
-        <TaskList tasks={data.tasks} />
+        <TaskList tasks={theirTasks} />
       )}
     </Panel>
   );

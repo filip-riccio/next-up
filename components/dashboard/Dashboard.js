@@ -5,6 +5,7 @@ import ResourceList from "@/components/ui/ResourceList";
 import TaskList from "@/components/tasks/TaskList";
 import useApiData from "@/lib/useApiData";
 import useSession from "@/lib/useSession";
+import { usePending, applyPending } from "@/lib/pending";
 import { tasks, milestones, describeError } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
 import StatCard from "./StatCard";
@@ -38,6 +39,7 @@ function progressByProject(allMilestones) {
 // Two requests, side by side: every task and every milestone (up to 100).
 export default function Dashboard() {
   const { user } = useSession();
+  const pending = usePending("tasks");
   const { data, error, loading } = useApiData("dashboard", async () => {
     const [taskPage, milestonePage] = await Promise.all([
       tasks.list({ perPage: 100 }),
@@ -56,14 +58,16 @@ export default function Dashboard() {
     content = <PanelMessage error>{describeError(error)}</PanelMessage>;
   } else {
     const today = todayString();
+    // Task saves still waiting on the queue worker count straight away.
+    const allTasks = applyPending(data.tasks, pending);
     const count = (status) =>
-      data.tasks.filter((task) => task.status === status).length;
-    const overdue = data.tasks.filter(
+      allTasks.filter((task) => task.status === status).length;
+    const overdue = allTasks.filter(
       (task) => task.status !== "done" && task.due_date && task.due_date < today,
     ).length;
 
     // Mine and not done, soonest due first (no due date goes last).
-    const myTasks = data.tasks
+    const myTasks = allTasks
       .filter((task) => task.assigned_to?.id === user?.id && task.status !== "done")
       .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999"));
 
