@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { panelTransitionTypes } from "@/components/panels/panelMoves";
+import Button from "./Button";
 import styles from "./ResourceForm.module.css";
 
 export default function ResourceForm({ submitLabel, cancelHref, children }) {
@@ -20,16 +20,12 @@ export default function ResourceForm({ submitLabel, cancelHref, children }) {
     <form className={styles.form} onSubmit={handleSubmit}>
       {children}
       <div className={styles.actions}>
-        <Link
-          href={cancelHref}
-          className={styles.button}
-          transitionTypes={transitionTypes}
-        >
+        <Button href={cancelHref} transitionTypes={transitionTypes}>
           Cancel
-        </Link>
-        <button type="submit" className={`${styles.button} ${styles.primary}`}>
+        </Button>
+        <Button type="submit" variant="primary">
           {submitLabel}
-        </button>
+        </Button>
       </div>
     </form>
   );
