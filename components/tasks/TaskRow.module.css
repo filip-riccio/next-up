@@ -9,6 +9,12 @@
   min-width: 0;
 }
 
+.project {
+  margin-top: 0.15rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .due {
   flex-shrink: 0;
   font-size: var(--text-sm);

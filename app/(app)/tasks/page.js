@@ -1,10 +1,15 @@
-import TestPanel from "@/components/TestPanel";
+import Breadcrumb from "@/components/navigation/Breadcrumb";
+import PanelArea from "@/components/panels/PanelArea";
+import AllTasksPanel from "@/components/tasks/AllTasksPanel";
 
+// Each task links into its project's task panel under /projects.
 export default function TasksPage() {
   return (
     <>
-      <TestPanel name="Tasks" color="#FF3CAC" />
-      <TestPanel name="Task details" color="#B6FF00" />
+      <Breadcrumb />
+      <PanelArea>
+        <AllTasksPanel />
+      </PanelArea>
     </>
   );
 }

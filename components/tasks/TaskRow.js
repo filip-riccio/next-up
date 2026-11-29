@@ -4,12 +4,18 @@ import StatusBadge from "./StatusBadge";
 import styles from "./TaskRow.module.css";
 
 // Tasks inside a project don't include their project, so the list passes
-// the project id down for the link.
-export default function TaskRow({ task, projectId }) {
+// the project id down for the link. On the all-tasks page each task does
+// include its project, and `showProject` puts its name under the task's.
+export default function TaskRow({ task, projectId, showProject }) {
   return (
     <ResourceRow href={`/projects/${projectId}/tasks/${task.id}`}>
       <div className={styles.row}>
-        <p className={styles.name}>{task.name}</p>
+        <div className={styles.name}>
+          <p>{task.name}</p>
+          {showProject && (
+            <p className={styles.project}>{task.project.name}</p>
+          )}
+        </div>
         {task.due_date && (
           <span className={styles.due}>{formatDate(task.due_date)}</span>
         )}
