@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { panelTransitionTypes } from "@/components/panels/panelMoves";
 import Button from "./Button";
 import PanelMessage from "./PanelMessage";
@@ -18,18 +18,12 @@ export default function ResourceForm({
   message,
   children,
 }) {
-  const router = useRouter();
   // So the form panel slides out when leaving it.
   const transitionTypes = panelTransitionTypes(usePathname(), cancelHref);
 
   function handleSubmit(event) {
     event.preventDefault();
-    if (onSubmit) {
-      onSubmit();
-    } else {
-      // Forms that can't save yet (checklist items until C4) just go back.
-      router.push(cancelHref, { transitionTypes });
-    }
+    onSubmit();
   }
 
   return (
