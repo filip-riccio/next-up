@@ -36,30 +36,32 @@
   overflow: clip;
 }
 
+/* How many panels fit on screen is the only thing that differs between
+   phones and desktop. It's set on <html> in app/layout.js with Tailwind:
+   --visible-panels is 1 on phones and 2 from md up. PanelArea.js sets
+   --panel-count (one panel per crumb). Everything below works it out from
+   those two numbers, the same way on every screen.
+
+   --panel-shift: how far the row moves left so the last panels are the ones
+   you see. Translate percentages are of the panel's own width, so -100% is
+   one panel. Desktop: 3 panels -> -100%, 4 -> -200%. Phones: 2 -> -100%. */
+.panel-area {
+  --shown-panels: min(var(--panel-count), var(--visible-panels));
+  --panel-shift: calc(
+    -100% * max(0, var(--panel-count) - var(--visible-panels))
+  );
+}
+
+/* Each panel is the area split between the panels shown: a panel on its own
+   takes the full width, otherwise half on desktop and full on phones. */
 .panel-area > .panel {
-  flex: 0 0 50%;
-  transform: translateX(var(--panel-shift, 0%));
+  flex: 0 0 calc(100% / var(--shown-panels));
+  transform: translateX(var(--panel-shift));
 }
 
-/* A panel on its own (the projects list at /projects) takes the full width. */
-.panel-area > .panel:only-child {
-  flex-basis: 100%;
-}
-
-/* Shift every panel left one panel width for each panel past two, so the
-   last two are the ones you see. */
-.panel-area:has(> .panel:nth-child(3)) {
-  --panel-shift: -100%;
-}
-
-.panel-area:has(> .panel:nth-child(4)) {
-  --panel-shift: -200%;
-}
-
-/* Panels pushed off the left can't be reached with Tab or screen readers. */
-.panel-area > .panel:has(~ .panel ~ .panel) {
-  visibility: hidden;
-}
+/* Panels pushed off the left can't be reached with Tab or screen readers.
+   Which ones that is depends on --visible-panels, but CSS can't put a
+   variable in a selector, so that rule is a Tailwind class in PanelArea.js. */
 
 /* ===== 2. Motion =====
    Panels that stay on the page move with plain CSS transitions: when the
@@ -86,25 +88,34 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* No transition-delay here: a panel being pushed off the left stays
+     visible until it's slid away, and which panels those are is a Tailwind
+     class in PanelArea.js (same reason as the hiding rule above). */
   .panel-area > .panel {
-    transition:
-      transform 300ms ease,
-      flex-basis 300ms ease,
-      visibility 0s;
-  }
-
-  /* A panel being pushed off the left stays visible until it's slid away. */
-  .panel-area > .panel:has(~ .panel ~ .panel) {
-    transition-delay: 0s, 0s, 300ms;
+    transition-property: transform, flex-basis, visibility;
+    transition-duration: 300ms, 300ms, 0s;
+    transition-timing-function: ease;
   }
 
   /* Going deeper: new panels start --enter-offset further right (set by
-     PanelArea.js) and slide in with the row. Only panels 3+ need it; the
-     second panel already slides in as the first one shrinks. */
+     PanelArea.js) and slide in with the row. */
   @starting-style {
+    /* Panels 3+ always need it. */
     .panel-area[data-panel-move="deeper"] > .panel:nth-child(n + 3) {
       transform: translateX(
-        calc(var(--panel-shift, 0%) + var(--enter-offset, 100%))
+        calc(var(--panel-shift) + var(--enter-offset, 100%))
+      );
+    }
+
+    /* The second panel only needs it on phones. On desktop it already
+       slides in as the first one shrinks to half, so the offset is
+       multiplied by 2 - 2 = 0 there, and by 2 - 1 = 1 on phones. */
+    .panel-area[data-panel-move="deeper"] > .panel:nth-child(2) {
+      transform: translateX(
+        calc(
+          var(--panel-shift) + var(--enter-offset, 100%) *
+            (2 - var(--visible-panels))
+        )
       );
     }
   }
@@ -115,7 +126,8 @@
   }
 
   /* Jumping back further: the whole row moves right by one area width.
-     Leaving panels (half width, so 200%) slide out... */
+     Leaving panels slide out by the number of panels on screen (200% of a
+     half-width panel on desktop, 100% of a full-width one on phones)... */
   ::view-transition-old(.panel-jump) {
     animation: panel-jump-out 300ms ease both;
   }
@@ -130,10 +142,10 @@
     animation: panel-jump-in 300ms ease both;
   }
 
-  /* They start one area width to the left: two half-width panels (the
-     default -200%), or one full-width panel. */
-  .panel-area > .panel:only-child {
-    --jump-from: -100%;
+  /* They start one area width to the left: one panel width for each panel
+     on screen. */
+  .panel-area > .panel {
+    --jump-from: calc(-100% * var(--shown-panels));
   }
 }
 
@@ -144,14 +156,16 @@
   }
 }
 
+/* --visible-panels is on <html>, so these old-panel pictures (which live
+   outside the page, under <html>) can read it too. */
 @keyframes panel-jump-out {
   to {
-    transform: translateX(200%);
+    transform: translateX(calc(100% * var(--visible-panels)));
   }
 }
 
 @keyframes panel-jump-in {
   from {
-    translate: var(--jump-from, -200%);
+    translate: var(--jump-from);
   }
 }
