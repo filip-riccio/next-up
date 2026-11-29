@@ -38,3 +38,21 @@
   font-weight: bold;
   background-color: var(--color-bg-light);
 }
+
+/* Phones only (hidden from md up with Tailwind). Sits in the top bar. */
+.menuButton {
+  grid-row: 1;
+  grid-column: 1;
+  padding: 0.5rem 1rem 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Phones only: dims the page behind the open menu. Tapping it closes. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: rgb(0 0 0 / 40%);
+}
