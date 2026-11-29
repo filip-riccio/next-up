@@ -31,10 +31,12 @@ export function getCrumbs(pathname) {
     const typeName = typeNames[segments[index - 1]];
     let label;
 
-    if (segment === "edit" && noDetailsPage.includes(segments[index - 2])) {
-      label = `Edit ${typeNames[segments[index - 2]].toLowerCase()}`;
+    // Edit and create pages are always the last crumb, and the panel title
+    // already says what's being edited or made, so the crumb keeps it short.
+    if (segment === "edit") {
+      label = "Edit";
     } else if (segment === "new") {
-      label = typeName ? `New ${typeName.toLowerCase()}` : "New";
+      label = "Create";
     } else if (typeName) {
       label = `${typeName} ${segment}`;
     } else {
