@@ -4,6 +4,7 @@ const typeNames = {
   tasks: "Task",
   milestones: "Milestone",
   "checklist-items": "Checklist item",
+  team: "Member",
 };
 
 // Types that only have an edit panel, so their ID on its own isn't a page.
