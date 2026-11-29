@@ -3,19 +3,22 @@
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
 import PanelMessage from "@/components/ui/PanelMessage";
+import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import ChecklistItemList from "@/components/checklistItems/ChecklistItemList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
+import { usePending, applyPendingTo } from "@/lib/pending";
 import { tasks, describeError } from "@/lib/api";
 import TaskDetails from "./TaskDetails";
 
 // The task panel: its details, then tabs for its checklist and comments.
 // One request gets the task with both.
 export default function TaskDetailsPanel({ projectId, taskId }) {
-  const { data: task, error, loading } = useApiData(taskId, () =>
+  const { data, error, loading } = useApiData(taskId, () =>
     tasks.get(taskId, { include: ["checklist_items", "comments"] }),
   );
+  const pending = usePending("tasks");
   // Stays chosen while a checklist item is open (the layout keeps this
   // panel mounted).
   const [tab, setTab] = useState("checklist");
@@ -30,7 +33,7 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
 
   // Also not found if the task belongs to a different project, so
   // /projects/A/tasks/<a task from B> doesn't show B's task under A.
-  if (error || task.project.id !== projectId) {
+  if (error || data.project.id !== projectId) {
     const notFound = !error || error.status === 404;
     return (
       <Panel title="Task Details">
@@ -40,6 +43,9 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
       </Panel>
     );
   }
+
+  // An edit still waiting on the queue worker shows on the card straight away.
+  const task = applyPendingTo(data, pending);
 
   const tabs = [
     { id: "checklist", label: "Checklist", count: task.checklist_items.length },
@@ -69,6 +75,11 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   return (
     <Panel
       title="Task Details"
+      actions={
+        <Button href={`/projects/${projectId}/tasks/${taskId}/edit`}>
+          Edit
+        </Button>
+      }
       // In the header so the tabs stay put while the list scrolls.
       header={
         <>

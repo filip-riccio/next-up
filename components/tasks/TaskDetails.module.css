@@ -7,7 +7,21 @@
   border-radius: var(--radius);
 }
 
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spinnerSlot {
+  display: flex;
+  flex-shrink: 0;
+  width: 1.4rem;
+}
+
 .name {
+  flex: 1;
+  min-width: 0;
   font-size: 1.4rem;
   font-weight: 600;
 }
