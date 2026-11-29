@@ -8,7 +8,7 @@ const typeNames = {
 };
 
 // Types that only have an edit panel, so their ID on its own isn't a page.
-const noDetailsPage = ["checklist-items"];
+const noDetailsPage = ["checklist-items", "milestones"];
 
 function capitalise(text) {
   return text[0].toUpperCase() + text.slice(1);
@@ -27,7 +27,8 @@ export function getCrumbs(pathname) {
 
     // Skip the ID crumb for types with no details page, e.g. the 9 in
     // .../checklist-items/9/edit, so it doesn't link to a 404.
-    if (noDetailsPage.includes(segments[index - 1])) return;
+    // ("new" sits in the same spot but is a real page, so it stays.)
+    if (noDetailsPage.includes(segments[index - 1]) && segment !== "new") return;
 
     const typeName = typeNames[segments[index - 1]];
     let label;
