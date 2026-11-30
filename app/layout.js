@@ -30,8 +30,9 @@ export default function RootLayout({ children }) {
         <title>Next Up</title>
       </head>
       {/* Phones: a narrow column for the menu button, then everything else.
-          Desktop: sidebar, then two panel columns. */}
-      <body className="grid-cols-[auto_1fr] md:grid-cols-[1fr_4fr_4fr]">
+          Desktop: sidebar (never narrower than 10rem, so the logo and
+          the user's name fit), then two panel columns. */}
+      <body className="grid-cols-[auto_1fr] md:grid-cols-[minmax(10rem,1fr)_4fr_4fr]">
         {children}
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./SideBar.module.css";
@@ -70,7 +71,11 @@ export default function SideBar() {
           "md:static md:w-auto md:translate-x-0 md:visible",
         ].join(" ")}
       >
-        <div className={styles.logo}>Next Up</div>
+        <div className={styles.logo}>
+          {/* Decorative: the name is right beside it. */}
+          <Image src="/logo.svg" alt="" width={24} height={24} />
+          Next Up
+        </div>
         <nav className={styles.navigation}>
           {links.map((item) => (
             <Link
