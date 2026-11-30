@@ -38,6 +38,8 @@ export default function MemberTasksPanel({ userId }) {
     >
       <TaskList
         tasks={theirTasks}
+        basePath={`/team/${userId}/tasks`}
+        showProject
         showAssignee={false}
         empty="No tasks assigned."
       />

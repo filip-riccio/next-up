@@ -85,6 +85,9 @@ export default function Dashboard() {
             <h2 className={styles.sectionTitle}>My tasks</h2>
             <TaskList
               tasks={myTasks}
+              // Opens under All Tasks: the dashboard isn't a panel page.
+              basePath="/tasks"
+              showProject
               showAssignee={false}
               empty="Nothing open. Nice."
             />

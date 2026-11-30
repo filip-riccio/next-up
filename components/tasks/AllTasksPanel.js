@@ -81,6 +81,8 @@ export default function AllTasksPanel() {
     >
       <TaskList
         tasks={shown}
+        basePath="/tasks"
+        showProject
         empty={searching ? "No tasks match." : undefined}
       />
 

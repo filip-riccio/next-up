@@ -103,7 +103,7 @@ export default function ProjectDetailsPanel({ projectId }) {
     content = (
       <TaskList
         tasks={taskControls.shown}
-        projectId={projectId}
+        basePath={`/projects/${projectId}/tasks`}
         empty={taskControls.searching ? "No tasks match." : undefined}
       />
     );
