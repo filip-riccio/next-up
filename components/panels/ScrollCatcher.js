@@ -8,30 +8,39 @@ import { useRef, useState } from "react";
 //
 // The layer has its own invisible scroll. A swipe scrolls that instead of
 // the list, so nothing fights your finger. The first scroll calls
-// `onCatch`. The layer stays until that scroll (and any flick momentum)
-// has stopped, then goes, and the list scrolls as normal.
+// `onCatch`. The layer stays while that finger is still down, and goes the
+// moment it lifts (any flick momentum is dropped), so the list is free to
+// scroll straight away. A flick that has already lifted, or a mouse
+// wheel, just collapses the card and the layer goes at once.
 //
 // A tap can't pass through a layer that catches swipes, so a tap on it is
 // handed to whatever is underneath (a task row, a checkbox...).
 //
 //   <ScrollCatcher active={isPhone && !collapsed} onCatch={collapse} />
-const IDLE_MS = 150; // no scroll events for this long = the scroll has stopped
-
 export default function ScrollCatcher({ active, onCatch }) {
-  // True from the catch until the scroll stops, so the layer outlives
+  // True from the catch until the finger lifts, so the layer outlives
   // `active` going false (the card collapsing) mid-swipe.
   const [lingering, setLingering] = useState(false);
-  const idleTimer = useRef(null);
+  const fingerDown = useRef(false);
 
   if (!active && !lingering) return null;
 
   function handleScroll() {
-    if (!lingering) {
-      setLingering(true);
+    if (active && !lingering) {
       onCatch();
+      // Only stay if a finger is still on it. A flick that's already
+      // lifted gets the list back at once.
+      if (fingerDown.current) setLingering(true);
     }
-    clearTimeout(idleTimer.current);
-    idleTimer.current = setTimeout(() => setLingering(false), IDLE_MS);
+  }
+
+  function handleTouchStart() {
+    fingerDown.current = true;
+  }
+
+  function handleTouchEnd() {
+    fingerDown.current = false;
+    setLingering(false);
   }
 
   function handleClick(event) {
@@ -47,6 +56,9 @@ export default function ScrollCatcher({ active, onCatch }) {
     <div
       className="scroll-catcher"
       onScroll={handleScroll}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
       onClick={handleClick}
       aria-hidden="true"
     >
