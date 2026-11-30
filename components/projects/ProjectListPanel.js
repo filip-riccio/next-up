@@ -8,17 +8,19 @@ import { usePending, applyPending } from "@/lib/pending";
 import { projects } from "@/lib/api";
 import ListToolbar from "@/components/ui/ListToolbar";
 import useListControls from "@/lib/useListControls";
-import { byText, reversed } from "@/lib/compare";
 import ProjectList from "./ProjectList";
 
-// New projects (still pending) have no created date yet. byText puts
-// them last, so newest-first (reversed) puts them at the top. The dates
-// are ISO strings, so A to Z is also oldest to newest.
-const createdAt = (project) => project.created?.string;
+// The dates are ISO strings ("2026-11-23T01:00:00+00:00"), so A to Z is
+// also oldest to newest. New projects (still pending) have no date yet;
+// "9999" counts them as the newest.
 const sorts = [
-  { id: "newest", label: "Newest", compare: reversed(byText(createdAt)) },
-  { id: "oldest", label: "Oldest", compare: byText(createdAt) },
-  { id: "name", label: "Name", compare: byText((project) => project.name) },
+  {
+    id: "created",
+    label: "Created",
+    value: (project) => project.created?.string ?? "9999",
+    descending: true,
+  },
+  { id: "name", label: "Name", value: (project) => project.name },
 ];
 
 // The first panel on /projects. Loads in the browser because the API token
@@ -37,18 +39,7 @@ export default function ProjectListPanel() {
     searchText: (project) => `${project.name} ${project.description}`,
   });
 
-  let content = loadingStatus({ loading, error, what: "projects" });
-  if (!content) {
-    content = (
-      <>
-        <ListToolbar {...toolbar} searchLabel="Search projects" />
-        <ProjectList
-          projects={shown}
-          empty={searching ? "No projects match." : undefined}
-        />
-      </>
-    );
-  }
+  const status = loadingStatus({ loading, error, what: "projects" });
 
   return (
     <Panel
@@ -58,8 +49,17 @@ export default function ProjectListPanel() {
           New
         </Button>
       }
+      // Outside the scrolling area, so it stays put while the list scrolls.
+      header={
+        !status && <ListToolbar {...toolbar} searchLabel="Search projects" />
+      }
     >
-      {content}
+      {status ?? (
+        <ProjectList
+          projects={shown}
+          empty={searching ? "No projects match." : undefined}
+        />
+      )}
     </Panel>
   );
 }

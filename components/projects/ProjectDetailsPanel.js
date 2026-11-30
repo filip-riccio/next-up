@@ -7,7 +7,10 @@ import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import DetailsCard from "@/components/ui/DetailsCard";
 import ProjectStats from "./ProjectStats";
-import SortableTaskList from "@/components/tasks/SortableTaskList";
+import TaskList from "@/components/tasks/TaskList";
+import taskListOptions from "@/components/tasks/taskListOptions";
+import ListToolbar from "@/components/ui/ListToolbar";
+import useListControls from "@/lib/useListControls";
 import MilestoneList from "@/components/milestones/MilestoneList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
@@ -30,18 +33,25 @@ export default function ProjectDetailsPanel({ projectId }) {
   // one of its tasks, so the chosen tab is still open when you come back.
   const [tab, setTab] = useState(null);
 
+  // Saves still waiting on the queue worker show straight away, and count
+  // in the tabs. New ones only count here if they're for this project.
+  // The tasks are worked out before the loading check below (an empty list
+  // until they load) because useListControls is a hook, and hooks can't
+  // come after an early return.
+  const projectTasks = data
+    ? applyPending(
+        data.tasks,
+        pendingTasks,
+        (task) => task.project_id === projectId,
+      )
+    : [];
+  const taskControls = useListControls(projectTasks, taskListOptions);
+
   const status = loadingStatus({ loading, error, what: "project" });
   if (status) return <Panel title="Project Details">{status}</Panel>;
 
   // An edit still waiting on the queue worker shows on the card straight away.
   const project = applyPendingTo(data, pending);
-  // Saves still waiting on the queue worker show straight away, and count
-  // in the tabs. New ones only count here if they're for this project.
-  const projectTasks = applyPending(
-    project.tasks,
-    pendingTasks,
-    (task) => task.project_id === projectId,
-  );
   const projectMilestones = applyPending(
     project.milestones,
     pendingMilestones,
@@ -81,7 +91,13 @@ export default function ProjectDetailsPanel({ projectId }) {
 
   let content;
   if (tab === "tasks") {
-    content = <SortableTaskList tasks={projectTasks} projectId={projectId} />;
+    content = (
+      <TaskList
+        tasks={taskControls.shown}
+        projectId={projectId}
+        empty={taskControls.searching ? "No tasks match." : undefined}
+      />
+    );
   } else if (tab === "milestones") {
     content = (
       <MilestoneList milestones={projectMilestones} projectId={projectId} />
@@ -99,8 +115,8 @@ export default function ProjectDetailsPanel({ projectId }) {
     <Panel
       title="Project Details"
       actions={<Button href={`/projects/${projectId}/edit`}>Edit</Button>}
-      // In the header (outside the scrolling area) so the tabs stay put
-      // while a long list scrolls under them.
+      // In the header (outside the scrolling area) so the tabs and the sort
+      // and search bar stay put while a long list scrolls under them.
       header={
         <>
           <DetailsCard
@@ -117,6 +133,9 @@ export default function ProjectDetailsPanel({ projectId }) {
             }
           />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
+          {tab === "tasks" && (
+            <ListToolbar {...taskControls.toolbar} searchLabel="Search tasks" />
+          )}
         </>
       }
     >

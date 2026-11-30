@@ -4,10 +4,13 @@ import styles from "./ListToolbar.module.css";
 
 // The bar above a list: sort buttons on the left, a search box on the
 // right. Doesn't sort or search itself; useListControls does that and
-// passes these props in.
+// passes these props in. The active sort shows an arrow for its
+// direction (up for A to Z / soonest first, down for the reverse), and
+// tapping it again flips it.
 export default function ListToolbar({
   sorts,
   sort,
+  descending,
   onSortChange,
   search,
   onSearchChange,
@@ -17,17 +20,44 @@ export default function ListToolbar({
     <div className={styles.toolbar}>
       <div className={styles.sorts} role="group" aria-label="Sort by">
         <span className={styles.sortLabel}>Sort:</span>
-        {sorts.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className={styles.sort}
-            aria-pressed={option.id === sort}
-            onClick={() => onSortChange(option.id)}
-          >
-            {option.label}
-          </button>
-        ))}
+        {sorts.map((option) => {
+          const active = option.id === sort;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              className={styles.sort}
+              aria-pressed={active}
+              // The arrow is hidden from screen readers, so say it here.
+              aria-label={
+                active
+                  ? `${option.label}, ${descending ? "descending" : "ascending"}`
+                  : option.label
+              }
+              onClick={() => onSortChange(option.id)}
+            >
+              {option.label}
+              {active && (
+                <svg
+                  className={styles.arrow}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {descending ? (
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  ) : (
+                    <path d="M12 19V5M6 11l6-6 6 6" />
+                  )}
+                </svg>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       <input

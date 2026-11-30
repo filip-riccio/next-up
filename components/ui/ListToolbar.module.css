@@ -1,12 +1,15 @@
 /* Sorts and search on one line when they fit; on a narrow panel the
-   search box wraps onto its own line, full width. */
+   search box wraps onto its own line, full width. Panels put it in their
+   header, outside the scrolling area, so it stays put with the title and
+   tabs while the rows scroll under it. */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.75rem;
-  /* Same inset as the lists, so the edges line up. */
-  margin: 0.5rem 0.5rem 0;
+  /* Same inset as the lists, so the edges line up, and a strip of
+     background under it before the rows. */
+  padding: 0.5rem 0.5rem 0.4rem;
 }
 
 .sorts {
@@ -23,12 +26,22 @@
 }
 
 .sort {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
   padding: 0.2rem 0.6rem;
   font-size: var(--text-sm);
   background-color: var(--color-bg-light);
   border: 1px solid var(--color-border);
   border-radius: 999px;
   cursor: pointer;
+}
+
+/* Its direction, beside the active sort's label. */
+.arrow {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: -0.2rem;
 }
 
 /* The chosen sort: blue, like the other main actions. */

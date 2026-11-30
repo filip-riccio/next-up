@@ -8,7 +8,10 @@ import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
 import { tasks, describeError } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
-import SortableTaskList from "./SortableTaskList";
+import TaskList from "./TaskList";
+import taskListOptions from "./taskListOptions";
+import ListToolbar from "@/components/ui/ListToolbar";
+import useListControls from "@/lib/useListControls";
 import styles from "./AllTasksPanel.module.css";
 
 // Every task across all projects. The API sends 50 at a time, so later
@@ -33,6 +36,19 @@ export default function AllTasksPanel() {
     </Button>
   );
 
+  // Worked out before the loading check (an empty list until page 1
+  // loads) because useListControls is a hook, and hooks can't come after
+  // an early return.
+  const pages = firstPage ? [firstPage, ...laterPages] : [];
+  const allTasks = applyPending(
+    withoutOrphans(pages.flatMap((page) => page.data)),
+    pending,
+  );
+  const { shown, searching, toolbar } = useListControls(
+    allTasks,
+    taskListOptions,
+  );
+
   const status = loadingStatus({ loading, error, what: "tasks" });
   if (status) {
     return (
@@ -42,11 +58,6 @@ export default function AllTasksPanel() {
     );
   }
 
-  const pages = [firstPage, ...laterPages];
-  const allTasks = applyPending(
-    withoutOrphans(pages.flatMap((page) => page.data)),
-    pending,
-  );
   const lastMeta = pages.at(-1).meta;
 
   async function loadMore() {
@@ -62,8 +73,16 @@ export default function AllTasksPanel() {
   }
 
   return (
-    <Panel title="All Tasks" actions={newButton}>
-      <SortableTaskList tasks={allTasks} />
+    <Panel
+      title="All Tasks"
+      actions={newButton}
+      // Outside the scrolling area, so it stays put while the list scrolls.
+      header={<ListToolbar {...toolbar} searchLabel="Search tasks" />}
+    >
+      <TaskList
+        tasks={shown}
+        empty={searching ? "No tasks match." : undefined}
+      />
 
       {moreError && (
         <PanelMessage error>{describeError(moreError)}</PanelMessage>
