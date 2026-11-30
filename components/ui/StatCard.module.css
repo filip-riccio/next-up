@@ -25,3 +25,29 @@
 .alert .label {
   color: var(--color-error);
 }
+
+.note {
+  margin-top: 0.1rem;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Smaller all round, so three fit side by side on a phone. */
+.compact {
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+}
+
+.compact .label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.compact .value {
+  margin-top: 0.1rem;
+  font-size: 1.3rem;
+}

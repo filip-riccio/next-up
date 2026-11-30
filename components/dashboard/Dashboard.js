@@ -8,15 +8,10 @@ import useSession from "@/lib/useSession";
 import { usePending, applyPending } from "@/lib/pending";
 import { tasks, milestones } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
-import StatCard from "./StatCard";
+import StatCard from "@/components/ui/StatCard";
+import { todayString, isOverdue } from "@/lib/dates";
 import MilestoneProgress from "./MilestoneProgress";
 import styles from "./Dashboard.module.css";
-
-// Today as "2026-11-30", the same format as the API's due dates, so the two
-// can be compared as plain strings. (en-CA happens to write dates this way.)
-function todayString() {
-  return new Date().toLocaleDateString("en-CA");
-}
 
 // Groups milestones by project: [{ id, name, done, total }], by name.
 function progressByProject(allMilestones) {
@@ -59,10 +54,7 @@ export default function Dashboard() {
     const allTasks = applyPending(data.tasks, pending);
     const count = (status) =>
       allTasks.filter((task) => task.status === status).length;
-    const overdue = allTasks.filter(
-      (task) =>
-        task.status !== "done" && task.due_date && task.due_date < today,
-    ).length;
+    const overdue = allTasks.filter((task) => isOverdue(task, today)).length;
 
     // Mine and not done, soonest due first (no due date goes last).
     const myTasks = allTasks

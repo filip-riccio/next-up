@@ -1,0 +1,8 @@
+/* Three even columns on every screen size. Same inset as the details
+   card above, so the edges line up. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.25rem 0.5rem 0.5rem;
+}

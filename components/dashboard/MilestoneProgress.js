@@ -1,3 +1,4 @@
+import ProgressBar from "@/components/ui/ProgressBar";
 import styles from "./MilestoneProgress.module.css";
 
 // One project's milestones as a bar: "2 of 5 done".
@@ -12,17 +13,7 @@ export default function MilestoneProgress({ projectName, done, total }) {
           {done} of {total} done
         </span>
       </div>
-      <div
-        className={styles.track}
-        role="progressbar"
-        aria-valuenow={percent}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={`${projectName} milestones`}
-      >
-        {/* The width is the only thing that changes per project. */}
-        <div className={styles.fill} style={{ width: `${percent}%` }} />
-      </div>
+      <ProgressBar percent={percent} label={`${projectName} milestones`} />
     </div>
   );
 }

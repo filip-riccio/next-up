@@ -6,6 +6,7 @@ import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import DetailsCard from "@/components/ui/DetailsCard";
+import ProjectStats from "./ProjectStats";
 import TaskList from "@/components/tasks/TaskList";
 import MilestoneList from "@/components/milestones/MilestoneList";
 import CommentList from "@/components/comments/CommentList";
@@ -13,7 +14,7 @@ import useApiData from "@/lib/useApiData";
 import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
 import { projects } from "@/lib/api";
 
-// The project panel: its details, then tabs for its tasks, milestones and
+// The project panel: its details, a few numbers about it, then tabs for its tasks, milestones and
 // comments. One request gets all of it
 // (?include=tasks,milestones,comments).
 export default function ProjectDetailsPanel({ projectId }) {
@@ -106,6 +107,7 @@ export default function ProjectDetailsPanel({ projectId }) {
             description={project.description}
             pending={project.pending}
           />
+          <ProjectStats tasks={projectTasks} milestones={projectMilestones} />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
         </>
       }
