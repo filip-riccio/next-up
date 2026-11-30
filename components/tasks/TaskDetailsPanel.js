@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import useFirstScrollCollapses from "@/components/panels/useFirstScrollCollapses";
+import useCollapseOnScroll from "@/components/panels/useCollapseOnScroll";
 import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
@@ -26,10 +26,9 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   // chosen tab (and the card's size) are the same when you come back.
   const [tab, setTab] = useState("checklist");
   // The card shrinks to its title on the first scroll down, to give the
-  // list more room (the list itself only moves if the scroll keeps going).
-  // Only its chevron opens it again.
+  // list more room. Only its chevron opens it again.
   const [collapsed, setCollapsed] = useState(false);
-  const bodyRef = useFirstScrollCollapses(collapsed, () => setCollapsed(true));
+  const bodyRef = useCollapseOnScroll(collapsed, () => setCollapsed(true));
 
   // Also not found if the task belongs to a different project, so
   // /projects/A/tasks/<a task from B> doesn't show B's task under A.

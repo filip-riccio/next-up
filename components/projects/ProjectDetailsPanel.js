@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import useFirstScrollCollapses from "@/components/panels/useFirstScrollCollapses";
+import useCollapseOnScroll from "@/components/panels/useCollapseOnScroll";
 import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import DetailsCard from "@/components/ui/DetailsCard";
+import Collapse from "@/components/ui/Collapse";
 import ProjectStats from "./ProjectStats";
 import TaskList from "@/components/tasks/TaskList";
 import taskListOptions from "@/components/tasks/taskListOptions";
@@ -33,10 +34,9 @@ export default function ProjectDetailsPanel({ projectId }) {
   // chosen tab (and the card's size) are the same when you come back.
   const [tab, setTab] = useState("tasks");
   // The card shrinks to its title on the first scroll down, to give the
-  // list more room (the list itself only moves if the scroll keeps going).
-  // Only its chevron opens it again.
+  // list more room. Only its chevron opens it again.
   const [collapsed, setCollapsed] = useState(false);
-  const bodyRef = useFirstScrollCollapses(collapsed, () => setCollapsed(true));
+  const bodyRef = useCollapseOnScroll(collapsed, () => setCollapsed(true));
 
   // Saves still waiting on the queue worker show straight away, and count
   // in the tabs. New ones only count here if they're for this project.
@@ -139,13 +139,15 @@ export default function ProjectDetailsPanel({ projectId }) {
             }
           />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
+          {/* Only once the card has collapsed: it slides down as the card
+              shrinks. */}
           {tab === "tasks" && (
-            <ListToolbar
-              {...taskControls.toolbar}
-              searchLabel="Search tasks"
-              // Sorting means you're after the list, so make room for it.
-              onUse={() => setCollapsed(true)}
-            />
+            <Collapse open={collapsed}>
+              <ListToolbar
+                {...taskControls.toolbar}
+                searchLabel="Search tasks"
+              />
+            </Collapse>
           )}
         </>
       }

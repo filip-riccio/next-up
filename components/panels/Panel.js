@@ -7,7 +7,7 @@ import "./panels.css";
 
 // `actions`: buttons on the right of the title row, e.g. New or Edit.
 // `header`: anything that stays put above the scrolling area (tabs, etc).
-// `bodyRef`: a ref for the scrolling area, e.g. from useFirstScrollCollapses.
+// `bodyRef`: a ref for the scrolling area, e.g. from useCollapseOnScroll.
 export default function Panel({
   title,
   actions,

@@ -6,10 +6,7 @@ import styles from "./ListToolbar.module.css";
 // right. Doesn't sort or search itself; useListControls does that and
 // passes these props in. The active sort shows an arrow for its
 // direction (up for A to Z / soonest first, down for the reverse), and
-// tapping it again flips it. `onUse` (optional) is called when a sort is
-// tapped, e.g. to collapse the details card. Not on search focus: the
-// phone's keyboard scroll and the card collapsing at the same time sent
-// the search box flying off the top of the screen.
+// tapping it again flips it.
 export default function ListToolbar({
   sorts,
   sort,
@@ -18,7 +15,6 @@ export default function ListToolbar({
   search,
   onSearchChange,
   searchLabel = "Search",
-  onUse,
 }) {
   return (
     <div className={styles.toolbar}>
@@ -37,10 +33,7 @@ export default function ListToolbar({
                   ? `${option.label}, ${descending ? "descending" : "ascending"}`
                   : option.label
               }
-              onClick={() => {
-                onSortChange(option.id);
-                onUse?.();
-              }}
+              onClick={() => onSortChange(option.id)}
             >
               {option.label}
               {active && (
