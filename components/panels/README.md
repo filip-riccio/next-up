@@ -14,6 +14,7 @@ phones (below Tailwind's `md`, 768px). Each nested layout under
 | `PanelBack.js`         | The back arrow before the last panel's title (up one level)                                                             |
 | `ResourceFormPanel.js` | The panel every create/edit form sits in                                                                                |
 | `usePanelNavigate.js`  | Going to a panel from code (after a save), with the right slide                                                         |
+| `ScrollCatcher.js`     | Phones: an invisible layer over a details list that turns the first scroll into collapsing the card. Taps pass through  |
 | `panelMoves.js`        | Compares two URLs: `deeper`, `back`, `jump` or `swap`                                                                   |
 | `panels.css`           | Layout (part 1) and all the motion (part 2)                                                                             |
 

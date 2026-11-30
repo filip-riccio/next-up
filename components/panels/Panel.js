@@ -7,12 +7,12 @@ import "./panels.css";
 
 // `actions`: buttons on the right of the title row, e.g. New or Edit.
 // `header`: anything that stays put above the scrolling area (tabs, etc).
-// `bodyRef`: a ref for the scrolling area, e.g. from useCollapseOnScroll.
+// `overlay`: something laid over the scrolling area, e.g. a ScrollCatcher.
 export default function Panel({
   title,
   actions,
   header,
-  bodyRef,
+  overlay,
   className,
   children,
 }) {
@@ -34,8 +34,9 @@ export default function Panel({
           {actions && <div className="panel-actions">{actions}</div>}
         </div>
         {header}
-        <div className="panel-body" ref={bodyRef}>
-          {children}
+        <div className="panel-body-area">
+          <div className="panel-body">{children}</div>
+          {overlay}
         </div>
       </section>
     </ViewTransition>

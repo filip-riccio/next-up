@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import useCollapseOnScroll from "@/components/panels/useCollapseOnScroll";
+import ScrollCatcher from "@/components/panels/ScrollCatcher";
+import useIsPhone from "@/lib/useIsPhone";
 import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
@@ -25,10 +26,13 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   // The layout keeps this panel mounted while you're deeper in, so the
   // chosen tab (and the card's size) are the same when you come back.
   const [tab, setTab] = useState("checklist");
-  // The card shrinks to its title on the first scroll down, to give the
-  // list more room. Only its chevron opens it again.
-  const [collapsed, setCollapsed] = useState(false);
-  const bodyRef = useCollapseOnScroll(collapsed, () => setCollapsed(true));
+  // On phones the card shrinks to its title on the first scroll, to give
+  // the list more room (a ScrollCatcher takes that scroll, so the list
+  // doesn't move). Only its chevron opens it again. Desktop has the room,
+  // so the card stays open there.
+  const isPhone = useIsPhone();
+  const [collapsedOnPhone, setCollapsed] = useState(false);
+  const collapsed = isPhone && collapsedOnPhone;
 
   // Also not found if the task belongs to a different project, so
   // /projects/A/tasks/<a task from B> doesn't show B's task under A.
@@ -101,7 +105,12 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
         </Button>
       }
       // In the header so the tabs stay put while the list scrolls.
-      bodyRef={bodyRef}
+      overlay={
+        <ScrollCatcher
+          active={isPhone && !collapsed}
+          onCatch={() => setCollapsed(true)}
+        />
+      }
       header={
         <>
           <TaskDetails

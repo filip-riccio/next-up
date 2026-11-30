@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
-import useCollapseOnScroll from "@/components/panels/useCollapseOnScroll";
+import ScrollCatcher from "@/components/panels/ScrollCatcher";
+import useIsPhone from "@/lib/useIsPhone";
 import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
@@ -33,10 +34,13 @@ export default function ProjectDetailsPanel({ projectId }) {
   // The layout keeps this panel mounted while you're deeper in, so the
   // chosen tab (and the card's size) are the same when you come back.
   const [tab, setTab] = useState("tasks");
-  // The card shrinks to its title on the first scroll down, to give the
-  // list more room. Only its chevron opens it again.
-  const [collapsed, setCollapsed] = useState(false);
-  const bodyRef = useCollapseOnScroll(collapsed, () => setCollapsed(true));
+  // On phones the card shrinks to its title on the first scroll, to give
+  // the list more room (a ScrollCatcher takes that scroll, so the list
+  // doesn't move). Only its chevron opens it again. Desktop has the room,
+  // so the card stays open there.
+  const isPhone = useIsPhone();
+  const [collapsedOnPhone, setCollapsed] = useState(false);
+  const collapsed = isPhone && collapsedOnPhone;
 
   // Saves still waiting on the queue worker show straight away, and count
   // in the tabs. New ones only count here if they're for this project.
@@ -122,7 +126,12 @@ export default function ProjectDetailsPanel({ projectId }) {
       actions={<Button href={`/projects/${projectId}/edit`}>Edit</Button>}
       // In the header (outside the scrolling area) so the tabs and the sort
       // and search bar stay put while a long list scrolls under them.
-      bodyRef={bodyRef}
+      overlay={
+        <ScrollCatcher
+          active={isPhone && !collapsed}
+          onCatch={() => setCollapsed(true)}
+        />
+      }
       header={
         <>
           <DetailsCard
@@ -139,10 +148,10 @@ export default function ProjectDetailsPanel({ projectId }) {
             }
           />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
-          {/* Only once the card has collapsed: it slides down as the card
-              shrinks. */}
+          {/* On phones only once the card has collapsed: it slides down
+              as the card shrinks. Always there on desktop. */}
           {tab === "tasks" && (
-            <Collapse open={collapsed}>
+            <Collapse open={collapsed || !isPhone}>
               <ListToolbar
                 {...taskControls.toolbar}
                 searchLabel="Search tasks"

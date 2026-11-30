@@ -58,6 +58,29 @@
   display: none;
 }
 
+/* Holds the scrolling area, and anything laid over it (ScrollCatcher). */
+.panel-body-area {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The ScrollCatcher: covers the scrolling area exactly, invisible, with
+   its own scroll (room three times its height) that never shows. */
+.scroll-catcher {
+  position: absolute;
+  inset: 0;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.scroll-catcher-room {
+  height: 300%;
+}
+
 .panel-body {
   flex: 1;
   min-height: 0;
