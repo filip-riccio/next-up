@@ -21,7 +21,7 @@ export default function TaskEditPanel({ projectId, taskId }) {
     data: task,
     error,
     loading,
-  } = useApiData(taskId, () => tasks.get(taskId));
+  } = useApiData(`task-${taskId}`, () => tasks.get(taskId));
 
   async function handleSave(body, { assignee }) {
     await tasks.update(taskId, body);

@@ -18,8 +18,9 @@ export default function TaskCreatePanel({ projectId }) {
   const backHref = projectId ? `/projects/${projectId}` : "/tasks";
   // Inside a project, only for its name, so the pending task can show it on
   // lists that mix projects (like /tasks) before the real task comes back.
-  const { data: project } = useApiData(projectId ?? null, () =>
-    projects.get(projectId),
+  const { data: project } = useApiData(
+    projectId ? `project-${projectId}` : null,
+    () => projects.get(projectId),
   );
 
   async function handleSave(body, chosen) {

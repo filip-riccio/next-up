@@ -19,7 +19,7 @@ export default function MilestoneEditPanel({ projectId, milestoneId }) {
     data: milestone,
     error,
     loading,
-  } = useApiData(milestoneId, () => milestones.get(milestoneId));
+  } = useApiData(`milestone-${milestoneId}`, () => milestones.get(milestoneId));
 
   async function handleSave(body) {
     await milestones.update(milestoneId, body);

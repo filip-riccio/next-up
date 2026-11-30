@@ -12,7 +12,7 @@ import { usePending, applyPending } from "@/lib/pending";
 // There's no single-user route in the API, so it finds them in the list
 // (see loadTeam).
 export default function MemberTasksPanel({ userId }) {
-  const { data, error, loading } = useApiData(userId, loadTeam);
+  const { data, error, loading } = useApiData("team", loadTeam);
   const pending = usePending("tasks");
 
   const member = data?.members.find((user) => user.id === userId);

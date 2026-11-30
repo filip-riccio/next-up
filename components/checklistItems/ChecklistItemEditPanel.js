@@ -20,7 +20,9 @@ export default function ChecklistItemEditPanel({ taskId, checklistItemId }) {
     data: checklistItem,
     error,
     loading,
-  } = useApiData(checklistItemId, () => checklistItems.get(checklistItemId));
+  } = useApiData(`checklist-item-${checklistItemId}`, () =>
+    checklistItems.get(checklistItemId),
+  );
 
   async function handleSave(body) {
     await checklistItems.update(checklistItemId, body);

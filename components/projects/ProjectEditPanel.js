@@ -19,7 +19,7 @@ export default function ProjectEditPanel({ projectId }) {
     data: project,
     error,
     loading,
-  } = useApiData(projectId, () => projects.get(projectId));
+  } = useApiData(`project-${projectId}`, () => projects.get(projectId));
 
   async function handleSave(values) {
     await projects.update(projectId, values);

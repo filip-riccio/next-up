@@ -21,7 +21,7 @@ import TaskDetails from "./TaskDetails";
 // `projectId` is only given under a project.
 export default function TaskDetailsPanel({ projectId, taskId }) {
   const taskHref = useTaskHref(taskId);
-  const { data, error, loading } = useApiData(taskId, () =>
+  const { data, error, loading } = useApiData(`task-full-${taskId}`, () =>
     tasks.get(taskId, { include: ["checklist_items", "comments"] }),
   );
   const pending = usePending("tasks");

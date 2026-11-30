@@ -25,7 +25,7 @@ export default function CommentEditPanel({ projectId, taskId, commentId }) {
     data: comment,
     error,
     loading,
-  } = useApiData(commentId, () => comments.get(commentId));
+  } = useApiData(`comment-${commentId}`, () => comments.get(commentId));
 
   async function handleSave({ content }) {
     // The API wants what it's on and who wrote it sent with every update.

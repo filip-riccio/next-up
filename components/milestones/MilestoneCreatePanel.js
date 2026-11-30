@@ -14,7 +14,7 @@ export default function MilestoneCreatePanel({ projectId }) {
   const projectHref = `/projects/${projectId}`;
   // Only for the project's name, so the dashboard's milestone progress can
   // count the pending milestone under the right project.
-  const { data: project } = useApiData(projectId, () =>
+  const { data: project } = useApiData(`project-${projectId}`, () =>
     projects.get(projectId),
   );
 

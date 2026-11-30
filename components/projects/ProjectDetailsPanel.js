@@ -24,7 +24,7 @@ import { projects } from "@/lib/api";
 // comments. One request gets all of it
 // (?include=tasks,milestones,comments).
 export default function ProjectDetailsPanel({ projectId }) {
-  const { data, error, loading } = useApiData(projectId, () =>
+  const { data, error, loading } = useApiData(`project-full-${projectId}`, () =>
     projects.get(projectId, { include: ["tasks", "milestones", "comments"] }),
   );
   const pending = usePending("projects");
