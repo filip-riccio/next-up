@@ -1,31 +1,21 @@
 "use client";
 
-import { useRef, ViewTransition } from "react";
+import { ViewTransition } from "react";
 import { PANEL_BACK, PANEL_JUMP } from "./panelMoves";
 import PanelBack from "./PanelBack";
 import "./panels.css";
 
 // `actions`: buttons on the right of the title row, e.g. New or Edit.
 // `header`: anything that stays put above the scrolling area (tabs, etc).
-// `onScrollDown`: called when the scrolling area is scrolled down, e.g. to
-// shrink the details card. Only down: when the area gets taller and the
-// browser pulls the scroll position back, that isn't a scroll down.
+// `bodyRef`: a ref for the scrolling area, e.g. from useFirstScrollCollapses.
 export default function Panel({
   title,
   actions,
   header,
-  onScrollDown,
+  bodyRef,
   className,
   children,
 }) {
-  const lastScrollTop = useRef(0);
-
-  function handleScroll(event) {
-    const top = event.currentTarget.scrollTop;
-    if (top > lastScrollTop.current) onScrollDown?.();
-    lastScrollTop.current = top;
-  }
-
   return (
     // Only animates when the panel is removed by a back or jump navigation.
     // The class names match the ::view-transition-old() rules in the CSS.
@@ -44,7 +34,7 @@ export default function Panel({
           {actions && <div className="panel-actions">{actions}</div>}
         </div>
         {header}
-        <div className="panel-body" onScroll={onScrollDown && handleScroll}>
+        <div className="panel-body" ref={bodyRef}>
           {children}
         </div>
       </section>

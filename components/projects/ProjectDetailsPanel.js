@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Panel from "@/components/panels/Panel";
+import useFirstScrollCollapses from "@/components/panels/useFirstScrollCollapses";
 import { loadingStatus } from "@/components/ui/PanelMessage";
 import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
@@ -31,9 +32,11 @@ export default function ProjectDetailsPanel({ projectId }) {
   // The layout keeps this panel mounted while you're deeper in, so the
   // chosen tab (and the card's size) are the same when you come back.
   const [tab, setTab] = useState("tasks");
-  // The card shrinks to its title once the list is scrolled down, to give
-  // the list more room. Only its chevron opens it again.
+  // The card shrinks to its title on the first scroll down, to give the
+  // list more room (the list itself only moves if the scroll keeps going).
+  // Only its chevron opens it again.
   const [collapsed, setCollapsed] = useState(false);
+  const bodyRef = useFirstScrollCollapses(collapsed, () => setCollapsed(true));
 
   // Saves still waiting on the queue worker show straight away, and count
   // in the tabs. New ones only count here if they're for this project.
@@ -119,7 +122,7 @@ export default function ProjectDetailsPanel({ projectId }) {
       actions={<Button href={`/projects/${projectId}/edit`}>Edit</Button>}
       // In the header (outside the scrolling area) so the tabs and the sort
       // and search bar stay put while a long list scrolls under them.
-      onScrollDown={() => setCollapsed(true)}
+      bodyRef={bodyRef}
       header={
         <>
           <DetailsCard
