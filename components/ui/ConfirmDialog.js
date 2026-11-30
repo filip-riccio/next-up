@@ -12,6 +12,7 @@ export default function ConfirmDialog({
   title,
   message,
   confirmLabel,
+  cancelLabel = "Cancel",
   busyLabel,
   busy,
   error,
@@ -43,7 +44,7 @@ export default function ConfirmDialog({
       {error && <p className={styles.error}>{error}</p>}
       <div className={styles.actions}>
         <Button onClick={onCancel} disabled={busy}>
-          Cancel
+          {cancelLabel}
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={busy}>
           {busy ? busyLabel : confirmLabel}
