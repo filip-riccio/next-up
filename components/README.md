@@ -38,7 +38,7 @@ comments have no details panel: they're edited straight from their row
 | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `ResourceList`      | A list of rows, or its `empty` message ("No tasks yet.")                                                            |
 | `ResourceRow`       | One row: main text, a grey `detail` line, a right-hand `aside`. Shows a spinner and isn't clickable while `pending` |
-| `DetailsCard`       | The card at the top of a details panel. Shrinks to its title while a tab is open                                    |
+| `DetailsCard`       | The card at the top of a details panel. Shrinks to its title once the list scrolls, chevron opens it                |
 | `Collapse`          | Shows or hides its children with a short shrink animation                                                           |
 | `Tabs`              | Evenly split tabs with counts, and a + on the active one                                                            |
 | `ResourceForm`      | A form's shell: error message, Cancel and Save                                                                      |

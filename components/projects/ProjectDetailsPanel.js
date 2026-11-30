@@ -28,10 +28,12 @@ export default function ProjectDetailsPanel({ projectId }) {
   const pendingTasks = usePending("tasks");
   const pendingMilestones = usePending("milestones");
   const pendingComments = usePending("comments");
-  // No tab open at first, so the whole card shows. Opening one shrinks the
-  // card to its title. The layout keeps this panel mounted while you're in
-  // one of its tasks, so the chosen tab is still open when you come back.
-  const [tab, setTab] = useState(null);
+  // The layout keeps this panel mounted while you're deeper in, so the
+  // chosen tab (and the card's size) are the same when you come back.
+  const [tab, setTab] = useState("tasks");
+  // The card shrinks to its title once the list is scrolled down, to give
+  // the list more room. Only its chevron opens it again.
+  const [collapsed, setCollapsed] = useState(false);
 
   // Saves still waiting on the queue worker show straight away, and count
   // in the tabs. New ones only count here if they're for this project.
@@ -102,7 +104,7 @@ export default function ProjectDetailsPanel({ projectId }) {
     content = (
       <MilestoneList milestones={projectMilestones} projectId={projectId} />
     );
-  } else if (tab === "comments") {
+  } else {
     content = (
       <CommentList
         comments={projectComments}
@@ -117,14 +119,15 @@ export default function ProjectDetailsPanel({ projectId }) {
       actions={<Button href={`/projects/${projectId}/edit`}>Edit</Button>}
       // In the header (outside the scrolling area) so the tabs and the sort
       // and search bar stay put while a long list scrolls under them.
+      onScrollDown={() => setCollapsed(true)}
       header={
         <>
           <DetailsCard
             title={project.name}
             description={project.description}
             pending={project.pending}
-            collapsed={tab !== null}
-            onExpand={() => setTab(null)}
+            collapsed={collapsed}
+            onExpand={() => setCollapsed(false)}
             below={
               <ProjectStats
                 tasks={projectTasks}
@@ -139,7 +142,7 @@ export default function ProjectDetailsPanel({ projectId }) {
         </>
       }
     >
-      {content && <div role="tabpanel">{content}</div>}
+      <div role="tabpanel">{content}</div>
     </Panel>
   );
 }

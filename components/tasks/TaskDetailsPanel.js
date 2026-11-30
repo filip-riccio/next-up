@@ -21,10 +21,12 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   const pending = usePending("tasks");
   const pendingItems = usePending("checklist-items");
   const pendingComments = usePending("comments");
-  // No tab open at first, so the whole card shows. Opening one shrinks the
-  // card to its title. Stays open while a checklist item is open (the
-  // layout keeps this panel mounted).
-  const [tab, setTab] = useState(null);
+  // The layout keeps this panel mounted while you're deeper in, so the
+  // chosen tab (and the card's size) are the same when you come back.
+  const [tab, setTab] = useState("checklist");
+  // The card shrinks to its title once the list is scrolled down, to give
+  // the list more room. Only its chevron opens it again.
+  const [collapsed, setCollapsed] = useState(false);
 
   // Also not found if the task belongs to a different project, so
   // /projects/A/tasks/<a task from B> doesn't show B's task under A.
@@ -79,7 +81,7 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
         baseHref={`/projects/${projectId}/tasks/${taskId}`}
       />
     );
-  } else if (tab === "comments") {
+  } else {
     content = (
       <CommentList
         comments={taskComments}
@@ -97,18 +99,19 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
         </Button>
       }
       // In the header so the tabs stay put while the list scrolls.
+      onScrollDown={() => setCollapsed(true)}
       header={
         <>
           <TaskDetails
             task={task}
-            collapsed={tab !== null}
-            onExpand={() => setTab(null)}
+            collapsed={collapsed}
+            onExpand={() => setCollapsed(false)}
           />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
         </>
       }
     >
-      {content && <div role="tabpanel">{content}</div>}
+      <div role="tabpanel">{content}</div>
     </Panel>
   );
 }
