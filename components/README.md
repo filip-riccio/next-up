@@ -64,6 +64,7 @@ comments have no details panel: they're edited straight from their row
 | `useListControls`       | Sorting (either direction, missing values last) and searching a list, for `ListToolbar`                                   |
 | `dates`                 | `todayString()` and `isOverdue(task)`, shared by the dashboard and project cards                                          |
 | `useIsPhone`            | True on phone-sized screens (below md), for behaviour that only phones get                                                |
+| `taskHref`              | `useTaskHref(taskId)`: "this task" from the URL, so task panels work under projects, All Tasks or a team member           |
 | `afterSave`             | After a save is accepted (202): show it pending, wait for the queue worker, reload, clear                                 |
 | `pending`               | The saves still waiting, mixed into lists by `applyPending`                                                               |
 | `session`, `useSession` | The login in sessionStorage, and who's logged in                                                                          |
