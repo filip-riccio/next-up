@@ -38,7 +38,8 @@ comments have no details panel: they're edited straight from their row
 | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `ResourceList`      | A list of rows, or its `empty` message ("No tasks yet.")                                                            |
 | `ResourceRow`       | One row: main text, a grey `detail` line, a right-hand `aside`. Shows a spinner and isn't clickable while `pending` |
-| `DetailsCard`       | The card at the top of a details panel, with a spinner while saving                                                 |
+| `DetailsCard`       | The card at the top of a details panel. Shrinks to its title while a tab is open                                    |
+| `Collapse`          | Shows or hides its children with a short shrink animation                                                           |
 | `Tabs`              | Evenly split tabs with counts, and a + on the active one                                                            |
 | `ResourceForm`      | A form's shell: error message, Cancel and Save                                                                      |
 | `FormField`         | A label, its input and its error                                                                                    |
@@ -50,7 +51,7 @@ comments have no details panel: they're edited straight from their row
 | `Spinner`           | The small spinning circle                                                                                           |
 | `StatCard`          | One number in a small card (dashboard, project details). Optional note and progress bar                             |
 | `ProgressBar`       | The thin green bar (milestone progress, tasks done)                                                                 |
-| `ListToolbar`       | Sort buttons and a search box above a list. `useListControls` does the sorting and searching                        |
+| `ListToolbar`       | Sort buttons and search for a panel header. Tap the active sort to flip it                                          |
 
 ## Data (`lib/`)
 
@@ -60,8 +61,7 @@ comments have no details panel: they're edited straight from their row
 | `useApiData`            | Loads data when a panel shows, and reloads it quietly after a save                                                        |
 | `useFormSubmit`         | A form's submit: checks, "Saving…", 422s under each field                                                                 |
 | `useChanged`            | Whether a form's fields differ from how it opened                                                                         |
-| `useListControls`       | Sorting and searching a list in the browser, for `ListToolbar`                                                            |
-| `compare`               | Compare functions for sorting: `byText(getText)` (missing values last) and `reversed`                                     |
+| `useListControls`       | Sorting (either direction, missing values last) and searching a list, for `ListToolbar`                                   |
 | `dates`                 | `todayString()` and `isOverdue(task)`, shared by the dashboard and project cards                                          |
 | `afterSave`             | After a save is accepted (202): show it pending, wait for the queue worker, reload, clear                                 |
 | `pending`               | The saves still waiting, mixed into lists by `applyPending`                                                               |
