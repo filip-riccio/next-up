@@ -1,0 +1,32 @@
+/* Like the login page: the body is the app's sidebar + panels grid, so
+   take up all of it and centre the card. */
+.page {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.card {
+  width: min(100%, 26rem);
+  background-color: var(--color-bg-light);
+  border-radius: var(--radius);
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+.message {
+  margin-top: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
