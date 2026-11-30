@@ -60,7 +60,7 @@ comments have no details panel: they're edited straight from their row
 | `api/`                  | `ApiClient` sends requests; `ResourceApi` adds list/get/create/update/remove. One object per resource: `projects.get(id)` |
 | `useApiData`            | Loads data for a panel. Shows a cached copy at once (if any) and refreshes it in the background; reloads after a save     |
 | `apiCache`              | The in-memory cache behind `useApiData`, by key (e.g. `project-full-1`). Cleared on login and logout                      |
-| `preload`               | After login, loads every project and task (two requests) into the cache, so pages open at once                            |
+| `preload`               | After login, loads projects, tasks and the team (four requests) into the cache, so pages open at once                     |
 | `useFormSubmit`         | A form's submit: checks, "Saving…", 422s under each field                                                                 |
 | `useChanged`            | Whether a form's fields differ from how it opened                                                                         |
 | `useListControls`       | Sorting (either direction, missing values last) and searching a list, for `ListToolbar`                                   |
