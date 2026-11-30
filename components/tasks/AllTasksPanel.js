@@ -8,11 +8,12 @@ import useApiData from "@/lib/useApiData";
 import { usePending, applyPending } from "@/lib/pending";
 import { tasks, describeError } from "@/lib/api";
 import withoutOrphans from "@/lib/withoutOrphans";
-import TaskList from "./TaskList";
+import SortableTaskList from "./SortableTaskList";
 import styles from "./AllTasksPanel.module.css";
 
 // Every task across all projects. The API sends 50 at a time, so later
-// pages are added on with "Load more".
+// pages are added on with "Load more". Sorting and searching only cover
+// the tasks loaded so far.
 export default function AllTasksPanel() {
   const {
     data: firstPage,
@@ -62,7 +63,7 @@ export default function AllTasksPanel() {
 
   return (
     <Panel title="All Tasks" actions={newButton}>
-      <TaskList tasks={allTasks} />
+      <SortableTaskList tasks={allTasks} />
 
       {moreError && (
         <PanelMessage error>{describeError(moreError)}</PanelMessage>

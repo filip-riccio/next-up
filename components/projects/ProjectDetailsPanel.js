@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button";
 import Tabs from "@/components/ui/Tabs";
 import DetailsCard from "@/components/ui/DetailsCard";
 import ProjectStats from "./ProjectStats";
-import TaskList from "@/components/tasks/TaskList";
+import SortableTaskList from "@/components/tasks/SortableTaskList";
 import MilestoneList from "@/components/milestones/MilestoneList";
 import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
@@ -80,7 +80,7 @@ export default function ProjectDetailsPanel({ projectId }) {
 
   let content;
   if (tab === "tasks") {
-    content = <TaskList tasks={projectTasks} projectId={projectId} />;
+    content = <SortableTaskList tasks={projectTasks} projectId={projectId} />;
   } else if (tab === "milestones") {
     content = (
       <MilestoneList milestones={projectMilestones} projectId={projectId} />
