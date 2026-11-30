@@ -7,14 +7,16 @@ import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
 import { tasks } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
+import { useTaskHref, taskParentHref } from "@/lib/taskHref";
 import TaskForm from "./TaskForm";
 
-// /projects/[id]/tasks/[taskId]/edit. Once the API accepts the change (202)
+// .../tasks/[taskId]/edit (under a project, All Tasks or a team member).
+// Once the API accepts the change (202)
 // the task's card and rows show the new values straight away, with a spinner.
 // Delete lives here too, at the bottom, behind a confirm dialog.
 export default function TaskEditPanel({ projectId, taskId }) {
   const goTo = usePanelNavigate();
-  const taskHref = `/projects/${projectId}/tasks/${taskId}`;
+  const taskHref = useTaskHref(taskId);
   const {
     data: task,
     error,
@@ -39,18 +41,19 @@ export default function TaskEditPanel({ projectId, taskId }) {
   }
 
   async function handleDelete() {
-    const projectHref = `/projects/${projectId}`;
     await tasks.remove(taskId);
-    // The row stays in the project, dimmed, until the queue worker deletes it.
+    // The row stays in the list it was opened from, dimmed, until the queue
+    // worker deletes it.
     afterSave({ resource: "tasks", action: "delete", targetId: taskId });
-    goTo(projectHref);
+    goTo(taskParentHref(taskHref));
   }
 
   const status = loadingStatus({
     loading,
     error,
     what: "task",
-    missing: task?.project.id !== projectId,
+    // Under a project, a task from a different project isn't found.
+    missing: Boolean(projectId) && task?.project.id !== projectId,
   });
 
   return (
@@ -58,7 +61,7 @@ export default function TaskEditPanel({ projectId, taskId }) {
       {status ?? (
         <>
           <TaskForm
-            projectId={projectId}
+            projectId={task?.project.id}
             initialValues={task}
             submitLabel="Save Changes"
             cancelHref={taskHref}

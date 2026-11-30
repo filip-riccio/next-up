@@ -8,6 +8,7 @@ import useApiData from "@/lib/useApiData";
 import useSession from "@/lib/useSession";
 import { comments } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
+import { useTaskHref } from "@/lib/taskHref";
 import CommentForm from "./CommentForm";
 
 // Editing (or deleting) one of your own comments, on a project or a task
@@ -17,9 +18,9 @@ export default function CommentEditPanel({ projectId, taskId, commentId }) {
   const { user } = useSession();
   const onTask = Boolean(taskId);
   const parentId = onTask ? taskId : projectId;
-  const backHref = onTask
-    ? `/projects/${projectId}/tasks/${taskId}`
-    : `/projects/${projectId}`;
+  // Back to the task (wherever it was opened from) or the project.
+  const taskHref = useTaskHref(taskId);
+  const backHref = onTask ? taskHref : `/projects/${projectId}`;
   const {
     data: comment,
     error,

@@ -12,11 +12,15 @@ import CommentList from "@/components/comments/CommentList";
 import useApiData from "@/lib/useApiData";
 import { usePending, applyPending, applyPendingTo } from "@/lib/pending";
 import { tasks } from "@/lib/api";
+import { useTaskHref } from "@/lib/taskHref";
 import TaskDetails from "./TaskDetails";
 
 // The task panel: its details, then tabs for its checklist and comments.
 // One request gets the task with both.
+// Opened under a project, All Tasks or a team member (see lib/taskHref).
+// `projectId` is only given under a project.
 export default function TaskDetailsPanel({ projectId, taskId }) {
+  const taskHref = useTaskHref(taskId);
   const { data, error, loading } = useApiData(taskId, () =>
     tasks.get(taskId, { include: ["checklist_items", "comments"] }),
   );
@@ -40,7 +44,7 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
     loading,
     error,
     what: "task",
-    missing: data?.project.id !== projectId,
+    missing: Boolean(projectId) && data?.project.id !== projectId,
   });
   if (status) return <Panel title="Task Details">{status}</Panel>;
 
@@ -67,43 +71,29 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
       id: "checklist",
       label: "Checklist",
       count: items.length,
-      addHref: `/projects/${projectId}/tasks/${taskId}/checklist-items/new`,
+      addHref: `${taskHref}/checklist-items/new`,
       addLabel: "New checklist item",
     },
     {
       id: "comments",
       label: "Comments",
       count: taskComments.length,
-      addHref: `/projects/${projectId}/tasks/${taskId}/comments/new`,
+      addHref: `${taskHref}/comments/new`,
       addLabel: "New comment",
     },
   ];
 
   let content;
   if (tab === "checklist") {
-    content = (
-      <ChecklistItemList
-        checklistItems={items}
-        baseHref={`/projects/${projectId}/tasks/${taskId}`}
-      />
-    );
+    content = <ChecklistItemList checklistItems={items} baseHref={taskHref} />;
   } else {
-    content = (
-      <CommentList
-        comments={taskComments}
-        baseHref={`/projects/${projectId}/tasks/${taskId}`}
-      />
-    );
+    content = <CommentList comments={taskComments} baseHref={taskHref} />;
   }
 
   return (
     <Panel
       title="Task Details"
-      actions={
-        <Button href={`/projects/${projectId}/tasks/${taskId}/edit`}>
-          Edit
-        </Button>
-      }
+      actions={<Button href={`${taskHref}/edit`}>Edit</Button>}
       // In the header so the tabs stay put while the list scrolls.
       overlay={
         <ScrollCatcher

@@ -5,6 +5,7 @@ import usePanelNavigate from "@/components/panels/usePanelNavigate";
 import useSession from "@/lib/useSession";
 import { comments } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
+import { useTaskHref } from "@/lib/taskHref";
 import CommentForm from "./CommentForm";
 
 // A new comment on a project (/projects/[id]/comments/new) or on a task
@@ -16,9 +17,9 @@ export default function CommentCreatePanel({ projectId, taskId }) {
   const goTo = usePanelNavigate();
   const { user } = useSession();
   const onTask = Boolean(taskId);
-  const backHref = onTask
-    ? `/projects/${projectId}/tasks/${taskId}`
-    : `/projects/${projectId}`;
+  // Back to the task (wherever it was opened from) or the project.
+  const taskHref = useTaskHref(taskId);
+  const backHref = onTask ? taskHref : `/projects/${projectId}`;
 
   async function handleSave({ content }) {
     const body = {

@@ -7,18 +7,15 @@ import DeleteWithConfirm from "@/components/ui/DeleteWithConfirm";
 import useApiData from "@/lib/useApiData";
 import { checklistItems } from "@/lib/api";
 import { afterSave } from "@/lib/afterSave";
+import { useTaskHref } from "@/lib/taskHref";
 import ChecklistItemForm from "./ChecklistItemForm";
 
 // .../checklist-items/[id]/edit, opened from the item's Edit link. Saving
 // and deleting both go back to the task, where the row shows pending until
 // the queue worker is done.
-export default function ChecklistItemEditPanel({
-  projectId,
-  taskId,
-  checklistItemId,
-}) {
+export default function ChecklistItemEditPanel({ taskId, checklistItemId }) {
   const goTo = usePanelNavigate();
-  const taskHref = `/projects/${projectId}/tasks/${taskId}`;
+  const taskHref = useTaskHref(taskId);
   const {
     data: checklistItem,
     error,
