@@ -48,6 +48,9 @@ comments have no details panel: they're edited straight from their row
 | `PanelMessage`      | A line instead of content. `loadingStatus()` picks Loading / not found / error                                      |
 | `Button`            | Plain, `primary` (blue) or `danger` (red). With `href` it's a link                                                  |
 | `Spinner`           | The small spinning circle                                                                                           |
+| `StatCard`          | One number in a small card (dashboard, project details). Optional note and progress bar                             |
+| `ProgressBar`       | The thin green bar (milestone progress, tasks done)                                                                 |
+| `ListToolbar`       | Sort buttons and a search box above a list. `useListControls` does the sorting and searching                        |
 
 ## Data (`lib/`)
 
@@ -57,6 +60,9 @@ comments have no details panel: they're edited straight from their row
 | `useApiData`            | Loads data when a panel shows, and reloads it quietly after a save                                                        |
 | `useFormSubmit`         | A form's submit: checks, "Saving…", 422s under each field                                                                 |
 | `useChanged`            | Whether a form's fields differ from how it opened                                                                         |
+| `useListControls`       | Sorting and searching a list in the browser, for `ListToolbar`                                                            |
+| `compare`               | Compare functions for sorting: `byText(getText)` (missing values last) and `reversed`                                     |
+| `dates`                 | `todayString()` and `isOverdue(task)`, shared by the dashboard and project cards                                          |
 | `afterSave`             | After a save is accepted (202): show it pending, wait for the queue worker, reload, clear                                 |
 | `pending`               | The saves still waiting, mixed into lists by `applyPending`                                                               |
 | `session`, `useSession` | The login in sessionStorage, and who's logged in                                                                          |
