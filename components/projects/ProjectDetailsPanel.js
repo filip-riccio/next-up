@@ -140,7 +140,13 @@ export default function ProjectDetailsPanel({ projectId }) {
           />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
           {tab === "tasks" && (
-            <ListToolbar {...taskControls.toolbar} searchLabel="Search tasks" />
+            <ListToolbar
+              {...taskControls.toolbar}
+              searchLabel="Search tasks"
+              // Searching or sorting means you're after the list, so make
+              // room for it.
+              onUse={() => setCollapsed(true)}
+            />
           )}
         </>
       }
