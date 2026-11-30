@@ -91,7 +91,11 @@ export default function Dashboard() {
         <div className={`${styles.sections} grid-cols-1 md:grid-cols-2`}>
           <section>
             <h2 className={styles.sectionTitle}>My tasks</h2>
-            <TaskList tasks={myTasks} empty="Nothing open. Nice." />
+            <TaskList
+              tasks={myTasks}
+              showAssignee={false}
+              empty="Nothing open. Nice."
+            />
           </section>
 
           <section>

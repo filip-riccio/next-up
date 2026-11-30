@@ -36,7 +36,11 @@ export default function MemberTasksPanel({ userId }) {
         <DetailsCard title={member.name} description={member.email.address} />
       }
     >
-      <TaskList tasks={theirTasks} empty="No tasks assigned." />
+      <TaskList
+        tasks={theirTasks}
+        showAssignee={false}
+        empty="No tasks assigned."
+      />
     </Panel>
   );
 }
