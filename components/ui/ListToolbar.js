@@ -19,7 +19,6 @@ export default function ListToolbar({
   return (
     <div className={styles.toolbar}>
       <div className={styles.sorts} role="group" aria-label="Sort by">
-        <span className={styles.sortLabel}>Sort:</span>
         {sorts.map((option) => {
           const active = option.id === sort;
           return (
