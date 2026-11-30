@@ -44,6 +44,7 @@ comments have no details panel: they're edited straight from their row
 | `FormField`         | A label, its input and its error                                                                                    |
 | `DeleteWithConfirm` | The red delete button at the bottom of an edit panel, and its dialog                                                |
 | `ConfirmDialog`     | "Are you sure?", on the browser's own `<dialog>`                                                                    |
+| `LeaveGuard`        | "Discard changes?" when leaving a changed form. `ResourceForm` renders it                                           |
 | `PanelMessage`      | A line instead of content. `loadingStatus()` picks Loading / not found / error                                      |
 | `Button`            | Plain, `primary` (blue) or `danger` (red). With `href` it's a link                                                  |
 | `Spinner`           | The small spinning circle                                                                                           |
@@ -55,6 +56,7 @@ comments have no details panel: they're edited straight from their row
 | `api/`                  | `ApiClient` sends requests; `ResourceApi` adds list/get/create/update/remove. One object per resource: `projects.get(id)` |
 | `useApiData`            | Loads data when a panel shows, and reloads it quietly after a save                                                        |
 | `useFormSubmit`         | A form's submit: checks, "Saving…", 422s under each field                                                                 |
+| `useChanged`            | Whether a form's fields differ from how it opened                                                                         |
 | `afterSave`             | After a save is accepted (202): show it pending, wait for the queue worker, reload, clear                                 |
 | `pending`               | The saves still waiting, mixed into lists by `applyPending`                                                               |
 | `session`, `useSession` | The login in sessionStorage, and who's logged in                                                                          |

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import useFormSubmit from "@/lib/useFormSubmit";
+import useChanged from "@/lib/useChanged";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 
@@ -15,6 +16,7 @@ export default function ChecklistItemForm({
   onSave,
 }) {
   const [label, setLabel] = useState(initialValues?.label ?? "");
+  const changed = useChanged(label);
   const form = useFormSubmit({
     // Same rule as the API: the label is required.
     validate: () => (label.trim() ? {} : { label: "Write what needs doing." }),
@@ -33,6 +35,7 @@ export default function ChecklistItemForm({
       onSubmit={form.submit}
       submitting={form.submitting}
       message={form.message}
+      changed={changed}
     >
       <FormField label="Item" error={form.errors.label}>
         <input

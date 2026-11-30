@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import useFormSubmit from "@/lib/useFormSubmit";
+import useChanged from "@/lib/useChanged";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 import styles from "./MilestoneForm.module.css";
@@ -30,6 +31,7 @@ export default function MilestoneForm({
     due_date: initialValues?.due_date ?? "",
     completed: Boolean(initialValues?.completed_at),
   });
+  const changed = useChanged(values);
   const form = useFormSubmit({
     validate: () => validate(values),
     save: () =>
@@ -59,6 +61,7 @@ export default function MilestoneForm({
       onSubmit={form.submit}
       submitting={form.submitting}
       message={form.message}
+      changed={changed}
     >
       <FormField label="Title" error={form.errors.title}>
         <input

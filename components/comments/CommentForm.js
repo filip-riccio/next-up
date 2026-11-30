@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import useFormSubmit from "@/lib/useFormSubmit";
+import useChanged from "@/lib/useChanged";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 
@@ -14,6 +15,7 @@ export default function CommentForm({
   onSave,
 }) {
   const [content, setContent] = useState(initialValues?.content ?? "");
+  const changed = useChanged(content);
   const form = useFormSubmit({
     // Same rule as the API: the content is required.
     validate: () =>
@@ -28,6 +30,7 @@ export default function CommentForm({
       onSubmit={form.submit}
       submitting={form.submitting}
       message={form.message}
+      changed={changed}
     >
       <FormField label="Comment" error={form.errors.content}>
         <textarea

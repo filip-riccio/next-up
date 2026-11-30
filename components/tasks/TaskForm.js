@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import useFormSubmit from "@/lib/useFormSubmit";
+import useChanged from "@/lib/useChanged";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 import useApiData from "@/lib/useApiData";
@@ -58,6 +59,7 @@ export default function TaskForm({
     // The select works with ids; "" means nobody.
     assigned_to: initialValues?.assigned_to?.id ?? "",
   });
+  const changed = useChanged(values);
   const form = useFormSubmit({
     validate: () => validate(values),
     save: () =>
@@ -93,6 +95,7 @@ export default function TaskForm({
       onSubmit={form.submit}
       submitting={form.submitting}
       message={form.message}
+      changed={changed}
     >
       <FormField label="Task name" error={form.errors.name}>
         <input

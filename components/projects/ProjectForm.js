@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import useFormSubmit from "@/lib/useFormSubmit";
+import useChanged from "@/lib/useChanged";
 import ResourceForm from "@/components/ui/ResourceForm";
 import FormField from "@/components/ui/FormField";
 
@@ -27,6 +28,7 @@ export default function ProjectForm({
     name: initialValues?.name ?? "",
     description: initialValues?.description ?? "",
   });
+  const changed = useChanged(values);
   const form = useFormSubmit({
     validate: () => validate(values),
     save: () =>
@@ -48,6 +50,7 @@ export default function ProjectForm({
       onSubmit={form.submit}
       submitting={form.submitting}
       message={form.message}
+      changed={changed}
     >
       <FormField label="Project name" error={form.errors.name}>
         <input
