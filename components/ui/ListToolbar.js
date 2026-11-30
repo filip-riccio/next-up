@@ -18,6 +18,22 @@ export default function ListToolbar({
   searchLabel = "Search",
   onUse,
 }) {
+  function handleSearchFocus() {
+    onUse?.();
+    // Phones scroll the whole page so the focused box isn't hidden by the
+    // keyboard. If the details card collapses at the same moment, that
+    // scroll is worked out before the box moves up, and the page ends up
+    // pushed far too high. The app's page never needs scrolling (only the
+    // panels scroll), so put it back at the top once the card has finished
+    // collapsing, and again when the keyboard has opened.
+    setTimeout(() => window.scrollTo(0, 0), 300);
+    window.visualViewport?.addEventListener(
+      "resize",
+      () => window.scrollTo(0, 0),
+      { once: true },
+    );
+  }
+
   return (
     <div className={styles.toolbar}>
       <div className={styles.sorts} role="group" aria-label="Sort by">
@@ -71,7 +87,7 @@ export default function ListToolbar({
         aria-label={searchLabel}
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
-        onFocus={onUse}
+        onFocus={handleSearchFocus}
       />
     </div>
   );
