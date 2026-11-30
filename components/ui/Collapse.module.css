@@ -1,0 +1,25 @@
+/* A one-row grid that animates its row from full height (1fr) to nothing
+   (0fr). Height itself can't animate to and from "auto", but grid rows can,
+   in every current browser. */
+.collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.closed {
+  grid-template-rows: 0fr;
+}
+
+/* min-height: 0 lets the row get smaller than the content, and the
+   overflow hides what doesn't fit while it shrinks. */
+.inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse {
+    transition: none;
+  }
+}

@@ -21,9 +21,10 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
   const pending = usePending("tasks");
   const pendingItems = usePending("checklist-items");
   const pendingComments = usePending("comments");
-  // Stays chosen while a checklist item is open (the layout keeps this
-  // panel mounted).
-  const [tab, setTab] = useState("checklist");
+  // No tab open at first, so the whole card shows. Opening one shrinks the
+  // card to its title. Stays open while a checklist item is open (the
+  // layout keeps this panel mounted).
+  const [tab, setTab] = useState(null);
 
   // Also not found if the task belongs to a different project, so
   // /projects/A/tasks/<a task from B> doesn't show B's task under A.
@@ -78,7 +79,7 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
         baseHref={`/projects/${projectId}/tasks/${taskId}`}
       />
     );
-  } else {
+  } else if (tab === "comments") {
     content = (
       <CommentList
         comments={taskComments}
@@ -98,12 +99,16 @@ export default function TaskDetailsPanel({ projectId, taskId }) {
       // In the header so the tabs stay put while the list scrolls.
       header={
         <>
-          <TaskDetails task={task} />
+          <TaskDetails
+            task={task}
+            collapsed={tab !== null}
+            onExpand={() => setTab(null)}
+          />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
         </>
       }
     >
-      <div role="tabpanel">{content}</div>
+      {content && <div role="tabpanel">{content}</div>}
     </Panel>
   );
 }

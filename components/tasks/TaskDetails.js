@@ -4,12 +4,15 @@ import StatusBadge from "./StatusBadge";
 import styles from "./TaskDetails.module.css";
 
 // The task's card: name, description, then status, due date and who has it.
-export default function TaskDetails({ task }) {
+// `collapsed` and `onExpand` go to DetailsCard (see there).
+export default function TaskDetails({ task, collapsed, onExpand }) {
   return (
     <DetailsCard
       title={task.name}
       description={task.description}
       pending={task.pending}
+      collapsed={collapsed}
+      onExpand={onExpand}
     >
       <div className={styles.meta}>
         <StatusBadge status={task.status} />

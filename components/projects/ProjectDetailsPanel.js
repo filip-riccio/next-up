@@ -25,9 +25,10 @@ export default function ProjectDetailsPanel({ projectId }) {
   const pendingTasks = usePending("tasks");
   const pendingMilestones = usePending("milestones");
   const pendingComments = usePending("comments");
-  // The layout keeps this panel mounted while you're in one of its tasks,
-  // so the chosen tab is still chosen when you come back.
-  const [tab, setTab] = useState("tasks");
+  // No tab open at first, so the whole card shows. Opening one shrinks the
+  // card to its title. The layout keeps this panel mounted while you're in
+  // one of its tasks, so the chosen tab is still open when you come back.
+  const [tab, setTab] = useState(null);
 
   const status = loadingStatus({ loading, error, what: "project" });
   if (status) return <Panel title="Project Details">{status}</Panel>;
@@ -85,7 +86,7 @@ export default function ProjectDetailsPanel({ projectId }) {
     content = (
       <MilestoneList milestones={projectMilestones} projectId={projectId} />
     );
-  } else {
+  } else if (tab === "comments") {
     content = (
       <CommentList
         comments={projectComments}
@@ -106,13 +107,20 @@ export default function ProjectDetailsPanel({ projectId }) {
             title={project.name}
             description={project.description}
             pending={project.pending}
+            collapsed={tab !== null}
+            onExpand={() => setTab(null)}
+            below={
+              <ProjectStats
+                tasks={projectTasks}
+                milestones={projectMilestones}
+              />
+            }
           />
-          <ProjectStats tasks={projectTasks} milestones={projectMilestones} />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
         </>
       }
     >
-      <div role="tabpanel">{content}</div>
+      {content && <div role="tabpanel">{content}</div>}
     </Panel>
   );
 }

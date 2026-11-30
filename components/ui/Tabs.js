@@ -3,7 +3,8 @@ import styles from "./Tabs.module.css";
 
 // A row of evenly split tabs, e.g. "Tasks (5) | Milestones (5) | Comments (0)".
 // It only draws the tabs. The parent keeps which one is active in state
-// and shows the matching content.
+// (null for none) and shows the matching content. Tapping the open tab
+// closes it: onChange(null).
 //
 // A tab can have `addHref` (and `addLabel` for screen readers): the active
 // tab then shows a small blue + beside its name that goes there, e.g. to
@@ -29,7 +30,7 @@ export default function Tabs({ tabs, active, onChange }) {
               role="tab"
               aria-selected={selected}
               className={styles.label}
-              onClick={() => onChange(tab.id)}
+              onClick={() => onChange(selected ? null : tab.id)}
             >
               {/* Separate spans so only the name can be cut off ("Comm…"),
                   never the count. */}
