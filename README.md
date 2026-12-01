@@ -1,10 +1,14 @@
 # Next Up
 
+- **Live demo:** https://nextup-app.filip.website
+- **Demo login:** `felix@example.com` / `next-up-demo`
+
+![Next Up on desktop and phone](docs/screenshot.png)
+
 A small team's project and task tracker. Projects have tasks, milestones and
 comments; tasks have checklist items and comments. Built with Next.js 16
 (App Router, JavaScript) on top of the Next Up API (Laravel and MongoDB).
 
-- **Live site:** https://nextup-app.filip.website
 - **API:** `https://next-up.filip.website/api/v1`
 
 ## Running it
