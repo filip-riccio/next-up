@@ -1,19 +1,7 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import useSession from "@/lib/useSession";
-
-// "/" has nothing of its own: send people to the app or to the login.
+// "/" has nothing of its own, so send everyone to the login on the server.
+// The login page sends anyone already logged in on to /dashboard.
 export default function HomePage() {
-  const router = useRouter();
-  const { user, loaded } = useSession();
-
-  useEffect(() => {
-    if (loaded) {
-      router.replace(user ? "/dashboard" : "/login");
-    }
-  }, [loaded, user, router]);
-
-  return null;
+  redirect("/login");
 }
