@@ -14,6 +14,13 @@ export default function LoginPage() {
         </h1>
         <p className={styles.subtitle}>Log in to your workspace</p>
         <LoginForm />
+
+        {/* A note "someone left" on the card with the demo login (see README). */}
+        <aside className={styles.note} aria-label="Demo login">
+          <p className={styles.noteHeading}>demo login</p>
+          <p>felix@example.com</p>
+          <p>password: next-up-demo</p>
+        </aside>
       </div>
     </main>
   );

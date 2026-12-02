@@ -26,3 +26,53 @@
   margin-bottom: 1.5rem;
   color: var(--color-text-muted);
 }
+
+/* Sticky note with the demo login, stuck to the card's corner. */
+.card {
+  position: relative;
+}
+
+.note {
+  position: absolute;
+  top: -1.5rem;
+  right: -3.25rem;
+  width: 13rem;
+  padding: 1.3rem 1.1rem 1.1rem;
+  font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 1.025rem;
+  line-height: 1.4;
+  color: #3b3424;
+  background: linear-gradient(180deg, #fff3a8 0%, #fde97a 100%);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.08),
+    0 8px 16px -4px rgb(0 0 0 / 0.25);
+  transform: rotate(4deg);
+}
+
+/* A strip of tape holding it on. */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  width: 4rem;
+  height: 1.3rem;
+  background-color: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 1px rgb(0 0 0 / 0.2);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.noteHeading {
+  margin-bottom: 0.25rem;
+}
+
+/* Phones: same size note, moved onto the card's top-right corner. It's
+   fine for it to cover a bit of the title and subtitle. */
+@media (max-width: 40rem) {
+  .note {
+    top: -1.25rem;
+    right: -0.5rem;
+    width: max-content;
+    transform: rotate(5deg);
+  }
+}
